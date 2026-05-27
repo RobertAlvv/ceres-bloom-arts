@@ -65,7 +65,7 @@ function ClassDetail() {
         <section>
           <SectionHeader eyebrow="Objectives" />
           <PremiumCard className="space-y-3">
-            {c.objectives.map((o, i) => (
+            {c.objectives.map((o: string, i: number) => (
               <div key={o} className="flex items-start gap-3">
                 <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-gold/15 font-serif text-xs italic text-olive">
                   {i + 1}
