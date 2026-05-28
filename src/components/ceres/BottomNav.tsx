@@ -2,10 +2,10 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Home, GraduationCap, TrendingUp, User } from "lucide-react";
 
 const items = [
-  { to: "/home", label: "Home", icon: Home },
-  { to: "/clases", label: "Classes", icon: GraduationCap },
-  { to: "/progreso", label: "Progress", icon: TrendingUp },
-  { to: "/perfil", label: "Profile", icon: User },
+  { to: "/home", label: "Inicio", icon: Home },
+  { to: "/clases", label: "Clases", icon: GraduationCap },
+  { to: "/progreso", label: "Progreso", icon: TrendingUp },
+  { to: "/perfil", label: "Perfil", icon: User },
 ] as const;
 
 export function BottomNav() {

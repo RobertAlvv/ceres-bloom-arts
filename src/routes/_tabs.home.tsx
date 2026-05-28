@@ -12,8 +12,8 @@ import { classes, featuredEvent, quote, user } from "@/lib/mock/data";
 export const Route = createFileRoute("/_tabs/home")({
   head: () => ({
     meta: [
-      { title: "Home — CERES Arts Company" },
-      { name: "description", content: "Your daily studio companion." },
+      { title: "Inicio — CERES Arts Company" },
+      { name: "description", content: "Tu compañero diario del estudio." },
     ],
   }),
   component: HomeScreen,
@@ -27,7 +27,7 @@ function HomeScreen() {
       <header className="flex items-center justify-between px-6 pb-6 pt-12">
         <div className="space-y-1">
           <span className="block text-[11px] font-medium uppercase tracking-[0.22em] text-gold">{user.tier}</span>
-          <h1 className="font-serif text-4xl italic text-olive">Ave, {user.name}</h1>
+          <h1 className="font-serif text-4xl italic text-olive">Hola, {user.name}</h1>
         </div>
         <AvatarBadge size={52} />
       </header>
@@ -37,7 +37,7 @@ function HomeScreen() {
           <Link to="/clases/$id" params={{ id: nextClass.id }} className="block transition-transform active:scale-[0.99]">
             <OliveCard>
               <div className="mb-8 flex items-start justify-between">
-                <Chip tone="gold">Upcoming today</Chip>
+                <Chip tone="gold">Hoy próximamente</Chip>
                 <span className="text-sm font-medium text-ivory/90">16:30</span>
               </div>
               <div className="mb-8 space-y-1">
@@ -45,7 +45,7 @@ function HomeScreen() {
                 <p className="text-sm text-ivory/70">{nextClass.studio} · {nextClass.teacher}</p>
               </div>
               <div className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold py-3 text-sm font-semibold uppercase tracking-[0.2em] text-olive">
-                Confirm attendance
+                Confirmar asistencia
               </div>
             </OliveCard>
           </Link>
@@ -54,12 +54,12 @@ function HomeScreen() {
         <section className="grid grid-cols-2 gap-4">
           <PremiumCard className="flex flex-col items-center justify-center bg-cream/40 text-center">
             <ProgressRing value={user.attendance} size={72} />
-            <span className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Attendance</span>
+            <span className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Asistencia</span>
           </PremiumCard>
           <PremiumCard className="flex flex-col justify-between bg-cream/40">
             <div>
               <span className="font-serif text-4xl italic text-olive">{user.classesLeft}</span>
-              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Classes left</p>
+              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Clases restantes</p>
             </div>
             <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-ivory">
               <div className="h-full w-2/3 rounded-full bg-gold" />
@@ -68,14 +68,14 @@ function HomeScreen() {
         </section>
 
         <section>
-          <SectionHeader eyebrow="Academy events" />
+          <SectionHeader eyebrow="Eventos de la academia" />
           <PremiumCard className="flex items-center gap-4">
             <PlaceholderVisual variant="cream" className="size-20 shrink-0 rounded-2xl" />
             <div className="flex-1">
               <h4 className="font-serif text-lg italic text-olive">{featuredEvent.title}</h4>
               <p className="mt-0.5 text-xs text-charcoal/60">{featuredEvent.date} · {featuredEvent.location}</p>
               <button className="mt-3 inline-flex items-center gap-1 border-b border-gold/40 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-olive">
-                Reserve seat
+                Reservar plaza
                 <ChevronRight className="size-3" />
               </button>
             </div>
@@ -91,21 +91,21 @@ function HomeScreen() {
         </section>
 
         <section>
-          <SectionHeader eyebrow="Quick access" />
+          <SectionHeader eyebrow="Acceso rápido" />
           <div className="grid grid-cols-3 gap-3">
-            <QuickAction icon={<BookOpen className="size-5" strokeWidth={1.5} />} label="Syllabus" />
-            <QuickAction icon={<ImageIcon className="size-5" strokeWidth={1.5} />} label="Gallery" />
-            <QuickAction icon={<MessageCircle className="size-5" strokeWidth={1.5} />} label="Messages" />
+            <QuickAction icon={<BookOpen className="size-5" strokeWidth={1.5} />} label="Programa" />
+            <QuickAction icon={<ImageIcon className="size-5" strokeWidth={1.5} />} label="Galería" />
+            <QuickAction icon={<MessageCircle className="size-5" strokeWidth={1.5} />} label="Mensajes" />
           </div>
         </section>
 
         <section>
-          <SectionHeader eyebrow="Recent activity" />
+          <SectionHeader eyebrow="Actividad reciente" />
           <div className="space-y-2">
             {[
-              { t: "Attended Classical Ballet IV", w: "Yesterday" },
-              { t: "Reserved seat — Laurel Gala", w: "2 days ago" },
-              { t: "Unlocked: 30 Days of Practice", w: "Last week" },
+              { t: "Asististe a Ballet Clásico IV", w: "Ayer" },
+              { t: "Reservaste plaza — Gala del Laurel", w: "Hace 2 días" },
+              { t: "Desbloqueado: 30 Días de Práctica", w: "Semana pasada" },
             ].map((a) => (
               <div key={a.t} className="flex items-center justify-between rounded-2xl bg-cream/30 px-4 py-3 ring-1 ring-olive/5">
                 <span className="text-sm text-charcoal/80">{a.t}</span>
