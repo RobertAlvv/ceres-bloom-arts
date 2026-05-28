@@ -11,8 +11,8 @@ import { achievements, user } from "@/lib/mock/data";
 export const Route = createFileRoute("/_tabs/perfil")({
   head: () => ({
     meta: [
-      { title: "Profile — CERES Arts Company" },
-      { name: "description", content: "Your CERES profile, journey and achievements." },
+      { title: "Perfil — CERES Arts Company" },
+      { name: "description", content: "Tu perfil de CERES, trayectoria y logros." },
     ],
   }),
   component: ProfileScreen,
@@ -22,7 +22,7 @@ function ProfileScreen() {
   return (
     <>
       <header className="flex items-center justify-between px-6 pb-2 pt-10">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">Profile</span>
+        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">Perfil</span>
         <button className="flex size-10 items-center justify-center rounded-full bg-cream/60 text-olive ring-1 ring-olive/10">
           <Settings className="size-4" strokeWidth={1.5} />
         </button>
@@ -36,30 +36,30 @@ function ProfileScreen() {
         <p className="mt-1 text-sm text-charcoal/60">{user.discipline}</p>
         <div className="mt-3 flex items-center justify-center gap-2">
           <Chip tone="gold">{user.level}</Chip>
-          <Chip>Member since {user.joinedYear}</Chip>
+          <Chip>Miembro desde {user.joinedYear}</Chip>
         </div>
         <LaurelMark className="mx-auto mt-6 h-3 w-20 text-gold/50" />
       </section>
 
       <section className="mt-8 grid grid-cols-3 gap-3 px-6">
-        <Stat value={`${Math.round(user.attendance * 100)}%`} label="Attendance" />
-        <Stat value={`${user.streak}`} label="Day streak" />
-        <Stat value={`${user.classesLeft}`} label="Classes" />
+        <Stat value={`${Math.round(user.attendance * 100)}%`} label="Asistencia" />
+        <Stat value={`${user.streak}`} label="Días racha" />
+        <Stat value={`${user.classesLeft}`} label="Clases" />
       </section>
 
       <section className="mt-10 px-6">
-        <SectionHeader eyebrow="Seasonal progress" />
+        <SectionHeader eyebrow="Progreso de temporada" />
         <PremiumCard className="flex items-center gap-5 bg-cream/30">
           <ProgressRing value={user.attendance} size={80} stroke={7} />
           <div className="flex-1 space-y-1">
-            <p className="font-serif text-xl italic text-olive">On rhythm</p>
-            <p className="text-xs leading-relaxed text-charcoal/60">You&rsquo;ve attended 21 of 25 seasonal sessions. Keep the cadence.</p>
+            <p className="font-serif text-xl italic text-olive">En ritmo</p>
+            <p className="text-xs leading-relaxed text-charcoal/60">Has asistido a 21 de 25 sesiones de temporada. Mantén la cadencia.</p>
           </div>
         </PremiumCard>
       </section>
 
       <section className="mt-10 px-6">
-        <SectionHeader eyebrow="Achievements" />
+        <SectionHeader eyebrow="Logros" />
         <div className="space-y-2">
           {achievements.map((a) => (
             <PremiumCard key={a.id} className="flex items-center gap-4 bg-cream/30">
@@ -77,14 +77,14 @@ function ProfileScreen() {
       </section>
 
       <section className="mt-10 px-6">
-        <SectionHeader eyebrow="Account" />
+        <SectionHeader eyebrow="Cuenta" />
         <PremiumCard className="space-y-1 bg-cream/30 p-2">
-          <RowAction icon={<Bell className="size-4" strokeWidth={1.5} />} label="Notifications" />
-          <RowAction icon={<Settings className="size-4" strokeWidth={1.5} />} label="Preferences" />
+          <RowAction icon={<Bell className="size-4" strokeWidth={1.5} />} label="Notificaciones" />
+          <RowAction icon={<Settings className="size-4" strokeWidth={1.5} />} label="Preferencias" />
           <Link to="/" className="flex items-center justify-between rounded-2xl px-4 py-3 transition-colors hover:bg-ivory">
             <div className="flex items-center gap-3 text-charcoal/80">
               <LogOut className="size-4" strokeWidth={1.5} />
-              <span className="text-sm">Sign out</span>
+              <span className="text-sm">Cerrar sesión</span>
             </div>
             <ChevronRight className="size-4 text-charcoal/30" />
           </Link>

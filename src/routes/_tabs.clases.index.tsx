@@ -8,8 +8,8 @@ import { classes } from "@/lib/mock/data";
 export const Route = createFileRoute("/_tabs/clases/")({
   head: () => ({
     meta: [
-      { title: "Classes — CERES Arts Company" },
-      { name: "description", content: "Your enrolled classes and schedule." },
+      { title: "Clases — CERES Arts Company" },
+      { name: "description", content: "Tus clases inscritas y horarios." },
     ],
   }),
   component: ClassesScreen,
@@ -18,10 +18,10 @@ export const Route = createFileRoute("/_tabs/clases/")({
 function ClassesScreen() {
   return (
     <>
-      <ScreenHeader eyebrow="Studio" title="Your Classes" />
+      <ScreenHeader eyebrow="Estudio" title="Tus Clases" />
       <div className="px-6 pb-2">
         <p className="text-sm leading-relaxed text-charcoal/65">
-          A curated season of practice — barre, contemporary, and ensemble work.
+          Una temporada curada de práctica — barra, contemporáneo y trabajo de ensamble.
         </p>
       </div>
       <main className="space-y-4 px-6 pt-6">
@@ -37,10 +37,10 @@ function ClassesScreen() {
                 <LaurelMark className="h-2.5 w-12 shrink-0 text-gold/40" />
               </div>
               <div className="grid grid-cols-2 gap-3 border-t border-olive/10 pt-4">
-                <Meta label="Schedule" value={c.schedule} />
-                <Meta label="Next" value={c.nextSession} />
-                <Meta label="Studio" value={c.studio} />
-                <Meta label="Level" value={c.level} />
+                <Meta label="Horario" value={c.schedule} />
+                <Meta label="Próxima" value={c.nextSession} />
+                <Meta label="Estudio" value={c.studio} />
+                <Meta label="Nivel" value={c.level} />
               </div>
             </PremiumCard>
           </Link>

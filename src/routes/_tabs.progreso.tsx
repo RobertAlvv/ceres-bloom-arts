@@ -9,8 +9,8 @@ import { classes, user } from "@/lib/mock/data";
 export const Route = createFileRoute("/_tabs/progreso")({
   head: () => ({
     meta: [
-      { title: "Progress — CERES Arts Company" },
-      { name: "description", content: "Your seasonal practice and growth." },
+      { title: "Progreso — CERES Arts Company" },
+      { name: "description", content: "Tu práctica y crecimiento de temporada." },
     ],
   }),
   component: ProgressScreen,
@@ -19,19 +19,19 @@ export const Route = createFileRoute("/_tabs/progreso")({
 function ProgressScreen() {
   return (
     <>
-      <ScreenHeader eyebrow="Your Journey" title="Progress" />
+      <ScreenHeader eyebrow="Tu Trayectoria" title="Progreso" />
       <main className="space-y-8 px-6 pt-4">
         <PremiumCard className="flex items-center gap-6 bg-cream/30">
           <ProgressRing value={user.attendance} size={96} stroke={8} />
           <div className="space-y-1">
-            <p className="font-serif text-xl italic text-olive">Season I</p>
-            <p className="text-xs leading-relaxed text-charcoal/60">21 of 25 sessions completed. {user.streak}-day streak.</p>
+            <p className="font-serif text-xl italic text-olive">Temporada I</p>
+            <p className="text-xs leading-relaxed text-charcoal/60">21 de 25 sesiones completadas. Racha de {user.streak} días.</p>
             <LaurelMark className="mt-2 h-2.5 w-12 text-gold/50" />
           </div>
         </PremiumCard>
 
         <section>
-          <SectionHeader eyebrow="By discipline" />
+          <SectionHeader eyebrow="Por disciplina" />
           <div className="space-y-3">
             {classes.map((c) => (
               <PremiumCard key={c.id} className="bg-cream/30">

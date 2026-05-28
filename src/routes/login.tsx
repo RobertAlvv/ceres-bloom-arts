@@ -6,8 +6,8 @@ import { LaurelMark } from "@/components/ceres/LaurelMark";
 export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
-      { title: "Sign in — CERES Arts Company" },
-      { name: "description", content: "Sign in to your CERES Arts Company account." },
+      { title: "Iniciar sesión — CERES Arts Company" },
+      { name: "description", content: "Inicia sesión en tu cuenta de CERES Arts Company." },
     ],
   }),
   component: LoginScreen,
@@ -35,21 +35,21 @@ function LoginScreen() {
         </div>
 
         <div className="mt-10 space-y-2 text-center">
-          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-gold">Welcome back</p>
-          <h1 className="font-serif text-4xl italic leading-tight text-olive">Return to the studio</h1>
+          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-gold">Bienvenida de nuevo</p>
+          <h1 className="font-serif text-4xl italic leading-tight text-olive">Regresa al estudio</h1>
         </div>
 
         <form onSubmit={onSubmit} className="mt-10 space-y-5">
-          <Field label="Email" value={email} onChange={setEmail} type="email" autoComplete="email" />
-          <Field label="Password" value={password} onChange={setPassword} type="password" autoComplete="current-password" />
+          <Field label="Correo" value={email} onChange={setEmail} type="email" autoComplete="email" />
+          <Field label="Contraseña" value={password} onChange={setPassword} type="password" autoComplete="current-password" />
           <button type="submit" className="mt-4 w-full rounded-2xl bg-olive py-4 text-sm font-semibold uppercase tracking-[0.2em] text-ivory shadow-soft transition-transform active:scale-[0.98]">
-            Sign in
+            Iniciar sesión
           </button>
         </form>
 
         <div className="mt-auto pt-10 text-center text-[11px] uppercase tracking-[0.2em] text-charcoal/45">
-          New to CERES?{" "}
-          <Link to="/" className="font-semibold text-olive underline-offset-4 hover:underline">Request access</Link>
+          ¿Nueva en CERES?{" "}
+          <Link to="/" className="font-semibold text-olive underline-offset-4 hover:underline">Solicita acceso</Link>
         </div>
       </div>
     </div>

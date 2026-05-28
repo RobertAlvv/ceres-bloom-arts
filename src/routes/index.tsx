@@ -9,13 +9,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "A premium artistic academy for dance and movement. Track your classes, progress, and journey.",
+          "Una academia artística premium de danza y movimiento. Sigue tus clases, tu progreso y tu trayectoria.",
       },
       { property: "og:title", content: "CERES Arts Company" },
       {
         property: "og:description",
         content:
-          "A premium artistic academy for dance and movement.",
+          "Una academia artística premium de danza y movimiento.",
       },
     ],
   }),
@@ -43,7 +43,7 @@ function SplashScreen() {
               Est. MMXXIII
             </p>
             <h1 className="font-serif text-3xl italic text-olive">
-              An academy of movement
+              Una academia del movimiento
             </h1>
           </div>
         </div>
@@ -53,10 +53,10 @@ function SplashScreen() {
             to="/login"
             className="block w-full rounded-2xl bg-olive py-4 text-center text-sm font-semibold uppercase tracking-[0.2em] text-ivory shadow-soft transition-transform active:scale-[0.98]"
           >
-            Enter the Academy
+            Entrar a la Academia
           </Link>
           <p className="text-center text-[11px] uppercase tracking-[0.2em] text-charcoal/40">
-            Members & guests
+            Miembros e invitados
           </p>
         </div>
       </div>

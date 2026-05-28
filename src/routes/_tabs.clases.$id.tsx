@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_tabs/clases/$id")({
   head: ({ loaderData }) => ({
     meta: [
       { title: `${loaderData?.title ?? "Class"} — CERES` },
-      { name: "description", content: loaderData?.description ?? "Class detail." },
+      { name: "description", content: loaderData?.description ?? "Detalle de la clase." },
     ],
   }),
   component: ClassDetail,
@@ -44,26 +44,26 @@ function ClassDetail() {
         <OliveCard>
           <div className="mb-6 flex items-start justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">Next session</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">Próxima sesión</p>
               <p className="mt-1 font-serif text-2xl">{c.nextSession}</p>
             </div>
             <ProgressRing value={c.attendance} size={64} />
           </div>
           <button className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold py-3 text-sm font-semibold uppercase tracking-[0.2em] text-olive">
             <Check className="size-4" />
-            Confirm attendance
+            Confirmar asistencia
           </button>
         </OliveCard>
 
         <section>
-          <SectionHeader eyebrow="About this class" />
+          <SectionHeader eyebrow="Sobre esta clase" />
           <PremiumCard>
             <p className="text-sm leading-relaxed text-charcoal/75">{c.description}</p>
           </PremiumCard>
         </section>
 
         <section>
-          <SectionHeader eyebrow="Objectives" />
+          <SectionHeader eyebrow="Objetivos" />
           <PremiumCard className="space-y-3">
             {c.objectives.map((o: string, i: number) => (
               <div key={o} className="flex items-start gap-3">
@@ -77,11 +77,11 @@ function ClassDetail() {
         </section>
 
         <section>
-          <SectionHeader eyebrow="Schedule" />
+          <SectionHeader eyebrow="Horario" />
           <PremiumCard className="space-y-2 bg-cream/30">
-            <Row label="Cadence" value={c.schedule} />
-            <Row label="Studio" value={c.studio} />
-            <Row label="Teacher" value={c.teacher} />
+            <Row label="Cadencia" value={c.schedule} />
+            <Row label="Estudio" value={c.studio} />
+            <Row label="Maestro" value={c.teacher} />
           </PremiumCard>
         </section>
       </main>
