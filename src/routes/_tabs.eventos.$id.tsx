@@ -5,7 +5,7 @@ import { Chip } from "@/components/ceres/Chip";
 import { LaurelMark } from "@/components/ceres/LaurelMark";
 import { PlaceholderVisual } from "@/components/ceres/PlaceholderVisual";
 import { SectionHeader } from "@/components/ceres/SectionHeader";
-import { events } from "@/lib/mock/data";
+import { events, type EventItem } from "@/lib/mock/data";
 
 export const Route = createFileRoute("/_tabs/eventos/$id")({
   head: ({ params }) => {
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/_tabs/eventos/$id")({
 });
 
 function EventDetail() {
-  const { event } = Route.useLoaderData();
+  const { event } = Route.useLoaderData() as { event: EventItem };
   const seatsLeft = event.capacity - event.attending;
 
   return (
