@@ -68,18 +68,20 @@ function HomeScreen() {
         </section>
 
         <section>
-          <SectionHeader eyebrow="Eventos de la academia" />
-          <PremiumCard className="flex items-center gap-4">
-            <PlaceholderVisual variant="cream" className="size-20 shrink-0 rounded-2xl" />
-            <div className="flex-1">
-              <h4 className="font-serif text-lg italic text-olive">{featuredEvent.title}</h4>
-              <p className="mt-0.5 text-xs text-charcoal/60">{featuredEvent.date} · {featuredEvent.location}</p>
-              <button className="mt-3 inline-flex items-center gap-1 border-b border-gold/40 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-olive">
-                Reservar plaza
-                <ChevronRight className="size-3" />
-              </button>
-            </div>
-          </PremiumCard>
+          <SectionHeader eyebrow="Eventos de la academia" action={{ label: "Ver todos" }} />
+          <Link to="/eventos/$id" params={{ id: featuredEvent.id }} className="block transition-transform active:scale-[0.99]">
+            <PremiumCard className="flex items-center gap-4">
+              <PlaceholderVisual variant="cream" className="size-20 shrink-0 rounded-2xl" />
+              <div className="flex-1">
+                <h4 className="font-serif text-lg italic text-olive">{featuredEvent.title}</h4>
+                <p className="mt-0.5 text-xs text-charcoal/60">{featuredEvent.date} · {featuredEvent.location}</p>
+                <span className="mt-3 inline-flex items-center gap-1 border-b border-gold/40 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-olive">
+                  Reservar plaza
+                  <ChevronRight className="size-3" />
+                </span>
+              </div>
+            </PremiumCard>
+          </Link>
         </section>
 
         <section className="py-2 text-center">
