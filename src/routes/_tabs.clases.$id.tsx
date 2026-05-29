@@ -1,11 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ChevronLeft, Check } from "lucide-react";
+import { ChevronLeft, Check, Play, FileText, Headphones, Quote } from "lucide-react";
 import { OliveCard, PremiumCard } from "@/components/ceres/Card";
 import { Chip } from "@/components/ceres/Chip";
 import { ProgressRing } from "@/components/ceres/ProgressRing";
 import { SectionHeader } from "@/components/ceres/SectionHeader";
 import { LaurelMark } from "@/components/ceres/LaurelMark";
-import { classes } from "@/lib/mock/data";
+import { AttendanceDots } from "@/components/ceres/AttendanceDots";
+import { attendanceHistory, classes, classMaterials, teacherFeedback } from "@/lib/mock/data";
 
 export const Route = createFileRoute("/_tabs/clases/$id")({
   loader: ({ params }) => {
@@ -24,6 +25,9 @@ export const Route = createFileRoute("/_tabs/clases/$id")({
 
 function ClassDetail() {
   const c = Route.useLoaderData();
+  const history = attendanceHistory[c.id] ?? [];
+  const materials = classMaterials[c.id] ?? [];
+  const feedback = teacherFeedback[c.id];
   return (
     <>
       <header className="flex items-center justify-between px-6 pb-2 pt-10">
@@ -62,6 +66,35 @@ function ClassDetail() {
           </PremiumCard>
         </section>
 
+        {feedback ? (
+          <section>
+            <SectionHeader eyebrow="Nota del profesor" />
+            <PremiumCard className="bg-cream/40">
+              <Quote className="mb-3 size-4 text-gold" strokeWidth={1.5} />
+              <p className="font-serif text-lg italic leading-snug text-olive">
+                {feedback.note}
+              </p>
+              <p className="mt-3 text-[10px] uppercase tracking-[0.22em] text-gold">
+                {feedback.author} · {feedback.date}
+              </p>
+            </PremiumCard>
+          </section>
+        ) : null}
+
+        <section>
+          <SectionHeader eyebrow="Tu asistencia" />
+          <PremiumCard className="flex items-center justify-between bg-cream/30">
+            <div>
+              <p className="font-serif text-2xl italic text-olive">{Math.round(c.attendance * 100)}%</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-gold">Acumulada</p>
+            </div>
+            <div className="text-right">
+              <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-gold">Últimas 6 sesiones</p>
+              <AttendanceDots history={history} />
+            </div>
+          </PremiumCard>
+        </section>
+
         <section>
           <SectionHeader eyebrow="Objetivos" />
           <PremiumCard className="space-y-3">
@@ -75,6 +108,34 @@ function ClassDetail() {
             ))}
           </PremiumCard>
         </section>
+
+        {materials.length > 0 ? (
+          <section>
+            <SectionHeader eyebrow="Materiales" />
+            <PremiumCard className="space-y-1 bg-cream/30 p-2">
+              {materials.map((m) => (
+                <button
+                  key={m.id}
+                  className="flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-colors hover:bg-ivory"
+                >
+                  <span className="flex size-9 items-center justify-center rounded-full bg-ivory text-olive ring-1 ring-olive/10">
+                    {m.kind === "video" ? (
+                      <Play className="size-4" strokeWidth={1.5} />
+                    ) : m.kind === "audio" ? (
+                      <Headphones className="size-4" strokeWidth={1.5} />
+                    ) : (
+                      <FileText className="size-4" strokeWidth={1.5} />
+                    )}
+                  </span>
+                  <div className="flex-1">
+                    <p className="text-sm text-olive">{m.title}</p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-gold">{m.kind}</p>
+                  </div>
+                </button>
+              ))}
+            </PremiumCard>
+          </section>
+        ) : null}
 
         <section>
           <SectionHeader eyebrow="Horario" />

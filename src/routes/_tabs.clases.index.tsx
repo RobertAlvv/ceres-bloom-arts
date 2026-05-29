@@ -3,7 +3,8 @@ import { ScreenHeader } from "@/components/ceres/Shell";
 import { Chip } from "@/components/ceres/Chip";
 import { PremiumCard } from "@/components/ceres/Card";
 import { LaurelMark } from "@/components/ceres/LaurelMark";
-import { classes } from "@/lib/mock/data";
+import { AttendanceDots } from "@/components/ceres/AttendanceDots";
+import { attendanceHistory, classes } from "@/lib/mock/data";
 
 export const Route = createFileRoute("/_tabs/clases/")({
   head: () => ({
@@ -30,11 +31,26 @@ function ClassesScreen() {
             <PremiumCard className="space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <Chip tone="gold">{c.discipline}</Chip>
+                  <div className="flex items-center gap-1.5">
+                    <Chip tone="gold">{c.discipline}</Chip>
+                    {c.nextSession.toLowerCase().startsWith("hoy") ? (
+                      <Chip tone="olive">Hoy</Chip>
+                    ) : null}
+                  </div>
                   <h3 className="pt-2 font-serif text-2xl italic text-olive">{c.title}</h3>
                   <p className="text-xs text-charcoal/60">{c.teacher}</p>
                 </div>
                 <LaurelMark className="h-2.5 w-12 shrink-0 text-gold/40" />
+              </div>
+              <div className="flex items-center justify-between border-t border-olive/10 pt-4">
+                <div>
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">Asistencia</p>
+                  <p className="mt-1 font-serif text-lg italic text-olive">{Math.round(c.attendance * 100)}%</p>
+                </div>
+                <div className="text-right">
+                  <p className="mb-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">Últimas 6</p>
+                  <AttendanceDots history={attendanceHistory[c.id] ?? []} />
+                </div>
               </div>
               <div className="grid grid-cols-2 gap-3 border-t border-olive/10 pt-4">
                 <Meta label="Horario" value={c.schedule} />
