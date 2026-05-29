@@ -24,6 +24,150 @@ export const user = {
   streak: 7,
 };
 
+// Próxima clase — usado para countdown sutil en Home.
+// Se calcula dinámicamente para mantener "minutos restantes" siempre vivo.
+export function getNextClassAt(): Date {
+  const d = new Date();
+  d.setHours(d.getHours() + 2, 14, 0, 0);
+  return d;
+}
+
+export type AlertItem = {
+  id: string;
+  tone: "info" | "warn" | "soft";
+  title: string;
+  detail: string;
+};
+
+export const alerts: AlertItem[] = [
+  {
+    id: "studio-change",
+    tone: "warn",
+    title: "Cambio de sala — Ballet IV",
+    detail: "El jueves la clase se traslada al Estudio A.",
+  },
+  {
+    id: "masterclass",
+    tone: "soft",
+    title: "Masterclass · Julian Vance",
+    detail: "Quedan 5 plazas para el 08 de noviembre.",
+  },
+];
+
+// Resumen semanal — Lun → Dom. status: done | today | upcoming | rest
+export const weekSummary: { day: string; status: "done" | "today" | "upcoming" | "rest" }[] = [
+  { day: "L", status: "done" },
+  { day: "M", status: "done" },
+  { day: "X", status: "today" },
+  { day: "J", status: "upcoming" },
+  { day: "V", status: "upcoming" },
+  { day: "S", status: "upcoming" },
+  { day: "D", status: "rest" },
+];
+
+// Historial de asistencia simple por clase (últimas 6 sesiones).
+export const attendanceHistory: Record<string, ("present" | "absent" | "late")[]> = {
+  "contemporary-iii": ["present", "present", "late", "present", "present", "present"],
+  "classical-ballet": ["present", "absent", "present", "present", "present", "present"],
+  "repertoire": ["present", "present", "present", "absent", "present", "present"],
+  "jazz-foundations": ["late", "present", "present", "present", "present", "absent"],
+};
+
+// Materiales / videos por clase.
+export const classMaterials: Record<string, { id: string; title: string; kind: "video" | "lectura" | "audio" }[]> = {
+  "contemporary-iii": [
+    { id: "v1", title: "Frase de suelo — Vance", kind: "video" },
+    { id: "r1", title: "Notas sobre release", kind: "lectura" },
+  ],
+  "classical-ballet": [
+    { id: "v2", title: "Adagio en centro · referencia", kind: "video" },
+    { id: "a1", title: "Pista de barra — 3/4", kind: "audio" },
+  ],
+  "repertoire": [
+    { id: "v3", title: "Extracto Gala Vernal 2024", kind: "video" },
+  ],
+  "jazz-foundations": [
+    { id: "a2", title: "Playlist de aislamientos", kind: "audio" },
+  ],
+};
+
+// Feedback breve del profesor por clase.
+export const teacherFeedback: Record<string, { author: string; date: string; note: string }> = {
+  "contemporary-iii": {
+    author: "Maestro Vance",
+    date: "Hace 3 días",
+    note: "Cuida la respiración en el descenso. La frase larga ya empieza a respirar contigo.",
+  },
+  "classical-ballet": {
+    author: "Madame Laurent",
+    date: "Semana pasada",
+    note: "Líneas más claras en el adagio. Sigue trabajando el épaulement.",
+  },
+  "repertoire": {
+    author: "Maestra Cassel",
+    date: "Hace 5 días",
+    note: "Excelente memoria del fraseo. Prepárate para entrar en escena con el ensamble.",
+  },
+  "jazz-foundations": {
+    author: "Sr. Oliva",
+    date: "Ayer",
+    note: "Ritmo afinado. Confía más en la cadera al iniciar el aislamiento.",
+  },
+};
+
+// Objetivos con estado para Progreso.
+export type ObjectiveStatus = "done" | "in-progress" | "pending";
+export const objectivesByClass: Record<string, { text: string; status: ObjectiveStatus }[]> = {
+  "contemporary-iii": [
+    { text: "Articulación de columna en transiciones", status: "done" },
+    { text: "Memoria coreográfica en frases largas", status: "in-progress" },
+    { text: "Rango dinámico y musicalidad", status: "pending" },
+  ],
+  "classical-ballet": [
+    { text: "Claridad de línea en adagio", status: "in-progress" },
+    { text: "Resistencia en puntas", status: "pending" },
+    { text: "Épaulement y fraseo musical", status: "in-progress" },
+  ],
+  "repertoire": [
+    { text: "Encarnar intención coreográfica", status: "done" },
+    { text: "Sincronía del ensamble", status: "in-progress" },
+  ],
+  "jazz-foundations": [
+    { text: "Precisión rítmica", status: "done" },
+    { text: "Resistencia del centro", status: "pending" },
+  ],
+};
+
+// Timeline académico simple del estudiante.
+export const timeline: { id: string; date: string; title: string; detail?: string; kind: "milestone" | "feedback" | "class" }[] = [
+  { id: "t1", date: "Oct 2024", title: "Invitación a Compañía", detail: "Por Maestra Cassel", kind: "milestone" },
+  { id: "t2", date: "Sep 2024", title: "Inicio temporada I", kind: "class" },
+  { id: "t3", date: "Ago 2024", title: "30 días de práctica continua", kind: "milestone" },
+  { id: "t4", date: "Jul 2024", title: "Feedback · Vance", detail: "Frase larga sólida", kind: "feedback" },
+  { id: "t5", date: "Jun 2024", title: "Subida a Avanzado", kind: "milestone" },
+];
+
+// Progreso hacia siguiente nivel.
+export const nextLevel = {
+  current: "Avanzado",
+  next: "Compañía",
+  progress: 0.62,
+  requirements: [
+    { text: "85% de asistencia sostenida", done: true },
+    { text: "Repertorio completo de temporada", done: false },
+    { text: "Audición de primavera", done: false },
+  ],
+};
+
+// Badges del estudiante.
+export const badges = [
+  { id: "b1", name: "Constancia", detail: "30 días", earned: true },
+  { id: "b2", name: "Escena", detail: "Primer recital", earned: true },
+  { id: "b3", name: "Compañía", detail: "Invitación", earned: true },
+  { id: "b4", name: "Repertorio", detail: "Por desbloquear", earned: false },
+  { id: "b5", name: "Maestría", detail: "Por desbloquear", earned: false },
+];
+
 export const classes: ClassItem[] = [
   {
     id: "contemporary-iii",
