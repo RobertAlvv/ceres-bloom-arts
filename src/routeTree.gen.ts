@@ -15,6 +15,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as TabsProgresoRouteImport } from './routes/_tabs.progreso'
 import { Route as TabsPerfilRouteImport } from './routes/_tabs.perfil'
 import { Route as TabsHomeRouteImport } from './routes/_tabs.home'
+import { Route as TabsEventosIndexRouteImport } from './routes/_tabs.eventos.index'
 import { Route as TabsClasesIndexRouteImport } from './routes/_tabs.clases.index'
 import { Route as TabsClasesIdRouteImport } from './routes/_tabs.clases.$id'
 
@@ -47,6 +48,11 @@ const TabsHomeRoute = TabsHomeRouteImport.update({
   path: '/home',
   getParentRoute: () => TabsRoute,
 } as any)
+const TabsEventosIndexRoute = TabsEventosIndexRouteImport.update({
+  id: '/eventos/',
+  path: '/eventos/',
+  getParentRoute: () => TabsRoute,
+} as any)
 const TabsClasesIndexRoute = TabsClasesIndexRouteImport.update({
   id: '/clases/',
   path: '/clases/',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/progreso': typeof TabsProgresoRoute
   '/clases/$id': typeof TabsClasesIdRoute
   '/clases/': typeof TabsClasesIndexRoute
+  '/eventos/': typeof TabsEventosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/progreso': typeof TabsProgresoRoute
   '/clases/$id': typeof TabsClasesIdRoute
   '/clases': typeof TabsClasesIndexRoute
+  '/eventos': typeof TabsEventosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/_tabs/progreso': typeof TabsProgresoRoute
   '/_tabs/clases/$id': typeof TabsClasesIdRoute
   '/_tabs/clases/': typeof TabsClasesIndexRoute
+  '/_tabs/eventos/': typeof TabsEventosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/progreso'
     | '/clases/$id'
     | '/clases/'
+    | '/eventos/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/progreso'
     | '/clases/$id'
     | '/clases'
+    | '/eventos'
   id:
     | '__root__'
     | '/'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/_tabs/progreso'
     | '/_tabs/clases/$id'
     | '/_tabs/clases/'
+    | '/_tabs/eventos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -168,6 +180,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TabsHomeRouteImport
       parentRoute: typeof TabsRoute
     }
+    '/_tabs/eventos/': {
+      id: '/_tabs/eventos/'
+      path: '/eventos'
+      fullPath: '/eventos/'
+      preLoaderRoute: typeof TabsEventosIndexRouteImport
+      parentRoute: typeof TabsRoute
+    }
     '/_tabs/clases/': {
       id: '/_tabs/clases/'
       path: '/clases'
@@ -191,6 +210,7 @@ interface TabsRouteChildren {
   TabsProgresoRoute: typeof TabsProgresoRoute
   TabsClasesIdRoute: typeof TabsClasesIdRoute
   TabsClasesIndexRoute: typeof TabsClasesIndexRoute
+  TabsEventosIndexRoute: typeof TabsEventosIndexRoute
 }
 
 const TabsRouteChildren: TabsRouteChildren = {
@@ -199,6 +219,7 @@ const TabsRouteChildren: TabsRouteChildren = {
   TabsProgresoRoute: TabsProgresoRoute,
   TabsClasesIdRoute: TabsClasesIdRoute,
   TabsClasesIndexRoute: TabsClasesIndexRoute,
+  TabsEventosIndexRoute: TabsEventosIndexRoute,
 }
 
 const TabsRouteWithChildren = TabsRoute._addFileChildren(TabsRouteChildren)
@@ -211,3 +232,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
