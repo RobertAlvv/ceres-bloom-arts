@@ -6,7 +6,8 @@ import { PremiumCard } from "@/components/ceres/Card";
 import { ProgressRing } from "@/components/ceres/ProgressRing";
 import { SectionHeader } from "@/components/ceres/SectionHeader";
 import { LaurelMark } from "@/components/ceres/LaurelMark";
-import { achievements, user } from "@/lib/mock/data";
+import { Timeline } from "@/components/ceres/Timeline";
+import { achievements, badges, classes, nextLevel, timeline, user } from "@/lib/mock/data";
 
 export const Route = createFileRoute("/_tabs/perfil")({
   head: () => ({
@@ -59,6 +60,56 @@ function ProfileScreen() {
       </section>
 
       <section className="mt-10 px-6">
+        <SectionHeader eyebrow="Resumen académico" />
+        <PremiumCard className="space-y-4 bg-cream/30">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.22em] text-gold">Disciplinas activas</p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {Array.from(new Set(classes.map((c) => c.discipline))).map((d) => (
+                <Chip key={d} tone="ivory">{d}</Chip>
+              ))}
+            </div>
+          </div>
+          <div className="border-t border-olive/10 pt-4">
+            <div className="flex items-end justify-between">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.22em] text-gold">Camino a {nextLevel.next}</p>
+                <p className="font-serif text-lg italic text-olive">{nextLevel.current}</p>
+              </div>
+              <span className="font-serif text-base italic text-olive">{Math.round(nextLevel.progress * 100)}%</span>
+            </div>
+            <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-ivory">
+              <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${nextLevel.progress * 100}%` }} />
+            </div>
+          </div>
+        </PremiumCard>
+      </section>
+
+      <section className="mt-10 px-6">
+        <SectionHeader eyebrow="Insignias" />
+        <div className="grid grid-cols-3 gap-3">
+          {badges.map((b) => (
+            <div
+              key={b.id}
+              className={`flex flex-col items-center rounded-2xl p-3 text-center ring-1 transition ${
+                b.earned ? "bg-cream/40 ring-olive/8" : "bg-ivory ring-olive/8 opacity-55"
+              }`}
+            >
+              <div
+                className={`flex size-12 items-center justify-center rounded-full ${
+                  b.earned ? "bg-gold/20 ring-1 ring-gold/30" : "bg-cream ring-1 ring-olive/10"
+                }`}
+              >
+                <LaurelMark className={`h-2.5 w-8 ${b.earned ? "text-olive" : "text-charcoal/30"}`} />
+              </div>
+              <p className="mt-2 font-serif text-sm italic leading-tight text-olive">{b.name}</p>
+              <p className="text-[9px] uppercase tracking-[0.18em] text-charcoal/45">{b.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-10 px-6">
         <SectionHeader eyebrow="Logros" />
         <div className="space-y-2">
           {achievements.map((a) => (
@@ -74,6 +125,13 @@ function ProfileScreen() {
             </PremiumCard>
           ))}
         </div>
+      </section>
+
+      <section className="mt-10 px-6">
+        <SectionHeader eyebrow="Trayectoria" />
+        <PremiumCard className="bg-cream/20">
+          <Timeline items={timeline.slice(0, 4)} />
+        </PremiumCard>
       </section>
 
       <section className="mt-10 px-6">

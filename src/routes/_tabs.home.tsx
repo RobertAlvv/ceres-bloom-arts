@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, Image as ImageIcon, MessageCircle, ChevronRight } from "lucide-react";
+import { BookOpen, Image as ImageIcon, MessageCircle, ChevronRight, TrendingUp } from "lucide-react";
 import { AvatarBadge } from "@/components/ceres/Avatar";
 import { OliveCard, PremiumCard } from "@/components/ceres/Card";
 import { ProgressRing } from "@/components/ceres/ProgressRing";
@@ -7,7 +7,10 @@ import { SectionHeader } from "@/components/ceres/SectionHeader";
 import { Chip } from "@/components/ceres/Chip";
 import { LaurelMark } from "@/components/ceres/LaurelMark";
 import { PlaceholderVisual } from "@/components/ceres/PlaceholderVisual";
-import { classes, featuredEvent, quote, user } from "@/lib/mock/data";
+import { Countdown } from "@/components/ceres/Countdown";
+import { AlertBanner } from "@/components/ceres/AlertBanner";
+import { WeekStrip } from "@/components/ceres/WeekStrip";
+import { alerts, classes, featuredEvent, getNextClassAt, quote, user, weekSummary } from "@/lib/mock/data";
 
 export const Route = createFileRoute("/_tabs/home")({
   head: () => ({
@@ -21,6 +24,7 @@ export const Route = createFileRoute("/_tabs/home")({
 
 function HomeScreen() {
   const nextClass = classes[0];
+  const nextAt = getNextClassAt();
 
   return (
     <>
@@ -37,32 +41,70 @@ function HomeScreen() {
           <Link to="/clases/$id" params={{ id: nextClass.id }} className="block transition-transform active:scale-[0.99]">
             <OliveCard>
               <div className="mb-8 flex items-start justify-between">
-                <Chip tone="gold">Hoy próximamente</Chip>
-                <span className="text-sm font-medium text-ivory/90">16:30</span>
+                <Chip tone="gold">Próxima clase</Chip>
+                <span className="text-sm font-medium text-ivory/90">
+                  {nextAt.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}
+                </span>
               </div>
               <div className="mb-8 space-y-1">
                 <h2 className="font-serif text-4xl leading-none tracking-tight">{nextClass.title}</h2>
                 <p className="text-sm text-ivory/70">{nextClass.studio} · {nextClass.teacher}</p>
               </div>
-              <div className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold py-3 text-sm font-semibold uppercase tracking-[0.2em] text-olive">
+              <div className="mb-5 flex items-center justify-between text-ivory/75">
+                <div className="text-[10px] uppercase tracking-[0.2em] text-gold/80">Comienza</div>
+                <Countdown to={nextAt} />
+              </div>
+              <div className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold py-3 text-sm font-semibold uppercase tracking-[0.2em] text-olive transition-transform active:scale-[0.98]">
                 Confirmar asistencia
               </div>
             </OliveCard>
           </Link>
         </section>
 
-        <section className="grid grid-cols-2 gap-4">
-          <PremiumCard className="flex flex-col items-center justify-center bg-cream/40 text-center">
-            <ProgressRing value={user.attendance} size={72} />
-            <span className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Asistencia</span>
+        {alerts.length > 0 ? (
+          <section className="space-y-2">
+            <SectionHeader eyebrow="Avisos del estudio" />
+            <div className="space-y-2">
+              {alerts.map((a) => (
+                <AlertBanner key={a.id} tone={a.tone} title={a.title} detail={a.detail} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <section>
+          <SectionHeader eyebrow="Tu semana" />
+          <PremiumCard className="bg-cream/30">
+            <div className="mb-4 flex items-center justify-between">
+              <p className="font-serif text-lg italic text-olive">3 de 5 sesiones</p>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">en curso</span>
+            </div>
+            <WeekStrip days={weekSummary} />
           </PremiumCard>
+        </section>
+
+        <section className="grid grid-cols-2 gap-4">
+          <Link to="/progreso" className="block transition-transform active:scale-[0.99]">
+            <PremiumCard className="flex h-full flex-col items-center justify-center bg-cream/40 text-center">
+              <ProgressRing value={user.attendance} size={72} />
+              <span className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Asistencia</span>
+              <span className="mt-1 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.18em] text-olive/70">
+                Ver progreso <ChevronRight className="size-3" />
+              </span>
+            </PremiumCard>
+          </Link>
           <PremiumCard className="flex flex-col justify-between bg-cream/40">
             <div>
               <span className="font-serif text-4xl italic text-olive">{user.classesLeft}</span>
               <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Clases restantes</p>
             </div>
-            <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-ivory">
-              <div className="h-full w-2/3 rounded-full bg-gold" />
+            <div className="mt-4 space-y-2">
+              <div className="h-1 w-full overflow-hidden rounded-full bg-ivory">
+                <div className="h-full w-2/3 rounded-full bg-gold" />
+              </div>
+              <div className="flex items-center gap-1 text-[10px] uppercase tracking-[0.18em] text-olive/70">
+                <TrendingUp className="size-3" /> Racha de {user.streak} días
+              </div>
             </div>
           </PremiumCard>
         </section>
