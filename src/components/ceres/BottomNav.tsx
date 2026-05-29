@@ -1,9 +1,10 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Home, GraduationCap, TrendingUp, User } from "lucide-react";
+import { Home, GraduationCap, CalendarHeart, TrendingUp, User } from "lucide-react";
 
 const items = [
   { to: "/home", label: "Inicio", icon: Home },
   { to: "/clases", label: "Clases", icon: GraduationCap },
+  { to: "/eventos", label: "Eventos", icon: CalendarHeart },
   { to: "/progreso", label: "Progreso", icon: TrendingUp },
   { to: "/perfil", label: "Perfil", icon: User },
 ] as const;
