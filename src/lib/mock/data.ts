@@ -108,6 +108,128 @@ export const featuredEvent = {
     "Una velada de interpretación neoclásica. Los ensayos comienzan el sábado en la Sala Mayor.",
 };
 
+export type EventItem = {
+  id: string;
+  title: string;
+  category: "Gala" | "Masterclass" | "Audición" | "Muestra" | "Encuentro";
+  date: string;
+  time: string;
+  location: string;
+  host: string;
+  capacity: number;
+  attending: number;
+  featured?: boolean;
+  tagline: string;
+  description: string;
+  program: { time: string; title: string }[];
+  dressCode: string;
+};
+
+export const events: EventItem[] = [
+  {
+    id: "laurel-gala",
+    title: "La Gala del Laurel",
+    category: "Gala",
+    date: "24 de octubre",
+    time: "20:00 — 22:30",
+    location: "Escenario Principal",
+    host: "Compañía CERES",
+    capacity: 220,
+    attending: 184,
+    featured: true,
+    tagline: "Una velada de interpretación neoclásica.",
+    description:
+      "La cita anual de la academia. Bailarines de la compañía y alumnado avanzado presentan extractos del repertorio neoclásico y contemporáneo bajo la dirección artística de la Maestra Inés Cassel.",
+    program: [
+      { time: "20:00", title: "Apertura — Variación del Laurel" },
+      { time: "20:30", title: "Suite Neoclásica · Compañía" },
+      { time: "21:15", title: "Estreno contemporáneo · Vance" },
+      { time: "22:00", title: "Final coral y saludos" },
+    ],
+    dressCode: "Etiqueta — tonos ivory, oliva o dorado",
+  },
+  {
+    id: "masterclass-vance",
+    title: "Masterclass · Julian Vance",
+    category: "Masterclass",
+    date: "08 de noviembre",
+    time: "11:00 — 13:30",
+    location: "Estudio A",
+    host: "Maestro Julian Vance",
+    capacity: 24,
+    attending: 19,
+    tagline: "Release, peso y respiración contemporánea.",
+    description:
+      "Dos horas y media de inmersión en la técnica release con uno de los referentes europeos del contemporáneo. Cupo limitado para preservar el trabajo individual.",
+    program: [
+      { time: "11:00", title: "Calentamiento guiado en suelo" },
+      { time: "11:45", title: "Frases largas y transiciones" },
+      { time: "12:45", title: "Improvisación dirigida" },
+    ],
+    dressCode: "Ropa de ensayo neutra · pies descalzos",
+  },
+  {
+    id: "audicion-primavera",
+    title: "Audición Compañía · Primavera",
+    category: "Audición",
+    date: "15 de noviembre",
+    time: "10:00 — 14:00",
+    location: "Sala Mayor",
+    host: "Dirección Artística",
+    capacity: 60,
+    attending: 41,
+    tagline: "Convocatoria abierta para la temporada de primavera.",
+    description:
+      "Audición formal para integrar el elenco de la próxima temporada. Se evalúa técnica clásica, lenguaje contemporáneo y presencia escénica.",
+    program: [
+      { time: "10:00", title: "Barra clásica colectiva" },
+      { time: "11:30", title: "Variación contemporánea" },
+      { time: "13:00", title: "Entrevistas individuales" },
+    ],
+    dressCode: "Maillot negro · medias rosadas o naturales",
+  },
+  {
+    id: "muestra-iniciacion",
+    title: "Muestra de Iniciación",
+    category: "Muestra",
+    date: "30 de noviembre",
+    time: "18:00 — 19:30",
+    location: "Estudio II",
+    host: "Madame Beatrice Laurent",
+    capacity: 80,
+    attending: 52,
+    tagline: "Primeras puestas en escena del alumnado novel.",
+    description:
+      "Una tarde íntima en la que los grupos de iniciación comparten su trabajo de trimestre con familias y comunidad de la academia.",
+    program: [
+      { time: "18:00", title: "Bienvenida y palabras de la dirección" },
+      { time: "18:15", title: "Variaciones por niveles" },
+      { time: "19:15", title: "Cierre y brindis" },
+    ],
+    dressCode: "Vestuario asignado por clase",
+  },
+  {
+    id: "encuentro-archivo",
+    title: "Encuentro · Archivo CERES",
+    category: "Encuentro",
+    date: "12 de diciembre",
+    time: "19:00 — 20:30",
+    location: "Biblioteca",
+    host: "Maestra Inés Cassel",
+    capacity: 35,
+    attending: 22,
+    tagline: "Conversación sobre el repertorio histórico de la casa.",
+    description:
+      "Una charla abierta sobre la historia coreográfica de CERES, con proyección de archivos audiovisuales y lectura comentada de partituras de movimiento.",
+    program: [
+      { time: "19:00", title: "Introducción histórica" },
+      { time: "19:30", title: "Proyección comentada" },
+      { time: "20:10", title: "Diálogo abierto" },
+    ],
+    dressCode: "Asistencia libre",
+  },
+];
+
 export const quote = {
   text: "El movimiento es el canto del cuerpo, un lenguaje silencioso del alma.",
   author: "Martha Graham",

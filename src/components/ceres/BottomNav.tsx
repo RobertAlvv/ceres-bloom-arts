@@ -1,9 +1,10 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Home, GraduationCap, TrendingUp, User } from "lucide-react";
+import { Home, GraduationCap, CalendarHeart, TrendingUp, User } from "lucide-react";
 
 const items = [
   { to: "/home", label: "Inicio", icon: Home },
   { to: "/clases", label: "Clases", icon: GraduationCap },
+  { to: "/eventos", label: "Eventos", icon: CalendarHeart },
   { to: "/progreso", label: "Progreso", icon: TrendingUp },
   { to: "/perfil", label: "Perfil", icon: User },
 ] as const;
@@ -12,7 +13,7 @@ export function BottomNav() {
   const { pathname } = useLocation();
 
   return (
-    <nav className="fixed bottom-0 left-1/2 z-50 w-full max-w-[440px] -translate-x-1/2 border-t border-gold/15 bg-ivory/85 px-6 pb-6 pt-3 backdrop-blur-xl">
+    <nav className="fixed bottom-0 left-1/2 z-50 w-full max-w-[440px] -translate-x-1/2 border-t border-gold/15 bg-ivory/85 px-3 pb-6 pt-3 backdrop-blur-xl">
       <div className="flex items-center justify-between">
         {items.map(({ to, label, icon: Icon }) => {
           const active =
@@ -30,7 +31,7 @@ export function BottomNav() {
                 }`}
               />
               <span
-                className={`text-[10px] uppercase tracking-[0.15em] transition-colors ${
+                className={`text-[10px] uppercase tracking-[0.12em] transition-colors ${
                   active
                     ? "font-semibold text-olive"
                     : "font-medium text-charcoal/40"
