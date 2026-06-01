@@ -446,12 +446,12 @@ export const pastMemories = [
 export const favoriteEventIds = ["masterclass-vance", "encuentro-archivo"];
 
 export const quote = {
-  text: "El movimiento es el canto del cuerpo, un lenguaje silencioso del alma.",
-  author: "Martha Graham",
+  text: "La pista no se conquista, se camina. Un compás a la vez.",
+  author: "Yoandri Salas",
 };
 
 export const achievements = [
-  { id: "first-recital", title: "Primer Recital", year: 2023 },
-  { id: "30-day-streak", title: "30 Días de Práctica", year: 2024 },
-  { id: "company-invitation", title: "Invitación a la Compañía", year: 2024 },
+  { id: "first-social", title: "Primera Noche Social", year: 2023 },
+  { id: "30-day-streak", title: "30 Días en Pista", year: 2024 },
+  { id: "rueda-casino", title: "Primera Rueda de Casino", year: 2024 },
 ];
