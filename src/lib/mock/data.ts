@@ -172,7 +172,6 @@ export const badges = [
 
 export const classes: ClassItem[] = [
   {
-  {
     id: "timba-intermedio",
     title: "Timba — Salsa Cubana",
     teacher: "Yoandri Salas",
