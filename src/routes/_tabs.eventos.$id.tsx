@@ -17,7 +17,7 @@ import { LaurelMark } from "@/components/ceres/LaurelMark";
 import { PlaceholderVisual } from "@/components/ceres/PlaceholderVisual";
 import { SectionHeader } from "@/components/ceres/SectionHeader";
 import { events, type EventItem } from "@/lib/mock/data";
-import { StatusPill } from "./_tabs.eventos.index";
+import { StatusPill } from "@/components/ceres/StatusPill";
 
 export const Route = createFileRoute("/_tabs/eventos/$id")({
   head: ({ params }) => {
