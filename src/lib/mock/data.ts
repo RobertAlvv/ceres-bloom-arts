@@ -2,22 +2,23 @@ export type ClassItem = {
   id: string;
   title: string;
   teacher: string;
-  level: "Iniciación" | "Intermedio" | "Avanzado" | "Compañía";
-  discipline: "Ballet" | "Contemporáneo" | "Jazz" | "Repertorio";
+  level: "Iniciación" | "Intermedio" | "Avanzado" | "Performance";
+  discipline: "Salsa Cubana" | "Salsa On1" | "Bachata" | "Merengue";
   studio: string;
   schedule: string;
   nextSession: string;
   description: string;
   objectives: string[];
   attendance: number;
+  state?: string;
 };
 
 export const user = {
   name: "Elena",
   fullName: "Elena Marchetti",
-  tier: "Miembro de la Academia",
-  discipline: "Contemporáneo y Ballet",
-  level: "Avanzado",
+  tier: "Parte de la comunidad",
+  discipline: "Salsa Cubana · Bachata",
+  level: "Intermedio",
   joinedYear: 2023,
   attendance: 0.85,
   classesLeft: 12,
@@ -43,14 +44,14 @@ export const alerts: AlertItem[] = [
   {
     id: "studio-change",
     tone: "warn",
-    title: "Cambio de sala — Ballet IV",
-    detail: "El jueves la clase se traslada al Estudio A.",
+    title: "Cambio de sala — Salsa On1",
+    detail: "El jueves la clase se traslada al Salón Habana.",
   },
   {
     id: "masterclass",
     tone: "soft",
-    title: "Masterclass · Julian Vance",
-    detail: "Quedan 5 plazas para el 08 de noviembre.",
+    title: "Workshop · Musicalidad en Timba",
+    detail: "Quedan 5 cupos para el 08 de noviembre.",
   },
 ];
 
@@ -67,177 +68,187 @@ export const weekSummary: { day: string; status: "done" | "today" | "upcoming" |
 
 // Historial de asistencia simple por clase (últimas 6 sesiones).
 export const attendanceHistory: Record<string, ("present" | "absent" | "late")[]> = {
-  "contemporary-iii": ["present", "present", "late", "present", "present", "present"],
-  "classical-ballet": ["present", "absent", "present", "present", "present", "present"],
-  "repertoire": ["present", "present", "present", "absent", "present", "present"],
-  "jazz-foundations": ["late", "present", "present", "present", "present", "absent"],
+  "timba-intermedio": ["present", "present", "late", "present", "present", "present"],
+  "salsa-on1": ["present", "absent", "present", "present", "present", "present"],
+  "bachata-sensual": ["present", "present", "present", "absent", "present", "present"],
+  "merengue-social": ["late", "present", "present", "present", "present", "absent"],
 };
 
 // Materiales / videos por clase.
 export const classMaterials: Record<string, { id: string; title: string; kind: "video" | "lectura" | "audio" }[]> = {
-  "contemporary-iii": [
-    { id: "v1", title: "Frase de suelo — Vance", kind: "video" },
-    { id: "r1", title: "Notas sobre release", kind: "lectura" },
+  "timba-intermedio": [
+    { id: "v1", title: "Casino en pareja · referencia", kind: "video" },
+    { id: "r1", title: "Guía de cambios de mano", kind: "lectura" },
   ],
-  "classical-ballet": [
-    { id: "v2", title: "Adagio en centro · referencia", kind: "video" },
-    { id: "a1", title: "Pista de barra — 3/4", kind: "audio" },
+  "salsa-on1": [
+    { id: "v2", title: "Cross Body Lead · técnica", kind: "video" },
+    { id: "a1", title: "Playlist On1 — 95 bpm", kind: "audio" },
   ],
-  "repertoire": [
-    { id: "v3", title: "Extracto Gala Vernal 2024", kind: "video" },
+  "bachata-sensual": [
+    { id: "v3", title: "Conexión y trabajo de peso", kind: "video" },
+    { id: "a2", title: "Bachata moderna · selección", kind: "audio" },
   ],
-  "jazz-foundations": [
-    { id: "a2", title: "Playlist de aislamientos", kind: "audio" },
+  "merengue-social": [
+    { id: "a3", title: "Merengue clásico para práctica", kind: "audio" },
   ],
 };
 
 // Feedback breve del profesor por clase.
 export const teacherFeedback: Record<string, { author: string; date: string; note: string }> = {
-  "contemporary-iii": {
-    author: "Maestro Vance",
+  "timba-intermedio": {
+    author: "Yoandri Salas",
     date: "Hace 3 días",
-    note: "Cuida la respiración en el descenso. La frase larga ya empieza a respirar contigo.",
+    note: "Tu conexión ha mejorado notablemente. Confía más en la guía y deja que la cadera respire la clave.",
   },
-  "classical-ballet": {
-    author: "Madame Laurent",
+  "salsa-on1": {
+    author: "Carla Ríos",
     date: "Semana pasada",
-    note: "Líneas más claras en el adagio. Sigue trabajando el épaulement.",
+    note: "Muy buen progreso en tus giros. Mantén el trabajo de postura y eje corporal en los cambios de dirección.",
   },
-  "repertoire": {
-    author: "Maestra Cassel",
+  "bachata-sensual": {
+    author: "Diego Montes",
     date: "Hace 5 días",
-    note: "Excelente memoria del fraseo. Prepárate para entrar en escena con el ensamble.",
+    note: "Tu interpretación musical sigue creciendo. Sigue reforzando el peso corporal en cada paso lateral.",
   },
-  "jazz-foundations": {
-    author: "Sr. Oliva",
+  "merengue-social": {
+    author: "Lía Fernández",
     date: "Ayer",
-    note: "Ritmo afinado. Confía más en la cadera al iniciar el aislamiento.",
+    note: "Excelente energía durante las combinaciones. Continúa soltando los hombros para fluir con tu pareja.",
   },
 };
 
 // Objetivos con estado para Progreso.
 export type ObjectiveStatus = "done" | "in-progress" | "pending";
 export const objectivesByClass: Record<string, { text: string; status: ObjectiveStatus }[]> = {
-  "contemporary-iii": [
-    { text: "Articulación de columna en transiciones", status: "done" },
-    { text: "Memoria coreográfica en frases largas", status: "in-progress" },
-    { text: "Rango dinámico y musicalidad", status: "pending" },
+  "timba-intermedio": [
+    { text: "Trabajo de casino en pareja", status: "done" },
+    { text: "Desplazamientos circulares", status: "in-progress" },
+    { text: "Musicalidad aplicada a la clave", status: "pending" },
   ],
-  "classical-ballet": [
-    { text: "Claridad de línea en adagio", status: "in-progress" },
-    { text: "Resistencia en puntas", status: "pending" },
-    { text: "Épaulement y fraseo musical", status: "in-progress" },
+  "salsa-on1": [
+    { text: "Cross Body Lead consistente", status: "in-progress" },
+    { text: "Giros combinados con timing", status: "pending" },
+    { text: "Técnica de conducción", status: "in-progress" },
   ],
-  "repertoire": [
-    { text: "Encarnar intención coreográfica", status: "done" },
-    { text: "Sincronía del ensamble", status: "in-progress" },
+  "bachata-sensual": [
+    { text: "Conexión y respuesta en pareja", status: "done" },
+    { text: "Styling básico de torso", status: "in-progress" },
   ],
-  "jazz-foundations": [
-    { text: "Precisión rítmica", status: "done" },
-    { text: "Resistencia del centro", status: "pending" },
+  "merengue-social": [
+    { text: "Coordinación rítmica sostenida", status: "done" },
+    { text: "Cambios de dirección fluidos", status: "pending" },
   ],
 };
 
 // Timeline académico simple del estudiante.
 export const timeline: { id: string; date: string; title: string; detail?: string; kind: "milestone" | "feedback" | "class" }[] = [
-  { id: "t1", date: "Oct 2024", title: "Invitación a Compañía", detail: "Por Maestra Cassel", kind: "milestone" },
-  { id: "t2", date: "Sep 2024", title: "Inicio temporada I", kind: "class" },
+  { id: "t1", date: "Oct 2024", title: "Primera Rueda de Casino", detail: "Social de la academia", kind: "milestone" },
+  { id: "t2", date: "Sep 2024", title: "Inicio temporada de Salsa On1", kind: "class" },
   { id: "t3", date: "Ago 2024", title: "30 días de práctica continua", kind: "milestone" },
-  { id: "t4", date: "Jul 2024", title: "Feedback · Vance", detail: "Frase larga sólida", kind: "feedback" },
-  { id: "t5", date: "Jun 2024", title: "Subida a Avanzado", kind: "milestone" },
+  { id: "t4", date: "Jul 2024", title: "Feedback · Yoandri", detail: "Conexión más firme", kind: "feedback" },
+  { id: "t5", date: "Jun 2024", title: "Pasaste a nivel Intermedio", kind: "milestone" },
 ];
 
 // Progreso hacia siguiente nivel.
 export const nextLevel = {
-  current: "Avanzado",
-  next: "Compañía",
+  current: "Intermedio",
+  next: "Avanzado",
   progress: 0.62,
   requirements: [
     { text: "85% de asistencia sostenida", done: true },
-    { text: "Repertorio completo de temporada", done: false },
-    { text: "Audición de primavera", done: false },
+    { text: "Participar en 3 sociales del trimestre", done: false },
+    { text: "Workshop de musicalidad o partnerwork", done: false },
   ],
 };
 
 // Badges del estudiante.
 export const badges = [
-  { id: "b1", name: "Constancia", detail: "30 días", earned: true },
-  { id: "b2", name: "Escena", detail: "Primer recital", earned: true },
-  { id: "b3", name: "Compañía", detail: "Invitación", earned: true },
-  { id: "b4", name: "Repertorio", detail: "Por desbloquear", earned: false },
-  { id: "b5", name: "Maestría", detail: "Por desbloquear", earned: false },
+  { id: "b1", name: "Constancia", detail: "30 días en pista", earned: true },
+  { id: "b2", name: "Social", detail: "Primera noche social", earned: true },
+  { id: "b3", name: "Conexión", detail: "Partnerwork sólido", earned: true },
+  { id: "b4", name: "Musicalidad", detail: "Por desbloquear", earned: false },
+  { id: "b5", name: "Performance", detail: "Por desbloquear", earned: false },
 ];
 
 export const classes: ClassItem[] = [
   {
-    id: "contemporary-iii",
-    title: "Contemporáneo III",
-    teacher: "Maestro Julian Vance",
-    level: "Avanzado",
-    discipline: "Contemporáneo",
-    studio: "Estudio A",
-    schedule: "Lun · Mié · Vie — 16:30",
-    nextSession: "Hoy, 16:30",
+  {
+    id: "timba-intermedio",
+    title: "Timba — Salsa Cubana",
+    teacher: "Yoandri Salas",
+    level: "Intermedio",
+    discipline: "Salsa Cubana",
+    studio: "Salón Habana",
+    schedule: "Lun · Mié · Vie — 19:30",
+    nextSession: "Hoy, 19:30",
+    state: "Consolidando técnica",
     description:
-      "Un estudio avanzado de la técnica release y el trabajo de suelo, entrelazando respiración, gravedad y fraseo coreográfico en un vocabulario personal de movimiento.",
+      "Sigue desarrollando tu conexión y musicalidad. Hoy trabajaremos desplazamientos circulares, cambios de mano y figuras de casino en pareja.",
     objectives: [
-      "Refinar la articulación de la columna y las transiciones con peso",
-      "Desarrollar memoria coreográfica en frases largas",
-      "Cultivar la musicalidad y el rango dinámico",
+      "Trabajo de casino en pareja",
+      "Desplazamientos circulares y cambios de dirección",
+      "Cambios de mano fluidos",
+      "Musicalidad aplicada a la clave cubana",
     ],
     attendance: 0.92,
   },
   {
-    id: "classical-ballet",
-    title: "Ballet Clásico IV",
-    teacher: "Madame Beatrice Laurent",
-    level: "Avanzado",
-    discipline: "Ballet",
-    studio: "Estudio II",
-    schedule: "Mar · Jue — 09:30",
-    nextSession: "Mañana, 09:30",
+    id: "salsa-on1",
+    title: "Salsa On1 · LA Style",
+    teacher: "Carla Ríos",
+    level: "Intermedio",
+    discipline: "Salsa On1",
+    studio: "Salón Tropical",
+    schedule: "Mar · Jue — 20:00",
+    nextSession: "Mañana, 20:00",
+    state: "Preparando siguiente nivel",
     description:
-      "Una práctica dedicada de barra y centro arraigada en la escuela francesa, puliendo la línea, el port de bras y el adagio.",
+      "Una nueva oportunidad para fortalecer tu técnica. Trabajaremos Cross Body Lead, conducción limpia y combinaciones de giros con timing.",
     objectives: [
-      "Lograr claridad de línea en el adagio",
-      "Fortalecer la resistencia en puntas",
-      "Refinar el épaulement y el fraseo musical",
+      "Cross Body Lead con timing preciso",
+      "Giros combinados de dama y caballero",
+      "Técnica de conducción y marca",
+      "Timing y precisión sobre el 1",
     ],
     attendance: 0.88,
   },
   {
-    id: "repertoire",
-    title: "Repertorio de Compañía",
-    teacher: "Maestra Inés Cassel",
-    level: "Compañía",
-    discipline: "Repertorio",
-    studio: "Sala Mayor",
-    schedule: "Sáb — 11:00",
-    nextSession: "Sáb, 11:00",
+    id: "bachata-sensual",
+    title: "Bachata Moderna",
+    teacher: "Diego Montes",
+    level: "Intermedio",
+    discipline: "Bachata",
+    studio: "Salón Caribe",
+    schedule: "Sáb — 18:00",
+    nextSession: "Sáb, 18:00",
+    state: "Fortaleciendo conexión",
     description:
-      "Ensayos para la muestra de temporada. Extractos del repertorio neoclásico y contemporáneo seleccionados del archivo CERES.",
+      "Una sesión para profundizar la conexión en pareja y el trabajo de peso corporal, con interpretación musical aplicada a la bachata moderna.",
     objectives: [
-      "Encarnar la intención coreográfica",
-      "Sincronizar el tiempo del ensamble",
-      "Prepararse para la Gala Vernal",
+      "Conexión y respuesta en pareja",
+      "Styling básico de torso y brazos",
+      "Trabajo de peso corporal en cada paso",
+      "Interpretación musical sensible",
     ],
     attendance: 0.78,
   },
   {
-    id: "jazz-foundations",
-    title: "Fundamentos de Jazz",
-    teacher: "Sr. Mateo Oliva",
-    level: "Intermedio",
-    discipline: "Jazz",
-    studio: "Estudio B",
-    schedule: "Mié — 18:00",
-    nextSession: "Mié, 18:00",
+    id: "merengue-social",
+    title: "Merengue Social",
+    teacher: "Lía Fernández",
+    level: "Iniciación",
+    discipline: "Merengue",
+    studio: "Salón Habana",
+    schedule: "Mié — 18:30",
+    nextSession: "Mié, 18:30",
+    state: "Practicando fundamentos",
     description:
-      "Jazz lírico con sensibilidad clásica — aislamientos, síncopa y expresión estilizada.",
+      "Una clase para soltar el cuerpo y disfrutar la pista. Coordinación rítmica, fluidez corporal y figuras simples para bailar cualquier social.",
     objectives: [
-      "Fortalecer la precisión rítmica",
-      "Ampliar la calidad interpretativa",
-      "Construir resistencia sostenida del centro",
+      "Coordinación rítmica sostenida",
+      "Fluidez corporal y cadera",
+      "Cambios de dirección con la pareja",
+      "Trabajo de desplazamiento en pista",
     ],
     attendance: 0.81,
   },
@@ -245,11 +256,11 @@ export const classes: ClassItem[] = [
 
 export const featuredEvent = {
   id: "laurel-gala",
-  title: "La Gala del Laurel",
+  title: "Social de Otoño",
   date: "24 de octubre",
-  location: "Escenario Principal",
+  location: "Salón Habana",
   description:
-    "Una velada de interpretación neoclásica. Los ensayos comienzan el sábado en la Sala Mayor.",
+    "Una noche para conectar, practicar y disfrutar la pista con la comunidad.",
 };
 
 export type EventItem = {
