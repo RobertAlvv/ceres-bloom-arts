@@ -48,19 +48,19 @@ function ClassDetail() {
         <OliveCard>
           <div className="mb-6 flex items-start justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">Próxima sesión</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">Tu próxima sesión</p>
               <p className="mt-1 font-serif text-2xl">{c.nextSession}</p>
             </div>
             <ProgressRing value={c.attendance} size={64} />
           </div>
           <button className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold py-3 text-sm font-semibold uppercase tracking-[0.2em] text-olive">
             <Check className="size-4" />
-            Confirmar asistencia
+            Nos vemos en pista
           </button>
         </OliveCard>
 
         <section>
-          <SectionHeader eyebrow="Sobre esta clase" />
+          <SectionHeader eyebrow="Qué trabajaremos hoy" />
           <PremiumCard>
             <p className="text-sm leading-relaxed text-charcoal/75">{c.description}</p>
           </PremiumCard>
@@ -68,7 +68,7 @@ function ClassDetail() {
 
         {feedback ? (
           <section>
-            <SectionHeader eyebrow="Nota del profesor" />
+            <SectionHeader eyebrow="Palabras de tu instructor" />
             <PremiumCard className="bg-cream/40">
               <Quote className="mb-3 size-4 text-gold" strokeWidth={1.5} />
               <p className="font-serif text-lg italic leading-snug text-olive">
@@ -82,11 +82,11 @@ function ClassDetail() {
         ) : null}
 
         <section>
-          <SectionHeader eyebrow="Tu asistencia" />
+          <SectionHeader eyebrow="Tu constancia" />
           <PremiumCard className="flex items-center justify-between bg-cream/30">
             <div>
               <p className="font-serif text-2xl italic text-olive">{Math.round(c.attendance * 100)}%</p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-gold">Acumulada</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-gold">En lo que va de temporada</p>
             </div>
             <div className="text-right">
               <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-gold">Últimas 6 sesiones</p>
@@ -96,7 +96,7 @@ function ClassDetail() {
         </section>
 
         <section>
-          <SectionHeader eyebrow="Objetivos" />
+          <SectionHeader eyebrow="Foco de la clase" />
           <PremiumCard className="space-y-3">
             {c.objectives.map((o: string, i: number) => (
               <div key={o} className="flex items-start gap-3">
@@ -111,7 +111,7 @@ function ClassDetail() {
 
         {materials.length > 0 ? (
           <section>
-            <SectionHeader eyebrow="Materiales" />
+            <SectionHeader eyebrow="Para practicar en casa" />
             <PremiumCard className="space-y-1 bg-cream/30 p-2">
               {materials.map((m) => (
                 <button
@@ -138,11 +138,11 @@ function ClassDetail() {
         ) : null}
 
         <section>
-          <SectionHeader eyebrow="Horario" />
+          <SectionHeader eyebrow="Detalles" />
           <PremiumCard className="space-y-2 bg-cream/30">
-            <Row label="Cadencia" value={c.schedule} />
-            <Row label="Estudio" value={c.studio} />
-            <Row label="Maestro" value={c.teacher} />
+            <Row label="Días" value={c.schedule} />
+            <Row label="Salón" value={c.studio} />
+            <Row label="Instructor" value={c.teacher} />
           </PremiumCard>
         </section>
       </main>
