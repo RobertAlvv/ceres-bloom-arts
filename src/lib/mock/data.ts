@@ -267,6 +267,15 @@ export type EventItem = {
   description: string;
   program: { time: string; title: string }[];
   dressCode: string;
+  status: "upcoming" | "reserved" | "confirmed" | "limited" | "past";
+  level?: "Iniciación" | "Intermedio" | "Avanzado" | "Compañía" | "Todos";
+  duration?: string;
+  includes?: string[];
+  requirements?: string[];
+  instructor?: string;
+  daysUntil?: number;
+  targetAt?: string; // ISO para countdown
+  memories?: { id: string; caption: string; variant: "olive" | "cream" | "gold" }[];
 };
 
 export const events: EventItem[] = [
@@ -291,6 +300,18 @@ export const events: EventItem[] = [
       { time: "22:00", title: "Final coral y saludos" },
     ],
     dressCode: "Etiqueta — tonos ivory, oliva o dorado",
+    status: "confirmed",
+    level: "Todos",
+    duration: "2h 30m",
+    instructor: "Dirección · Inés Cassel",
+    includes: ["Programa impreso", "Brindis posterior", "Acceso a backstage"],
+    requirements: ["Reserva confirmada", "Llegada 30 min antes"],
+    daysUntil: 12,
+    memories: [
+      { id: "m1", caption: "Gala 2023 · Apertura", variant: "olive" },
+      { id: "m2", caption: "Saludo final", variant: "gold" },
+      { id: "m3", caption: "Backstage", variant: "cream" },
+    ],
   },
   {
     id: "masterclass-vance",
@@ -311,6 +332,17 @@ export const events: EventItem[] = [
       { time: "12:45", title: "Improvisación dirigida" },
     ],
     dressCode: "Ropa de ensayo neutra · pies descalzos",
+    status: "limited",
+    level: "Avanzado",
+    duration: "2h 30m",
+    instructor: "Maestro Julian Vance",
+    includes: ["Material de trabajo", "Grabación personal", "Feedback individual"],
+    requirements: ["Nivel intermedio-avanzado", "Experiencia en suelo"],
+    daysUntil: 27,
+    memories: [
+      { id: "m1", caption: "Masterclass · 2024", variant: "gold" },
+      { id: "m2", caption: "Trabajo de suelo", variant: "olive" },
+    ],
   },
   {
     id: "audicion-primavera",
@@ -331,6 +363,13 @@ export const events: EventItem[] = [
       { time: "13:00", title: "Entrevistas individuales" },
     ],
     dressCode: "Maillot negro · medias rosadas o naturales",
+    status: "reserved",
+    level: "Avanzado",
+    duration: "4h",
+    instructor: "Dirección Artística",
+    includes: ["Acceso a sala", "Hoja de evaluación", "Entrevista personal"],
+    requirements: ["Nivel avanzado", "Carta de motivación"],
+    daysUntil: 34,
   },
   {
     id: "muestra-iniciacion",
@@ -351,6 +390,12 @@ export const events: EventItem[] = [
       { time: "19:15", title: "Cierre y brindis" },
     ],
     dressCode: "Vestuario asignado por clase",
+    status: "upcoming",
+    level: "Iniciación",
+    duration: "1h 30m",
+    instructor: "Madame Beatrice Laurent",
+    includes: ["Programa", "Brindis"],
+    daysUntil: 49,
   },
   {
     id: "encuentro-archivo",
@@ -371,8 +416,24 @@ export const events: EventItem[] = [
       { time: "20:10", title: "Diálogo abierto" },
     ],
     dressCode: "Asistencia libre",
+    status: "upcoming",
+    level: "Todos",
+    duration: "1h 30m",
+    instructor: "Maestra Inés Cassel",
+    includes: ["Material de archivo", "Lectura comentada"],
+    daysUntil: 61,
   },
 ];
+
+// Galería pasada — memorias generales de la academia.
+export const pastMemories = [
+  { id: "p1", title: "Gala del Laurel 2023", date: "Oct 2023", variant: "olive" as const },
+  { id: "p2", title: "Masterclass Vance · I", date: "Mar 2024", variant: "gold" as const },
+  { id: "p3", title: "Muestra de Primavera", date: "May 2024", variant: "cream" as const },
+];
+
+// Eventos favoritos del estudiante (ids).
+export const favoriteEventIds = ["masterclass-vance", "encuentro-archivo"];
 
 export const quote = {
   text: "El movimiento es el canto del cuerpo, un lenguaje silencioso del alma.",

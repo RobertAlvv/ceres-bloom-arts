@@ -1,11 +1,23 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Calendar, Clock, MapPin, Users } from "lucide-react";
+import {
+  ArrowLeft,
+  Bookmark,
+  CalendarPlus,
+  Check,
+  Clock,
+  Gem,
+  MapPin,
+  Share2,
+  Sparkles,
+  Users,
+} from "lucide-react";
 import { OliveCard, PremiumCard } from "@/components/ceres/Card";
 import { Chip } from "@/components/ceres/Chip";
 import { LaurelMark } from "@/components/ceres/LaurelMark";
 import { PlaceholderVisual } from "@/components/ceres/PlaceholderVisual";
 import { SectionHeader } from "@/components/ceres/SectionHeader";
 import { events, type EventItem } from "@/lib/mock/data";
+import { StatusPill } from "@/components/ceres/StatusPill";
 
 export const Route = createFileRoute("/_tabs/eventos/$id")({
   head: ({ params }) => {
@@ -38,6 +50,19 @@ export const Route = createFileRoute("/_tabs/eventos/$id")({
 function EventDetail() {
   const { event } = Route.useLoaderData() as { event: EventItem };
   const seatsLeft = event.capacity - event.attending;
+  const fillPct = Math.min(100, Math.round((event.attending / event.capacity) * 100));
+  const related = events
+    .filter((e) => e.id !== event.id && (e.category === event.category || e.level === event.level))
+    .slice(0, 3);
+
+  const cta =
+    event.status === "confirmed"
+      ? "Asistencia confirmada"
+      : event.status === "reserved"
+        ? "Confirmar asistencia"
+        : event.status === "past"
+          ? "Ver memorias"
+          : "Reservar mi plaza";
 
   return (
     <>
@@ -49,7 +74,14 @@ function EventDetail() {
           <ArrowLeft className="size-3.5" strokeWidth={2} />
           Eventos
         </Link>
-        <Chip tone="gold">{event.category}</Chip>
+        <div className="flex items-center gap-2">
+          <button className="grid size-8 place-items-center rounded-full border border-olive/15 text-olive/70">
+            <Bookmark className="size-3.5" strokeWidth={1.5} />
+          </button>
+          <button className="grid size-8 place-items-center rounded-full border border-olive/15 text-olive/70">
+            <Share2 className="size-3.5" strokeWidth={1.5} />
+          </button>
+        </div>
       </header>
 
       <main className="space-y-7 px-6 pt-4">
@@ -58,6 +90,16 @@ function EventDetail() {
             variant={event.category === "Masterclass" ? "gold" : "olive"}
             className="aspect-[5/4] w-full rounded-[2rem]"
           />
+          <div className="absolute left-5 top-5 flex items-center gap-2">
+            <Chip tone="gold">{event.category}</Chip>
+            <StatusPill status={event.status} variant="dark" />
+          </div>
+          {event.daysUntil != null && event.status !== "past" ? (
+            <div className="absolute right-5 top-5 rounded-full bg-ivory/15 px-3 py-1.5 text-ivory backdrop-blur-md">
+              <span className="text-[9px] uppercase tracking-[0.22em] text-gold">Faltan</span>
+              <span className="ml-2 font-serif text-sm italic">{event.daysUntil} días</span>
+            </div>
+          ) : null}
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-olive-deep/85 via-olive/40 to-transparent p-6 text-ivory">
             <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-gold">
               {event.date}
@@ -70,10 +112,35 @@ function EventDetail() {
         </section>
 
         <section className="grid grid-cols-2 gap-3">
-          <DetailTile icon={<Calendar className="size-4" strokeWidth={1.5} />} label="Fecha" value={event.date} />
           <DetailTile icon={<Clock className="size-4" strokeWidth={1.5} />} label="Horario" value={event.time} />
+          <DetailTile icon={<Sparkles className="size-4" strokeWidth={1.5} />} label="Duración" value={event.duration ?? "—"} />
           <DetailTile icon={<MapPin className="size-4" strokeWidth={1.5} />} label="Lugar" value={event.location} />
-          <DetailTile icon={<Users className="size-4" strokeWidth={1.5} />} label="Plazas" value={`${seatsLeft} libres`} />
+          <DetailTile icon={<Gem className="size-4" strokeWidth={1.5} />} label="Nivel" value={event.level ?? "Todos"} />
+        </section>
+
+        <section>
+          <PremiumCard>
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
+                  Participación
+                </p>
+                <p className="mt-1 font-serif text-lg italic text-olive">
+                  {event.attending} de {event.capacity} confirmados
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.2em] text-olive/70">
+                <Users className="size-3.5" strokeWidth={1.5} />
+                {seatsLeft} libres
+              </span>
+            </div>
+            <div className="mt-4 h-1 overflow-hidden rounded-full bg-olive/8">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-olive to-gold"
+                style={{ width: `${fillPct}%` }}
+              />
+            </div>
+          </PremiumCard>
         </section>
 
         <section>
@@ -87,11 +154,41 @@ function EventDetail() {
                 Anfitrión
               </p>
               <p className="mt-1 font-serif text-lg italic text-olive">
-                {event.host}
+                {event.instructor ?? event.host}
               </p>
             </div>
           </PremiumCard>
         </section>
+
+        {event.includes && event.includes.length > 0 ? (
+          <section>
+            <SectionHeader eyebrow="Qué incluye" />
+            <PremiumCard>
+              <ul className="space-y-3">
+                {event.includes.map((it) => (
+                  <li key={it} className="flex items-center gap-3 text-sm text-charcoal/75">
+                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-gold/15 text-gold">
+                      <Check className="size-3" strokeWidth={2.5} />
+                    </span>
+                    {it}
+                  </li>
+                ))}
+              </ul>
+              {event.requirements && event.requirements.length > 0 ? (
+                <div className="mt-5 border-t border-olive/10 pt-4">
+                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
+                    Requisitos
+                  </p>
+                  <ul className="space-y-1.5 text-xs text-charcoal/65">
+                    {event.requirements.map((r) => (
+                      <li key={r}>· {r}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </PremiumCard>
+          </section>
+        ) : null}
 
         <section>
           <SectionHeader eyebrow="Programa de la velada" />
@@ -128,12 +225,72 @@ function EventDetail() {
           </OliveCard>
         </section>
 
+        {event.memories && event.memories.length > 0 ? (
+          <section>
+            <SectionHeader eyebrow="Memorias · Ediciones pasadas" />
+            <div className="-mx-6 overflow-x-auto px-6 pb-2">
+              <div className="flex gap-3">
+                {event.memories.map((m) => (
+                  <div key={m.id} className="w-40 shrink-0">
+                    <PlaceholderVisual variant={m.variant} className="aspect-[3/4] w-full rounded-2xl" />
+                    <p className="mt-2 px-1 font-serif text-xs italic leading-tight text-olive">
+                      {m.caption}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {related.length > 0 ? (
+          <section>
+            <SectionHeader eyebrow="Te puede interesar" />
+            <div className="space-y-3">
+              {related.map((e) => (
+                <Link
+                  key={e.id}
+                  to="/eventos/$id"
+                  params={{ id: e.id }}
+                  className="block transition-transform active:scale-[0.99]"
+                >
+                  <PremiumCard className="flex items-center gap-3">
+                    <PlaceholderVisual
+                      variant={e.category === "Masterclass" ? "gold" : e.category === "Gala" ? "olive" : "cream"}
+                      className="size-14 shrink-0 rounded-xl"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">
+                        {e.category}
+                      </p>
+                      <p className="truncate font-serif text-base italic text-olive">
+                        {e.title}
+                      </p>
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-charcoal/50">
+                        {e.date}
+                      </p>
+                    </div>
+                  </PremiumCard>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         <section className="sticky bottom-24 pt-2">
-          <button className="flex w-full items-center justify-center gap-2 rounded-2xl bg-olive py-4 text-sm font-semibold uppercase tracking-[0.22em] text-ivory shadow-elevated">
-            Reservar mi plaza
-          </button>
+          <div className="flex items-center gap-2">
+            <button className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-olive py-4 text-sm font-semibold uppercase tracking-[0.22em] text-ivory shadow-elevated">
+              {event.status === "confirmed" ? (
+                <Check className="size-4" strokeWidth={2} />
+              ) : null}
+              {cta}
+            </button>
+            <button className="grid size-14 shrink-0 place-items-center rounded-2xl bg-ivory text-olive ring-1 ring-olive/15 shadow-soft">
+              <CalendarPlus className="size-5" strokeWidth={1.5} />
+            </button>
+          </div>
           <p className="mt-2 text-center text-[10px] uppercase tracking-[0.2em] text-charcoal/45">
-            {event.attending} miembros confirmados
+            {event.attending} miembros confirmados · {event.host}
           </p>
         </section>
       </main>
