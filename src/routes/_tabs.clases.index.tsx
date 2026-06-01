@@ -19,10 +19,10 @@ export const Route = createFileRoute("/_tabs/clases/")({
 function ClassesScreen() {
   return (
     <>
-      <ScreenHeader eyebrow="Estudio" title="Tus Clases" />
+      <ScreenHeader eyebrow="Tu pista" title="Sigue construyendo tu movimiento" />
       <div className="px-6 pb-2">
         <p className="text-sm leading-relaxed text-charcoal/65">
-          Una temporada curada de práctica — barra, contemporáneo y trabajo de ensamble.
+          Tus sesiones de la semana — Salsa Cubana, Bachata, On1 y Merengue, lado a lado.
         </p>
       </div>
       <main className="space-y-4 px-6 pt-6">
@@ -34,28 +34,31 @@ function ClassesScreen() {
                   <div className="flex items-center gap-1.5">
                     <Chip tone="gold">{c.discipline}</Chip>
                     {c.nextSession.toLowerCase().startsWith("hoy") ? (
-                      <Chip tone="olive">Hoy</Chip>
+                      <Chip tone="olive">Hoy en pista</Chip>
                     ) : null}
                   </div>
                   <h3 className="pt-2 font-serif text-2xl italic text-olive">{c.title}</h3>
                   <p className="text-xs text-charcoal/60">{c.teacher}</p>
+                  {c.state ? (
+                    <p className="pt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold/80">{c.state}</p>
+                  ) : null}
                 </div>
                 <LaurelMark className="h-2.5 w-12 shrink-0 text-gold/40" />
               </div>
               <div className="flex items-center justify-between border-t border-olive/10 pt-4">
                 <div>
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">Asistencia</p>
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">Constancia</p>
                   <p className="mt-1 font-serif text-lg italic text-olive">{Math.round(c.attendance * 100)}%</p>
                 </div>
                 <div className="text-right">
-                  <p className="mb-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">Últimas 6</p>
+                  <p className="mb-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">Últimas 6 sesiones</p>
                   <AttendanceDots history={attendanceHistory[c.id] ?? []} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3 border-t border-olive/10 pt-4">
                 <Meta label="Horario" value={c.schedule} />
-                <Meta label="Próxima" value={c.nextSession} />
-                <Meta label="Estudio" value={c.studio} />
+                <Meta label="Próxima sesión" value={c.nextSession} />
+                <Meta label="Salón" value={c.studio} />
                 <Meta label="Nivel" value={c.level} />
               </div>
             </PremiumCard>
