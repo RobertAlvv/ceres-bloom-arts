@@ -142,11 +142,12 @@ export const objectivesByClass: Record<string, { text: string; status: Objective
 
 // Timeline académico simple del estudiante.
 export const timeline: { id: string; date: string; title: string; detail?: string; kind: "milestone" | "feedback" | "class" }[] = [
-  { id: "t1", date: "Oct 2024", title: "Primera Rueda de Casino", detail: "Social de la academia", kind: "milestone" },
-  { id: "t2", date: "Sep 2024", title: "Inicio temporada de Salsa On1", kind: "class" },
-  { id: "t3", date: "Ago 2024", title: "30 días de práctica continua", kind: "milestone" },
-  { id: "t4", date: "Jul 2024", title: "Feedback · Yoandri", detail: "Conexión más firme", kind: "feedback" },
-  { id: "t5", date: "Jun 2024", title: "Pasaste a nivel Intermedio", kind: "milestone" },
+  { id: "t1", date: "Oct 2024", title: "Tu primera Rueda de Casino", detail: "Social de la academia", kind: "milestone" },
+  { id: "t2", date: "Sep 2024", title: "Te sumaste a Salsa On1", detail: "Nueva disciplina en tu camino", kind: "class" },
+  { id: "t3", date: "Ago 2024", title: "30 noches seguidas en pista", kind: "milestone" },
+  { id: "t4", date: "Jul 2024", title: "Palabras de Yoandri", detail: "Tu conexión se siente más firme", kind: "feedback" },
+  { id: "t5", date: "Jun 2024", title: "Subiste de nivel: Intermedio", kind: "milestone" },
+  { id: "t6", date: "Mar 2023", title: "Te uniste a la comunidad", detail: "Primer paso en CERES", kind: "milestone" },
 ];
 
 // Progreso hacia siguiente nivel.
@@ -155,19 +156,20 @@ export const nextLevel = {
   next: "Avanzado",
   progress: 0.62,
   requirements: [
-    { text: "85% de asistencia sostenida", done: true },
-    { text: "Participar en 3 sociales del trimestre", done: false },
-    { text: "Workshop de musicalidad o partnerwork", done: false },
+    { text: "Mantener constancia en cada semana", done: true },
+    { text: "Compartir 3 sociales del trimestre", done: false },
+    { text: "Vivir un workshop de musicalidad o partnerwork", done: false },
   ],
 };
 
 // Badges del estudiante.
 export const badges = [
-  { id: "b1", name: "Constancia", detail: "30 días en pista", earned: true },
-  { id: "b2", name: "Social", detail: "Primera noche social", earned: true },
-  { id: "b3", name: "Conexión", detail: "Partnerwork sólido", earned: true },
-  { id: "b4", name: "Musicalidad", detail: "Por desbloquear", earned: false },
-  { id: "b5", name: "Performance", detail: "Por desbloquear", earned: false },
+  { id: "b1", name: "Primer Paso", detail: "Te uniste a la pista", earned: true },
+  { id: "b2", name: "Siempre en Movimiento", detail: "30 noches bailando", earned: true },
+  { id: "b3", name: "Social Dancer", detail: "Tu primera noche social", earned: true },
+  { id: "b4", name: "Amante de la Timba", detail: "Conexión con la clave", earned: true },
+  { id: "b5", name: "Bachatero en Evolución", detail: "Sigue creciendo", earned: false },
+  { id: "b6", name: "Ritmo Imparable", detail: "Por desbloquear", earned: false },
 ];
 
 export const classes: ClassItem[] = [
