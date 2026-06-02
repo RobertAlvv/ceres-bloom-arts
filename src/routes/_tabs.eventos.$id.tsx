@@ -57,12 +57,12 @@ function EventDetail() {
 
   const cta =
     event.status === "confirmed"
-      ? "Asistencia confirmada"
+      ? "Nos vemos en la pista"
       : event.status === "reserved"
-        ? "Confirmar asistencia"
+        ? "Confirmar mi lugar"
         : event.status === "past"
-          ? "Ver memorias"
-          : "Reservar mi plaza";
+          ? "Ver memorias de la noche"
+          : "Reservar mi lugar";
 
   return (
     <>
@@ -87,7 +87,7 @@ function EventDetail() {
       <main className="space-y-7 px-6 pt-4">
         <section className="relative overflow-hidden rounded-[2rem]">
           <PlaceholderVisual
-            variant={event.category === "Masterclass" ? "gold" : "olive"}
+            variant={event.category === "Workshop" ? "gold" : "olive"}
             className="aspect-[5/4] w-full rounded-[2rem]"
           />
           <div className="absolute left-5 top-5 flex items-center gap-2">
@@ -96,7 +96,7 @@ function EventDetail() {
           </div>
           {event.daysUntil != null && event.status !== "past" ? (
             <div className="absolute right-5 top-5 rounded-full bg-ivory/15 px-3 py-1.5 text-ivory backdrop-blur-md">
-              <span className="text-[9px] uppercase tracking-[0.22em] text-gold">Faltan</span>
+              <span className="text-[9px] uppercase tracking-[0.22em] text-gold">En</span>
               <span className="ml-2 font-serif text-sm italic">{event.daysUntil} días</span>
             </div>
           ) : null}
@@ -114,7 +114,7 @@ function EventDetail() {
         <section className="grid grid-cols-2 gap-3">
           <DetailTile icon={<Clock className="size-4" strokeWidth={1.5} />} label="Horario" value={event.time} />
           <DetailTile icon={<Sparkles className="size-4" strokeWidth={1.5} />} label="Duración" value={event.duration ?? "—"} />
-          <DetailTile icon={<MapPin className="size-4" strokeWidth={1.5} />} label="Lugar" value={event.location} />
+          <DetailTile icon={<MapPin className="size-4" strokeWidth={1.5} />} label="Salón" value={event.location} />
           <DetailTile icon={<Gem className="size-4" strokeWidth={1.5} />} label="Nivel" value={event.level ?? "Todos"} />
         </section>
 
@@ -123,15 +123,15 @@ function EventDetail() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
-                  Participación
+                  La pista se va llenando
                 </p>
                 <p className="mt-1 font-serif text-lg italic text-olive">
-                  {event.attending} de {event.capacity} confirmados
+                  {event.attending} de {event.capacity} bailarines confirmados
                 </p>
               </div>
               <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.2em] text-olive/70">
                 <Users className="size-3.5" strokeWidth={1.5} />
-                {seatsLeft} libres
+                {seatsLeft} lugares libres
               </span>
             </div>
             <div className="mt-4 h-1 overflow-hidden rounded-full bg-olive/8">
@@ -144,14 +144,14 @@ function EventDetail() {
         </section>
 
         <section>
-          <SectionHeader eyebrow="Sobre el evento" />
+          <SectionHeader eyebrow="Sobre esta experiencia" />
           <PremiumCard>
             <p className="text-sm leading-relaxed text-charcoal/75">
               {event.description}
             </p>
             <div className="mt-4 border-t border-olive/10 pt-4">
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
-                Anfitrión
+                Quien te acompaña
               </p>
               <p className="mt-1 font-serif text-lg italic text-olive">
                 {event.instructor ?? event.host}
@@ -162,7 +162,7 @@ function EventDetail() {
 
         {event.includes && event.includes.length > 0 ? (
           <section>
-            <SectionHeader eyebrow="Qué incluye" />
+            <SectionHeader eyebrow="Qué vas a vivir" />
             <PremiumCard>
               <ul className="space-y-3">
                 {event.includes.map((it) => (
@@ -177,7 +177,7 @@ function EventDetail() {
               {event.requirements && event.requirements.length > 0 ? (
                 <div className="mt-5 border-t border-olive/10 pt-4">
                   <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
-                    Requisitos
+                    Antes de venir
                   </p>
                   <ul className="space-y-1.5 text-xs text-charcoal/65">
                     {event.requirements.map((r) => (
@@ -191,7 +191,7 @@ function EventDetail() {
         ) : null}
 
         <section>
-          <SectionHeader eyebrow="Programa de la velada" />
+          <SectionHeader eyebrow="Así fluye la noche" />
           <PremiumCard>
             <ol className="space-y-4">
               {event.program.map((p, i) => (
@@ -216,7 +216,7 @@ function EventDetail() {
             <div className="text-center">
               <LaurelMark className="mx-auto h-3 w-14 text-gold/80" />
               <p className="mt-3 text-[10px] uppercase tracking-[0.24em] text-gold">
-                Etiqueta
+                Para vestir
               </p>
               <p className="mt-2 font-serif text-lg italic text-ivory">
                 {event.dressCode}
@@ -227,7 +227,7 @@ function EventDetail() {
 
         {event.memories && event.memories.length > 0 ? (
           <section>
-            <SectionHeader eyebrow="Memorias · Ediciones pasadas" />
+            <SectionHeader eyebrow="Noches anteriores" />
             <div className="-mx-6 overflow-x-auto px-6 pb-2">
               <div className="flex gap-3">
                 {event.memories.map((m) => (
@@ -245,7 +245,7 @@ function EventDetail() {
 
         {related.length > 0 ? (
           <section>
-            <SectionHeader eyebrow="Te puede interesar" />
+            <SectionHeader eyebrow="También para ti" />
             <div className="space-y-3">
               {related.map((e) => (
                 <Link
@@ -256,7 +256,7 @@ function EventDetail() {
                 >
                   <PremiumCard className="flex items-center gap-3">
                     <PlaceholderVisual
-                      variant={e.category === "Masterclass" ? "gold" : e.category === "Gala" ? "olive" : "cream"}
+                      variant={e.category === "Workshop" ? "gold" : e.category === "Social" ? "olive" : "cream"}
                       className="size-14 shrink-0 rounded-xl"
                     />
                     <div className="min-w-0 flex-1">
@@ -290,7 +290,7 @@ function EventDetail() {
             </button>
           </div>
           <p className="mt-2 text-center text-[10px] uppercase tracking-[0.2em] text-charcoal/45">
-            {event.attending} miembros confirmados · {event.host}
+            {event.attending} bailarines confirmados · {event.host}
           </p>
         </section>
       </main>
