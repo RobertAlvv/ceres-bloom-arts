@@ -152,7 +152,7 @@ function HomeScreen() {
           </div>
         </section>
 
-        <section>
+        {/* <section>
           <SectionHeader eyebrow="Tu paso a paso" />
           <div className="space-y-2">
             {[
@@ -167,7 +167,7 @@ function HomeScreen() {
               </div>
             ))}
           </div>
-        </section>
+        </section> */}
       </main>
     </>
   );
