@@ -9,27 +9,27 @@ export function StatusPill({
 }) {
   const map: Record<EventItem["status"], { label: string; light: string; dark: string }> = {
     upcoming: {
-      label: "Próximo",
+      label: "Próximo encuentro",
       light: "bg-olive/8 text-olive border-olive/15",
       dark: "bg-ivory/10 text-ivory border-ivory/20",
     },
     reserved: {
-      label: "Reservado",
+      label: "Tu lugar reservado",
       light: "bg-gold/15 text-olive border-gold/30",
       dark: "bg-gold/20 text-gold border-gold/30",
     },
     confirmed: {
-      label: "Confirmado",
+      label: "Nos vemos en pista",
       light: "bg-olive text-ivory border-olive",
       dark: "bg-gold text-olive border-gold",
     },
     limited: {
-      label: "Cupos limitados",
+      label: "Últimos lugares",
       light: "bg-gold/10 text-gold border-gold/40",
       dark: "bg-gold/20 text-gold border-gold/40",
     },
     past: {
-      label: "Finalizado",
+      label: "Noche vivida",
       light: "bg-charcoal/5 text-charcoal/55 border-charcoal/10",
       dark: "bg-ivory/5 text-ivory/60 border-ivory/10",
     },

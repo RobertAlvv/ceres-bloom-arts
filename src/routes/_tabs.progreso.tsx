@@ -26,23 +26,23 @@ function ProgressScreen() {
 
   return (
     <>
-      <ScreenHeader eyebrow="Tu Trayectoria" title="Progreso" />
+      <ScreenHeader eyebrow="Tu evolución" title="Cada paso cuenta" />
       <main className="space-y-8 px-6 pt-4">
         <PremiumCard className="flex items-center gap-6 bg-cream/30">
           <ProgressRing value={user.attendance} size={96} stroke={8} />
           <div className="space-y-1">
-            <p className="font-serif text-xl italic text-olive">Temporada I</p>
-            <p className="text-xs leading-relaxed text-charcoal/60">21 de 25 sesiones completadas. Racha de {user.streak} días.</p>
+            <p className="font-serif text-xl italic text-olive">El ritmo te acompaña</p>
+            <p className="text-xs leading-relaxed text-charcoal/60">Has mantenido tu constancia en las últimas semanas. {user.streak} noches seguidas bailando.</p>
             <LaurelMark className="mt-2 h-2.5 w-12 text-gold/50" />
           </div>
         </PremiumCard>
 
         <section>
-          <SectionHeader eyebrow="Hacia el siguiente nivel" />
+          <SectionHeader eyebrow="Tu camino continúa" />
           <PremiumCard className="space-y-4">
             <div className="flex items-end justify-between">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.22em] text-gold">Actual · {nextLevel.current}</p>
+                <p className="text-[10px] uppercase tracking-[0.22em] text-gold">Hoy bailas · {nextLevel.current}</p>
                 <p className="font-serif text-2xl italic text-olive">→ {nextLevel.next}</p>
               </div>
               <span className="font-serif text-xl italic text-olive">{Math.round(nextLevel.progress * 100)}%</span>
@@ -66,16 +66,16 @@ function ProgressScreen() {
         <section className="grid grid-cols-2 gap-3">
           <PremiumCard className="bg-cream/30 text-center">
             <p className="font-serif text-4xl italic text-olive">{done}</p>
-            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Objetivos cumplidos</p>
+            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Logros conseguidos</p>
           </PremiumCard>
           <PremiumCard className="bg-cream/30 text-center">
             <p className="font-serif text-4xl italic text-olive">{pending}</p>
-            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">En camino</p>
+            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Por trabajar</p>
           </PremiumCard>
         </section>
 
         <section>
-          <SectionHeader eyebrow="Por disciplina" />
+          <SectionHeader eyebrow="Tu trabajo por estilo" />
           <div className="space-y-3">
             {classes.map((c) => (
               <PremiumCard key={c.id} className="bg-cream/30">
@@ -128,7 +128,7 @@ function ProgressScreen() {
 
         {recentFeedback.length > 0 ? (
           <section>
-            <SectionHeader eyebrow="Feedback reciente" />
+            <SectionHeader eyebrow="Palabras de tu instructor" />
             <div className="space-y-2">
               {recentFeedback.map(([id, f]) => (
                 <PremiumCard key={id} className="bg-cream/30">
@@ -141,7 +141,7 @@ function ProgressScreen() {
         ) : null}
 
         <section>
-          <SectionHeader eyebrow="Tu trayectoria" />
+          <SectionHeader eyebrow="Tu historia en la pista" />
           <PremiumCard className="bg-cream/20">
             <Timeline items={timeline} />
           </PremiumCard>

@@ -23,7 +23,7 @@ function ProfileScreen() {
   return (
     <>
       <header className="flex items-center justify-between px-6 pb-2 pt-10">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">Perfil</span>
+        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">Perfil de bailarín</span>
         <button className="flex size-10 items-center justify-center rounded-full bg-cream/60 text-olive ring-1 ring-olive/10">
           <Settings className="size-4" strokeWidth={1.5} />
         </button>
@@ -37,33 +37,33 @@ function ProfileScreen() {
         <p className="mt-1 text-sm text-charcoal/60">{user.discipline}</p>
         <div className="mt-3 flex items-center justify-center gap-2">
           <Chip tone="gold">{user.level}</Chip>
-          <Chip>Miembro desde {user.joinedYear}</Chip>
+          <Chip>En la comunidad desde {user.joinedYear}</Chip>
         </div>
         <LaurelMark className="mx-auto mt-6 h-3 w-20 text-gold/50" />
       </section>
 
       <section className="mt-8 grid grid-cols-3 gap-3 px-6">
-        <Stat value={`${Math.round(user.attendance * 100)}%`} label="Asistencia" />
-        <Stat value={`${user.streak}`} label="Días racha" />
-        <Stat value={`${user.classesLeft}`} label="Clases" />
+        <Stat value={`${Math.round(user.attendance * 100)}%`} label="Tu constancia" />
+        <Stat value={`${user.streak}`} label="Noches seguidas" />
+        <Stat value={`${user.classesLeft}`} label="Horas en pista" />
       </section>
 
       <section className="mt-10 px-6">
-        <SectionHeader eyebrow="Progreso de temporada" />
+        <SectionHeader eyebrow="Tu ritmo esta temporada" />
         <PremiumCard className="flex items-center gap-5 bg-cream/30">
           <ProgressRing value={user.attendance} size={80} stroke={7} />
           <div className="flex-1 space-y-1">
-            <p className="font-serif text-xl italic text-olive">En ritmo</p>
-            <p className="text-xs leading-relaxed text-charcoal/60">Has asistido a 21 de 25 sesiones de temporada. Mantén la cadencia.</p>
+            <p className="font-serif text-xl italic text-olive">Vas en buen camino</p>
+            <p className="text-xs leading-relaxed text-charcoal/60">Tu evolución refleja el trabajo de cada práctica. Sigue así, la pista te espera.</p>
           </div>
         </PremiumCard>
       </section>
 
       <section className="mt-10 px-6">
-        <SectionHeader eyebrow="Resumen académico" />
+        <SectionHeader eyebrow="Tu identidad en pista" />
         <PremiumCard className="space-y-4 bg-cream/30">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.22em] text-gold">Disciplinas activas</p>
+            <p className="text-[10px] uppercase tracking-[0.22em] text-gold">Estilos que bailas</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {Array.from(new Set(classes.map((c) => c.discipline))).map((d) => (
                 <Chip key={d} tone="ivory">{d}</Chip>
@@ -73,7 +73,7 @@ function ProfileScreen() {
           <div className="border-t border-olive/10 pt-4">
             <div className="flex items-end justify-between">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.22em] text-gold">Camino a {nextLevel.next}</p>
+                <p className="text-[10px] uppercase tracking-[0.22em] text-gold">Tu siguiente nivel · {nextLevel.next}</p>
                 <p className="font-serif text-lg italic text-olive">{nextLevel.current}</p>
               </div>
               <span className="font-serif text-base italic text-olive">{Math.round(nextLevel.progress * 100)}%</span>
@@ -86,7 +86,7 @@ function ProfileScreen() {
       </section>
 
       <section className="mt-10 px-6">
-        <SectionHeader eyebrow="Insignias" />
+        <SectionHeader eyebrow="Insignias del camino" />
         <div className="grid grid-cols-3 gap-3">
           {badges.map((b) => (
             <div
@@ -110,7 +110,7 @@ function ProfileScreen() {
       </section>
 
       <section className="mt-10 px-6">
-        <SectionHeader eyebrow="Logros" />
+        <SectionHeader eyebrow="Momentos que celebras" />
         <div className="space-y-2">
           {achievements.map((a) => (
             <PremiumCard key={a.id} className="flex items-center gap-4 bg-cream/30">
@@ -128,17 +128,17 @@ function ProfileScreen() {
       </section>
 
       <section className="mt-10 px-6">
-        <SectionHeader eyebrow="Trayectoria" />
+        <SectionHeader eyebrow="Tu recorrido" />
         <PremiumCard className="bg-cream/20">
           <Timeline items={timeline.slice(0, 4)} />
         </PremiumCard>
       </section>
 
       <section className="mt-10 px-6">
-        <SectionHeader eyebrow="Cuenta" />
+        <SectionHeader eyebrow="Tu espacio personal" />
         <PremiumCard className="space-y-1 bg-cream/30 p-2">
-          <RowAction icon={<Bell className="size-4" strokeWidth={1.5} />} label="Notificaciones" />
-          <RowAction icon={<Settings className="size-4" strokeWidth={1.5} />} label="Preferencias" />
+          <RowAction icon={<Bell className="size-4" strokeWidth={1.5} />} label="Avisos de la comunidad" />
+          <RowAction icon={<Settings className="size-4" strokeWidth={1.5} />} label="Mis preferencias" />
           <Link to="/" className="flex items-center justify-between rounded-2xl px-4 py-3 transition-colors hover:bg-ivory">
             <div className="flex items-center gap-3 text-charcoal/80">
               <LogOut className="size-4" strokeWidth={1.5} />

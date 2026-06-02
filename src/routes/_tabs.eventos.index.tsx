@@ -20,15 +20,15 @@ export const Route = createFileRoute("/_tabs/eventos/")({
   component: EventsScreen,
 });
 
-const FILTERS = ["Todos", "Galas", "Masterclass", "Audiciones", "Encuentros"] as const;
+const FILTERS = ["Todos", "Sociales", "Workshops", "Intensivos", "Prácticas"] as const;
 type Filter = (typeof FILTERS)[number];
 
 function matchesFilter(e: EventItem, f: Filter) {
   if (f === "Todos") return true;
-  if (f === "Galas") return e.category === "Gala" || e.category === "Muestra";
-  if (f === "Masterclass") return e.category === "Masterclass";
-  if (f === "Audiciones") return e.category === "Audición";
-  if (f === "Encuentros") return e.category === "Encuentro";
+  if (f === "Sociales") return e.category === "Social" || e.category === "Muestra";
+  if (f === "Workshops") return e.category === "Workshop";
+  if (f === "Intensivos") return e.category === "Intensivo";
+  if (f === "Prácticas") return e.category === "Práctica";
   return true;
 }
 
@@ -46,7 +46,7 @@ function EventsScreen() {
       <ScreenHeader eyebrow="Temporada" title="Eventos" />
       <div className="px-6 pb-2">
         <p className="text-sm leading-relaxed text-charcoal/65">
-          Vive la academia más allá del estudio — galas, masterclasses y conversaciones íntimas.
+          La pista continúa aquí — sociales, workshops y experiencias para seguir creciendo.
         </p>
       </div>
 
@@ -85,7 +85,7 @@ function EventsScreen() {
               </div>
               <div className="mt-5 flex items-center gap-2">
                 <span className="flex-1 rounded-full bg-ivory py-2.5 text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-olive">
-                  Reservar plaza
+                  Reservar mi lugar
                 </span>
                 <span className="grid size-10 place-items-center rounded-full border border-ivory/20 text-ivory/80">
                   <CalendarPlus className="size-4" strokeWidth={1.5} />
@@ -97,7 +97,7 @@ function EventsScreen() {
 
         {mine.length > 0 ? (
           <section>
-            <SectionHeader eyebrow="Tus eventos" action={{ label: "Ver colección" }} />
+            <SectionHeader eyebrow="Tu pista próxima" action={{ label: "Ver todo" }} />
             <div className="-mx-6 overflow-x-auto px-6 pb-2">
               <div className="flex gap-3">
                 {mine.map((e) => (
@@ -109,7 +109,7 @@ function EventsScreen() {
                   >
                     <PremiumCard className="p-0 overflow-hidden">
                       <PlaceholderVisual
-                        variant={e.category === "Masterclass" ? "gold" : e.category === "Gala" ? "olive" : "cream"}
+                        variant={e.category === "Workshop" ? "gold" : e.category === "Social" ? "olive" : "cream"}
                         className="aspect-[4/3] w-full"
                       />
                       <div className="p-4">
@@ -154,15 +154,15 @@ function EventsScreen() {
         </section>
 
         <section>
-          <SectionHeader eyebrow="Próximamente" />
+          <SectionHeader eyebrow="Próximos encuentros" />
           {rest.length === 0 ? (
             <PremiumCard className="text-center">
               <Sparkles className="mx-auto size-5 text-gold" strokeWidth={1.5} />
               <p className="mt-3 font-serif text-base italic text-olive">
-                Sin eventos en esta categoría
+                Aún no hay eventos en esta categoría
               </p>
               <p className="mt-1 text-xs text-charcoal/55">
-                Prueba con otro filtro para descubrir más experiencias.
+                Cambia de filtro y descubre más experiencias para bailar.
               </p>
             </PremiumCard>
           ) : (
@@ -179,7 +179,7 @@ function EventsScreen() {
                   >
                     <PremiumCard className="flex items-center gap-4">
                       <PlaceholderVisual
-                        variant={e.category === "Masterclass" ? "gold" : e.category === "Gala" ? "olive" : "cream"}
+                        variant={e.category === "Workshop" ? "gold" : e.category === "Social" ? "olive" : "cream"}
                         className="size-20 shrink-0 rounded-2xl"
                       />
                       <div className="min-w-0 flex-1">
@@ -199,7 +199,7 @@ function EventsScreen() {
                           <StatusPill status={e.status} />
                           {seatsLeft <= 10 && e.status !== "past" ? (
                             <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-gold">
-                              {seatsLeft} plazas
+                              Últimos {seatsLeft} lugares
                             </span>
                           ) : null}
                         </div>
@@ -214,7 +214,7 @@ function EventsScreen() {
         </section>
 
         <section>
-          <SectionHeader eyebrow="Memorias · Temporadas pasadas" />
+          <SectionHeader eyebrow="Noches que recordamos" />
           <div className="-mx-6 overflow-x-auto px-6 pb-2">
             <div className="flex gap-3">
               {pastMemories.map((m) => (
