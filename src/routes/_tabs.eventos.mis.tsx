@@ -48,7 +48,7 @@ function MisEventosScreen() {
         {list.length === 0 ? (
           <EmptyState
             title="Aún no has reservado ningún evento"
-            description="Explora la cartelera y reserva tu próximo encuentro en pista."
+            detail="Explora la cartelera y reserva tu próximo encuentro en pista."
           />
         ) : (
           list.map((e) => (
