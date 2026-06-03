@@ -1,13 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Settings, Bell, ChevronRight, LogOut } from "lucide-react";
+import { useState } from "react";
+import { Settings, Bell, ChevronRight, LogOut, TrendingUp, Pencil, Check } from "lucide-react";
 import { AvatarBadge } from "@/components/ceres/Avatar";
 import { Chip } from "@/components/ceres/Chip";
 import { PremiumCard } from "@/components/ceres/Card";
-import { ProgressRing } from "@/components/ceres/ProgressRing";
 import { SectionHeader } from "@/components/ceres/SectionHeader";
 import { LaurelMark } from "@/components/ceres/LaurelMark";
-import { Timeline } from "@/components/ceres/Timeline";
-import { achievements, badges, classes, nextLevel, timeline, user } from "@/lib/mock/data";
+import {
+  achievements,
+  classes,
+  emergencyContact as ecMock,
+  enrollment,
+  personalInfo as piMock,
+  user,
+} from "@/lib/mock/data";
 
 export const Route = createFileRoute("/_tabs/perfil")({
   head: () => ({
@@ -20,6 +26,18 @@ export const Route = createFileRoute("/_tabs/perfil")({
 });
 
 function ProfileScreen() {
+  const [personal, setPersonal] = useState(piMock);
+  const [emergency, setEmergency] = useState(ecMock);
+  const [editPersonal, setEditPersonal] = useState(false);
+  const [editEmergency, setEditEmergency] = useState(false);
+
+  const statusLabel =
+    enrollment.status === "activo"
+      ? "Activo"
+      : enrollment.status === "suspendido"
+        ? "Suspendido"
+        : "Vencido";
+
   return (
     <>
       <header className="flex items-center justify-between px-6 pb-2 pt-10">
@@ -35,27 +53,101 @@ function ProfileScreen() {
         </div>
         <h1 className="mt-5 font-serif text-3xl italic text-olive">{user.fullName}</h1>
         <p className="mt-1 text-sm text-charcoal/60">{user.discipline}</p>
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] ring-1 ${
+              enrollment.status === "activo"
+                ? "bg-olive/10 text-olive ring-olive/20"
+                : enrollment.status === "suspendido"
+                  ? "bg-gold/15 text-gold ring-gold/30"
+                  : "bg-charcoal/8 text-charcoal/65 ring-charcoal/15"
+            }`}
+          >
+            <span className="size-1.5 rounded-full bg-current" />
+            Inscripción {statusLabel}
+          </span>
+          <Chip>Vigente hasta {enrollment.validUntil}</Chip>
+        </div>
         <div className="mt-3 flex items-center justify-center gap-2">
           <Chip tone="gold">{user.level}</Chip>
           <Chip>En la comunidad desde {user.joinedYear}</Chip>
         </div>
         <LaurelMark className="mx-auto mt-3 h-3 w-20 text-gold/50" />
       </section>
-{/* 
-      <section className="mt-8 grid grid-cols-3 gap-3 px-6">
-        <Stat value={`${Math.round(user.attendance * 100)}%`} label="Tu constancia" />
-        <Stat value={`${user.streak}`} label="Noches seguidas" />
-        <Stat value={`${user.classesLeft}`} label="Horas en pista" />
-      </section> */}
 
-      <section className="mt-6 px-6">
-        <SectionHeader eyebrow="Tu ritmo esta temporada" />
-        <PremiumCard className="flex items-center gap-5 bg-cream/30">
-          <ProgressRing value={user.attendance} size={80} stroke={7} />
-          <div className="flex-1 space-y-1">
-            <p className="font-serif text-xl italic text-olive">Vas en buen camino</p>
-            <p className="text-xs leading-relaxed text-charcoal/60">Tu evolución refleja el trabajo de cada práctica. Sigue así, la pista te espera.</p>
-          </div>
+      <section className="mt-10 px-6">
+        <div className="mb-3 flex items-end justify-between">
+          <SectionHeader eyebrow="Información personal" />
+          <button
+            onClick={() => setEditPersonal((v) => !v)}
+            className="inline-flex items-center gap-1 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-olive"
+          >
+            {editPersonal ? <Check className="size-3" /> : <Pencil className="size-3" />}
+            {editPersonal ? "Guardar" : "Editar"}
+          </button>
+        </div>
+        <PremiumCard className="space-y-3 bg-cream/30">
+          <Field
+            label="Nombre completo"
+            value={personal.fullName}
+            editing={editPersonal}
+            onChange={(v) => setPersonal({ ...personal, fullName: v })}
+          />
+          <Field
+            label="Email"
+            value={personal.email}
+            editing={editPersonal}
+            type="email"
+            onChange={(v) => setPersonal({ ...personal, email: v })}
+          />
+          <Field
+            label="Teléfono"
+            value={personal.phone}
+            editing={editPersonal}
+            type="tel"
+            onChange={(v) => setPersonal({ ...personal, phone: v })}
+          />
+          <Field
+            label="Fecha de nacimiento"
+            value={personal.birthdate}
+            editing={editPersonal}
+            type="date"
+            onChange={(v) => setPersonal({ ...personal, birthdate: v })}
+          />
+        </PremiumCard>
+      </section>
+
+      <section className="mt-10 px-6">
+        <div className="mb-3 flex items-end justify-between">
+          <SectionHeader eyebrow="Contacto de emergencia" />
+          <button
+            onClick={() => setEditEmergency((v) => !v)}
+            className="inline-flex items-center gap-1 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-olive"
+          >
+            {editEmergency ? <Check className="size-3" /> : <Pencil className="size-3" />}
+            {editEmergency ? "Guardar" : "Editar"}
+          </button>
+        </div>
+        <PremiumCard className="space-y-3 bg-cream/30">
+          <Field
+            label="Nombre"
+            value={emergency.name}
+            editing={editEmergency}
+            onChange={(v) => setEmergency({ ...emergency, name: v })}
+          />
+          <Field
+            label="Relación"
+            value={emergency.relation}
+            editing={editEmergency}
+            onChange={(v) => setEmergency({ ...emergency, relation: v })}
+          />
+          <Field
+            label="Teléfono"
+            value={emergency.phone}
+            editing={editEmergency}
+            type="tel"
+            onChange={(v) => setEmergency({ ...emergency, phone: v })}
+          />
         </PremiumCard>
       </section>
 
@@ -70,19 +162,22 @@ function ProfileScreen() {
               ))}
             </div>
           </div>
-          <div className="border-t border-olive/10 pt-4">
-            <div className="flex items-end justify-between">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.22em] text-gold">Tu siguiente nivel · {nextLevel.next}</p>
-                <p className="font-serif text-lg italic text-olive">{nextLevel.current}</p>
-              </div>
-              <span className="font-serif text-base italic text-olive">{Math.round(nextLevel.progress * 100)}%</span>
-            </div>
-            <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-ivory">
-              <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${nextLevel.progress * 100}%` }} />
-            </div>
-          </div>
         </PremiumCard>
+      </section>
+
+      <section className="mt-10 px-6">
+        <Link to="/progreso" className="block transition-transform active:scale-[0.99]">
+          <PremiumCard className="flex items-center gap-4 bg-cream/30">
+            <span className="grid size-12 place-items-center rounded-full bg-olive/10 text-olive">
+              <TrendingUp className="size-5" strokeWidth={1.5} />
+            </span>
+            <div className="flex-1">
+              <p className="font-serif text-lg italic text-olive">Tu evolución</p>
+              <p className="text-xs text-charcoal/60">Pensum, objetivos y avance por estilo</p>
+            </div>
+            <ChevronRight className="size-4 text-charcoal/40" />
+          </PremiumCard>
+        </Link>
       </section>
 {/* 
       <section className="mt-10 px-6">
@@ -110,6 +205,21 @@ function ProfileScreen() {
       </section> */}
 
       <section className="mt-10 px-6">
+        <SectionHeader eyebrow="Tu espacio personal" />
+        <PremiumCard className="space-y-1 bg-cream/30 p-2">
+          <RowAction icon={<Bell className="size-4" strokeWidth={1.5} />} label="Avisos de la comunidad" />
+          <RowAction icon={<Settings className="size-4" strokeWidth={1.5} />} label="Mis preferencias" />
+          <Link to="/" className="flex items-center justify-between rounded-2xl px-4 py-3 transition-colors hover:bg-ivory">
+            <div className="flex items-center gap-3 text-charcoal/80">
+              <LogOut className="size-4" strokeWidth={1.5} />
+              <span className="text-sm">Cerrar sesión</span>
+            </div>
+            <ChevronRight className="size-4 text-charcoal/30" />
+          </Link>
+        </PremiumCard>
+      </section>
+
+      <section className="mt-10 px-6">
         <SectionHeader eyebrow="Momentos que celebras" />
         <div className="space-y-2">
           {achievements.map((a) => (
@@ -126,37 +236,40 @@ function ProfileScreen() {
           ))}
         </div>
       </section>
-
-      {/* <section className="mt-10 px-6">
-        <SectionHeader eyebrow="Tu recorrido" />
-        <PremiumCard className="bg-cream/20">
-          <Timeline items={timeline.slice(0, 4)} />
-        </PremiumCard>
-      </section> */}
-
-      <section className="mt-10 px-6">
-        <SectionHeader eyebrow="Tu espacio personal" />
-        <PremiumCard className="space-y-1 bg-cream/30 p-2">
-          <RowAction icon={<Bell className="size-4" strokeWidth={1.5} />} label="Avisos de la comunidad" />
-          <RowAction icon={<Settings className="size-4" strokeWidth={1.5} />} label="Mis preferencias" />
-          <Link to="/" className="flex items-center justify-between rounded-2xl px-4 py-3 transition-colors hover:bg-ivory">
-            <div className="flex items-center gap-3 text-charcoal/80">
-              <LogOut className="size-4" strokeWidth={1.5} />
-              <span className="text-sm">Cerrar sesión</span>
-            </div>
-            <ChevronRight className="size-4 text-charcoal/30" />
-          </Link>
-        </PremiumCard>
-      </section>
     </>
   );
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+function Field({
+  label,
+  value,
+  editing,
+  onChange,
+  type = "text",
+}: {
+  label: string;
+  value: string;
+  editing: boolean;
+  onChange: (v: string) => void;
+  type?: string;
+}) {
   return (
-    <div className="rounded-2xl bg-cream/40 p-4 text-center ring-1 ring-olive/8">
-      <p className="font-serif text-2xl italic text-olive">{value}</p>
-      <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-gold">{label}</p>
+    <div className="flex items-center justify-between gap-3">
+      <p className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
+        {label}
+      </p>
+      {editing ? (
+        <input
+          type={type}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="min-w-0 flex-1 rounded-md bg-ivory px-2 py-1 text-right font-serif text-sm italic text-olive ring-1 ring-olive/15 focus:outline-none focus:ring-gold/50"
+        />
+      ) : (
+        <p className="min-w-0 flex-1 truncate text-right font-serif text-sm italic text-olive">
+          {value}
+        </p>
+      )}
     </div>
   );
 }
