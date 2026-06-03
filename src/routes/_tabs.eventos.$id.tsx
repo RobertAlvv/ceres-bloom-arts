@@ -225,7 +225,7 @@ function EventDetail() {
           </OliveCard>
         </section>
 
-        {event.memories && event.memories.length > 0 ? (
+        {/* {event.memories && event.memories.length > 0 ? (
           <section>
             <SectionHeader eyebrow="Noches anteriores" />
             <div className="-mx-6 overflow-x-auto px-6 pb-2">
@@ -241,9 +241,9 @@ function EventDetail() {
               </div>
             </div>
           </section>
-        ) : null}
+        ) : null} */}
 
-        {related.length > 0 ? (
+        {/* {related.length > 0 ? (
           <section>
             <SectionHeader eyebrow="También para ti" />
             <div className="space-y-3">
@@ -275,7 +275,7 @@ function EventDetail() {
               ))}
             </div>
           </section>
-        ) : null}
+        ) : null} */}
 
         <section className="sticky bottom-24 pt-2">
           <div className="flex items-center gap-2">

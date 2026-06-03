@@ -39,16 +39,16 @@ function ProfileScreen() {
           <Chip tone="gold">{user.level}</Chip>
           <Chip>En la comunidad desde {user.joinedYear}</Chip>
         </div>
-        <LaurelMark className="mx-auto mt-6 h-3 w-20 text-gold/50" />
+        <LaurelMark className="mx-auto mt-3 h-3 w-20 text-gold/50" />
       </section>
-
+{/* 
       <section className="mt-8 grid grid-cols-3 gap-3 px-6">
         <Stat value={`${Math.round(user.attendance * 100)}%`} label="Tu constancia" />
         <Stat value={`${user.streak}`} label="Noches seguidas" />
         <Stat value={`${user.classesLeft}`} label="Horas en pista" />
-      </section>
+      </section> */}
 
-      <section className="mt-10 px-6">
+      <section className="mt-6 px-6">
         <SectionHeader eyebrow="Tu ritmo esta temporada" />
         <PremiumCard className="flex items-center gap-5 bg-cream/30">
           <ProgressRing value={user.attendance} size={80} stroke={7} />
@@ -84,7 +84,7 @@ function ProfileScreen() {
           </div>
         </PremiumCard>
       </section>
-
+{/* 
       <section className="mt-10 px-6">
         <SectionHeader eyebrow="Insignias del camino" />
         <div className="grid grid-cols-3 gap-3">
@@ -107,7 +107,7 @@ function ProfileScreen() {
             </div>
           ))}
         </div>
-      </section>
+      </section> */}
 
       <section className="mt-10 px-6">
         <SectionHeader eyebrow="Momentos que celebras" />
@@ -127,12 +127,12 @@ function ProfileScreen() {
         </div>
       </section>
 
-      <section className="mt-10 px-6">
+      {/* <section className="mt-10 px-6">
         <SectionHeader eyebrow="Tu recorrido" />
         <PremiumCard className="bg-cream/20">
           <Timeline items={timeline.slice(0, 4)} />
         </PremiumCard>
-      </section>
+      </section> */}
 
       <section className="mt-10 px-6">
         <SectionHeader eyebrow="Tu espacio personal" />

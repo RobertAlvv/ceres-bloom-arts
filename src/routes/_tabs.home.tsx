@@ -40,7 +40,19 @@ function HomeScreen() {
         <AvatarBadge size={52} />
       </header>
 
-      <main className="space-y-8 px-6">
+      <main className="space-y-4 px-6">
+
+        {/* {alerts.length > 0 ? (
+          <section className="space-y-2">
+            <SectionHeader eyebrow="Avisos del estudio" />
+            <div className="space-y-2">
+              {alerts.map((a) => (
+                <AlertBanner key={a.id} tone={a.tone} title={a.title} detail={a.detail} />
+              ))}
+            </div>
+          </section>
+        ) : null} */}
+
         <section>
           <Link to="/clases/$id" params={{ id: nextClass.id }} className="block transition-transform active:scale-[0.99]">
             <OliveCard>
@@ -66,16 +78,6 @@ function HomeScreen() {
           </Link>
         </section>
 
-        {alerts.length > 0 ? (
-          <section className="space-y-2">
-            <SectionHeader eyebrow="Avisos del estudio" />
-            <div className="space-y-2">
-              {alerts.map((a) => (
-                <AlertBanner key={a.id} tone={a.tone} title={a.title} detail={a.detail} />
-              ))}
-            </div>
-          </section>
-        ) : null}
 
         <section>
           <SectionHeader eyebrow="Mantén el ritmo esta semana" />
@@ -91,7 +93,7 @@ function HomeScreen() {
           </PremiumCard>
         </section>
 
-        <section className="grid grid-cols-2 gap-4">
+        {/* <section className="grid grid-cols-2 gap-4">
           <Link to="/progreso" className="block transition-transform active:scale-[0.99]">
             <PremiumCard className="flex h-full flex-col items-center justify-center bg-cream/40 text-center">
               <ProgressRing value={user.attendance} size={72} />
@@ -115,7 +117,7 @@ function HomeScreen() {
               </div>
             </div>
           </PremiumCard>
-        </section>
+        </section> */}
 
         <section>
           <SectionHeader eyebrow="Para tu agenda" action={{ label: "Ver todos" }} />
@@ -135,13 +137,13 @@ function HomeScreen() {
           </Link>
         </section>
 
-        <section className="py-2 text-center">
+        {/* <section className="py-2 text-center">
           <p className="text-balance font-serif text-2xl italic leading-tight text-olive/80">
             &ldquo;{quote.text}&rdquo;
           </p>
           <LaurelMark className="mx-auto mt-5 h-3 w-16 text-gold/50" />
           <p className="mt-3 text-[10px] uppercase tracking-[0.28em] text-gold">— {quote.author}</p>
-        </section>
+        </section> */}
 
         <section>
           <SectionHeader eyebrow="Acceso rápido" />

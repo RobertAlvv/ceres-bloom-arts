@@ -213,7 +213,7 @@ function EventsScreen() {
           )}
         </section>
 
-        <section>
+        {/* <section>
           <SectionHeader eyebrow="Noches que recordamos" />
           <div className="-mx-6 overflow-x-auto px-6 pb-2">
             <div className="flex gap-3">
@@ -230,7 +230,7 @@ function EventsScreen() {
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
       </main>
     </>
   );

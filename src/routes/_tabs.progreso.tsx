@@ -63,7 +63,7 @@ function ProgressScreen() {
           </PremiumCard>
         </section>
 
-        <section className="grid grid-cols-2 gap-3">
+        {/* <section className="grid grid-cols-2 gap-3">
           <PremiumCard className="bg-cream/30 text-center">
             <p className="font-serif text-4xl italic text-olive">{done}</p>
             <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Logros conseguidos</p>
@@ -71,8 +71,8 @@ function ProgressScreen() {
           <PremiumCard className="bg-cream/30 text-center">
             <p className="font-serif text-4xl italic text-olive">{pending}</p>
             <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Por trabajar</p>
-          </PremiumCard>
-        </section>
+          // </PremiumCard> */}
+        {/* </section> */}
 
         <section>
           <SectionHeader eyebrow="Tu trabajo por estilo" />
@@ -126,7 +126,7 @@ function ProgressScreen() {
           </div>
         </section>
 
-        {recentFeedback.length > 0 ? (
+        {/* {recentFeedback.length > 0 ? (
           <section>
             <SectionHeader eyebrow="Palabras de tu instructor" />
             <div className="space-y-2">
@@ -138,14 +138,14 @@ function ProgressScreen() {
               ))}
             </div>
           </section>
-        ) : null}
+        ) : null} */}
 
-        <section>
+        {/* <section>
           <SectionHeader eyebrow="Tu historia en la pista" />
           <PremiumCard className="bg-cream/20">
             <Timeline items={timeline} />
           </PremiumCard>
-        </section>
+        </section> */}
       </main>
     </>
   );
