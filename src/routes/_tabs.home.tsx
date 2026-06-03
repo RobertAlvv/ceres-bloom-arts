@@ -64,8 +64,7 @@ function HomeScreen() {
               </div>
               <div className="mb-8 space-y-1">
                 <h2 className="font-serif text-4xl leading-none tracking-tight">{nextClass.title}</h2>
-                <p className="text-sm text-ivory/70">{nextClass.studio} · {nextClass.teacher}</p>
-                <p className="pt-3 text-sm leading-relaxed text-ivory/75">{nextClass.description}</p>
+                <p className="pt-2 text-sm text-ivory/75">{nextClass.studio} · {nextClass.teacher}</p>
               </div>
               <div className="mb-5 flex items-center justify-between text-ivory/75">
                 <div className="text-[10px] uppercase tracking-[0.2em] text-gold/80">Empieza</div>

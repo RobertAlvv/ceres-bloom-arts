@@ -97,7 +97,13 @@ function EventsScreen() {
 
         {mine.length > 0 ? (
           <section>
-            <SectionHeader eyebrow="Tu pista próxima" action={{ label: "Ver todo" }} />
+            <SectionHeader eyebrow="Tu pista próxima" />
+            <Link
+              to="/eventos/mis"
+              className="mb-3 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-olive"
+            >
+              Ver mis eventos <ChevronRight className="size-3" />
+            </Link>
             <div className="-mx-6 overflow-x-auto px-6 pb-2">
               <div className="flex gap-3">
                 {mine.map((e) => (

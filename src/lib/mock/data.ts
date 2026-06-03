@@ -25,6 +25,199 @@ export const user = {
   streak: 7,
 };
 
+// Información personal editable del estudiante.
+export const personalInfo = {
+  fullName: "Elena Marchetti",
+  email: "elena.marchetti@correo.com",
+  phone: "+34 612 884 770",
+  birthdate: "1995-04-12",
+};
+
+// Contacto de emergencia.
+export const emergencyContact = {
+  name: "Sofía Marchetti",
+  relation: "Hermana",
+  phone: "+34 612 990 145",
+};
+
+// Estado de inscripción del estudiante.
+export type EnrollmentStatus = "activo" | "suspendido" | "vencido";
+export const enrollment: {
+  status: EnrollmentStatus;
+  validUntil: string;
+  plan: string;
+} = {
+  status: "activo",
+  validUntil: "30 de noviembre, 2025",
+  plan: "Membresía Trimestral",
+};
+
+// Próximos vencimientos de pago.
+export type UpcomingPayment = {
+  id: string;
+  concept: string;
+  amount: number;
+  dueDate: string;
+  daysUntil: number;
+};
+export const upcomingPayments: UpcomingPayment[] = [
+  { id: "u1", concept: "Mensualidad Noviembre", amount: 180, dueDate: "30 de noviembre", daysUntil: 5 },
+  { id: "u2", concept: "Workshop · Musicalidad", amount: 45, dueDate: "08 de noviembre", daysUntil: 14 },
+  { id: "u3", concept: "Mensualidad Diciembre", amount: 180, dueDate: "30 de diciembre", daysUntil: 35 },
+];
+
+// Historial de pagos realizados.
+export type PaymentRecord = {
+  id: string;
+  concept: string;
+  amount: number;
+  date: string;
+};
+export const paymentHistory: PaymentRecord[] = [
+  { id: "p1", concept: "Mensualidad Octubre", amount: 180, date: "01 de octubre, 2025" },
+  { id: "p2", concept: "Social de Verano", amount: 25, date: "28 de septiembre, 2025" },
+  { id: "p3", concept: "Mensualidad Septiembre", amount: 180, date: "01 de septiembre, 2025" },
+  { id: "p4", concept: "Intensivo · Girl Style", amount: 60, date: "18 de agosto, 2025" },
+  { id: "p5", concept: "Mensualidad Agosto", amount: 180, date: "01 de agosto, 2025" },
+];
+
+// Registro sesión por sesión para la pestaña Asistencia.
+export type AttendanceLogItem = {
+  id: string;
+  date: string;
+  classTitle: string;
+  status: "present" | "absent";
+};
+export const attendanceLog: AttendanceLogItem[] = [
+  { id: "a1", date: "29 oct", classTitle: "Timba — Salsa Cubana", status: "present" },
+  { id: "a2", date: "28 oct", classTitle: "Salsa On1 · LA Style", status: "present" },
+  { id: "a3", date: "26 oct", classTitle: "Bachata Moderna", status: "present" },
+  { id: "a4", date: "24 oct", classTitle: "Merengue Social", status: "absent" },
+  { id: "a5", date: "22 oct", classTitle: "Timba — Salsa Cubana", status: "present" },
+  { id: "a6", date: "21 oct", classTitle: "Salsa On1 · LA Style", status: "present" },
+  { id: "a7", date: "19 oct", classTitle: "Bachata Moderna", status: "present" },
+  { id: "a8", date: "17 oct", classTitle: "Merengue Social", status: "present" },
+  { id: "a9", date: "15 oct", classTitle: "Timba — Salsa Cubana", status: "absent" },
+  { id: "a10", date: "14 oct", classTitle: "Salsa On1 · LA Style", status: "present" },
+];
+
+// Evolución semanal de asistencia.
+export const weeklyAttendanceTrend: { week: string; pct: number }[] = [
+  { week: "S 38", pct: 0.6 },
+  { week: "S 39", pct: 0.75 },
+  { week: "S 40", pct: 0.8 },
+  { week: "S 41", pct: 0.7 },
+  { week: "S 42", pct: 0.9 },
+  { week: "S 43", pct: 0.85 },
+];
+
+// Historial de sesiones completadas (para pestaña Historial).
+export type SessionHistoryItem = {
+  id: string;
+  date: string;
+  classTitle: string;
+  focus: string;
+};
+export const sessionHistory: SessionHistoryItem[] = [
+  { id: "s1", date: "29 oct, 2025", classTitle: "Timba — Salsa Cubana", focus: "Casino en pareja · cambios de mano" },
+  { id: "s2", date: "28 oct, 2025", classTitle: "Salsa On1 · LA Style", focus: "Cross Body Lead con doble giro" },
+  { id: "s3", date: "26 oct, 2025", classTitle: "Bachata Moderna", focus: "Conexión y trabajo de peso" },
+  { id: "s4", date: "22 oct, 2025", classTitle: "Timba — Salsa Cubana", focus: "Desplazamientos circulares" },
+  { id: "s5", date: "21 oct, 2025", classTitle: "Salsa On1 · LA Style", focus: "Técnica de conducción y marca" },
+  { id: "s6", date: "19 oct, 2025", classTitle: "Bachata Moderna", focus: "Styling de torso y brazos" },
+  { id: "s7", date: "17 oct, 2025", classTitle: "Merengue Social", focus: "Coordinación rítmica sostenida" },
+  { id: "s8", date: "14 oct, 2025", classTitle: "Salsa On1 · LA Style", focus: "Giros combinados con timing" },
+];
+
+// Pensum académico estructurado: disciplina → nivel → subnivel → objetivos.
+export type PensumObjective = {
+  text: string;
+  status: "done" | "in-progress" | "pending";
+  autoComplete: boolean; // true = se marca por asistencia/evaluación; false = requiere acción del estudiante
+};
+export type PensumSublevel = {
+  name: string;
+  objectives: PensumObjective[];
+};
+export type PensumLevel = {
+  name: string;
+  current: boolean;
+  sublevels: PensumSublevel[];
+};
+export type PensumDiscipline = {
+  discipline: string;
+  levels: PensumLevel[];
+};
+
+export const pensum: PensumDiscipline[] = [
+  {
+    discipline: "Salsa Cubana",
+    levels: [
+      {
+        name: "Intermedio",
+        current: true,
+        sublevels: [
+          {
+            name: "Subnivel I · Fundamentos avanzados",
+            objectives: [
+              { text: "Casino en pareja consistente", status: "done", autoComplete: true },
+              { text: "Cambios de mano fluidos", status: "done", autoComplete: true },
+              { text: "Desplazamientos circulares", status: "in-progress", autoComplete: true },
+            ],
+          },
+          {
+            name: "Subnivel II · Musicalidad aplicada",
+            objectives: [
+              { text: "Reconocer la clave cubana", status: "in-progress", autoComplete: false },
+              { text: "Participar en una Rueda de Casino completa", status: "pending", autoComplete: false },
+              { text: "Asistir a un workshop de Timba", status: "pending", autoComplete: false },
+            ],
+          },
+        ],
+      },
+      { name: "Avanzado", current: false, sublevels: [] },
+    ],
+  },
+  {
+    discipline: "Bachata",
+    levels: [
+      {
+        name: "Intermedio",
+        current: true,
+        sublevels: [
+          {
+            name: "Subnivel I · Conexión",
+            objectives: [
+              { text: "Conexión y respuesta en pareja", status: "done", autoComplete: true },
+              { text: "Styling básico de torso", status: "in-progress", autoComplete: true },
+              { text: "Compartir una noche social bailando bachata", status: "pending", autoComplete: false },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    discipline: "Salsa On1",
+    levels: [
+      {
+        name: "Intermedio",
+        current: true,
+        sublevels: [
+          {
+            name: "Subnivel I · Técnica de pareja",
+            objectives: [
+              { text: "Cross Body Lead con timing preciso", status: "in-progress", autoComplete: true },
+              { text: "Giros combinados de dama", status: "pending", autoComplete: true },
+              { text: "Grabar una práctica con tu pareja", status: "pending", autoComplete: false },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+];
+
 // Próxima clase — usado para countdown sutil en Home.
 // Se calcula dinámicamente para mantener "minutos restantes" siempre vivo.
 export function getNextClassAt(): Date {
