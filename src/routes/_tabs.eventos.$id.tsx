@@ -1,9 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   ArrowLeft,
   Bookmark,
   CalendarPlus,
   Check,
+  ChevronDown,
   Clock,
   Gem,
   MapPin,
@@ -49,6 +51,7 @@ export const Route = createFileRoute("/_tabs/eventos/$id")({
 
 function EventDetail() {
   const { event } = Route.useLoaderData() as { event: EventItem };
+  const [programOpen, setProgramOpen] = useState(false);
   const seatsLeft = event.capacity - event.attending;
   const fillPct = Math.min(100, Math.round((event.attending / event.capacity) * 100));
   const related = events
@@ -191,23 +194,34 @@ function EventDetail() {
         ) : null}
 
         <section>
-          <SectionHeader eyebrow="Así fluye la noche" />
           <PremiumCard>
-            <ol className="space-y-4">
-              {event.program.map((p, i) => (
-                <li key={p.time} className="flex gap-4">
-                  <div className="flex flex-col items-center">
-                    <span className="font-serif text-base italic text-olive">
-                      {p.time}
-                    </span>
-                    {i < event.program.length - 1 ? (
-                      <span className="mt-1 h-full w-px flex-1 bg-gold/30" />
-                    ) : null}
-                  </div>
-                  <p className="flex-1 pt-1 text-sm text-charcoal/75">{p.title}</p>
-                </li>
-              ))}
-            </ol>
+            <button
+              onClick={() => setProgramOpen((v) => !v)}
+              className="flex w-full items-center justify-between"
+            >
+              <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold">
+                Así fluye la noche
+              </span>
+              <ChevronDown
+                className={`size-4 text-olive/60 transition-transform ${programOpen ? "rotate-180" : ""}`}
+                strokeWidth={1.5}
+              />
+            </button>
+            {programOpen ? (
+              <ol className="mt-4 space-y-4 border-t border-olive/10 pt-4">
+                {event.program.map((p, i) => (
+                  <li key={p.time} className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <span className="font-serif text-base italic text-olive">{p.time}</span>
+                      {i < event.program.length - 1 ? (
+                        <span className="mt-1 h-full w-px flex-1 bg-gold/30" />
+                      ) : null}
+                    </div>
+                    <p className="flex-1 pt-1 text-sm text-charcoal/75">{p.title}</p>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
           </PremiumCard>
         </section>
 
