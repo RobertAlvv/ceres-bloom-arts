@@ -72,13 +72,33 @@ export type PaymentRecord = {
   concept: string;
   amount: number;
   date: string;
+  status?: "pagado" | "pendiente" | "vencido";
 };
 export const paymentHistory: PaymentRecord[] = [
-  { id: "p1", concept: "Mensualidad Octubre", amount: 180, date: "01 de octubre, 2025" },
-  { id: "p2", concept: "Social de Verano", amount: 25, date: "28 de septiembre, 2025" },
-  { id: "p3", concept: "Mensualidad Septiembre", amount: 180, date: "01 de septiembre, 2025" },
-  { id: "p4", concept: "Intensivo · Girl Style", amount: 60, date: "18 de agosto, 2025" },
-  { id: "p5", concept: "Mensualidad Agosto", amount: 180, date: "01 de agosto, 2025" },
+  { id: "p1", concept: "Mensualidad Noviembre", amount: 180, date: "01 de noviembre, 2025", status: "pendiente" },
+  { id: "p2", concept: "Workshop · Musicalidad", amount: 45, date: "15 de octubre, 2025", status: "vencido" },
+  { id: "p3", concept: "Mensualidad Octubre", amount: 180, date: "01 de octubre, 2025", status: "pagado" },
+  { id: "p4", concept: "Social de Verano", amount: 25, date: "28 de septiembre, 2025", status: "pagado" },
+  { id: "p5", concept: "Mensualidad Septiembre", amount: 180, date: "01 de septiembre, 2025", status: "pagado" },
+  { id: "p6", concept: "Intensivo · Girl Style", amount: 60, date: "18 de agosto, 2025", status: "pagado" },
+  { id: "p7", concept: "Mensualidad Agosto", amount: 180, date: "01 de agosto, 2025", status: "pagado" },
+];
+
+// Próximas sesiones individuales del estudiante.
+export type UpcomingSession = {
+  id: string;
+  day: string;
+  date: string;
+  classTitle: string;
+  studio: string;
+  time: string;
+};
+export const upcomingSessions: UpcomingSession[] = [
+  { id: "us1", day: "Hoy", date: "29 oct", classTitle: "Timba — Salsa Cubana", studio: "Salón Habana", time: "19:30" },
+  { id: "us2", day: "Mañana", date: "30 oct", classTitle: "Salsa On1 · LA Style", studio: "Salón Tropical", time: "20:00" },
+  { id: "us3", day: "Mié", date: "31 oct", classTitle: "Merengue Social", studio: "Salón Habana", time: "18:30" },
+  { id: "us4", day: "Sáb", date: "02 nov", classTitle: "Bachata Moderna", studio: "Salón Caribe", time: "18:00" },
+  { id: "us5", day: "Lun", date: "04 nov", classTitle: "Timba — Salsa Cubana", studio: "Salón Habana", time: "19:30" },
 ];
 
 // Registro sesión por sesión para la pestaña Asistencia.
