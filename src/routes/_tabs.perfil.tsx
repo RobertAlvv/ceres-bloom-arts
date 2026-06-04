@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Settings, Bell, ChevronRight, LogOut, TrendingUp, Pencil, Check } from "lucide-react";
+import { Settings, Bell, ChevronRight, ChevronDown, LogOut, TrendingUp, Pencil, Check } from "lucide-react";
 import { AvatarBadge } from "@/components/ceres/Avatar";
 import { Chip } from "@/components/ceres/Chip";
 import { PremiumCard } from "@/components/ceres/Card";
@@ -30,6 +30,7 @@ function ProfileScreen() {
   const [emergency, setEmergency] = useState(ecMock);
   const [editPersonal, setEditPersonal] = useState(false);
   const [editEmergency, setEditEmergency] = useState(false);
+  const [emergencyOpen, setEmergencyOpen] = useState(false);
 
   const statusLabel =
     enrollment.status === "activo"
@@ -118,17 +119,30 @@ function ProfileScreen() {
       </section>
 
       <section className="mt-10 px-6">
-        <div className="mb-3 flex items-end justify-between">
-          <SectionHeader eyebrow="Contacto de emergencia" />
+        <PremiumCard className="bg-cream/30">
           <button
-            onClick={() => setEditEmergency((v) => !v)}
-            className="inline-flex items-center gap-1 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-olive"
+            onClick={() => setEmergencyOpen((v) => !v)}
+            className="flex w-full items-center justify-between"
           >
-            {editEmergency ? <Check className="size-3" /> : <Pencil className="size-3" />}
-            {editEmergency ? "Guardar" : "Editar"}
+            <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold">
+              Contacto de emergencia
+            </span>
+            <ChevronDown
+              className={`size-4 text-olive/60 transition-transform ${emergencyOpen ? "rotate-180" : ""}`}
+              strokeWidth={1.5}
+            />
           </button>
-        </div>
-        <PremiumCard className="space-y-3 bg-cream/30">
+          {emergencyOpen ? (
+            <div className="mt-4 space-y-3 border-t border-olive/10 pt-4">
+              <div className="flex justify-end">
+                <button
+                  onClick={() => setEditEmergency((v) => !v)}
+                  className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-olive"
+                >
+                  {editEmergency ? <Check className="size-3" /> : <Pencil className="size-3" />}
+                  {editEmergency ? "Guardar" : "Editar"}
+                </button>
+              </div>
           <Field
             label="Nombre"
             value={emergency.name}
@@ -148,6 +162,8 @@ function ProfileScreen() {
             type="tel"
             onChange={(v) => setEmergency({ ...emergency, phone: v })}
           />
+            </div>
+          ) : null}
         </PremiumCard>
       </section>
 

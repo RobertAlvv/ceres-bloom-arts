@@ -4,12 +4,13 @@ import { ScreenHeader } from "@/components/ceres/Shell";
 import { Chip } from "@/components/ceres/Chip";
 import { PremiumCard } from "@/components/ceres/Card";
 import { LaurelMark } from "@/components/ceres/LaurelMark";
-import { AttendanceDots } from "@/components/ceres/AttendanceDots";
+import { SectionHeader } from "@/components/ceres/SectionHeader";
+import { MapPin, Clock } from "lucide-react";
 import {
-  attendanceHistory,
   attendanceLog,
   classes,
   sessionHistory,
+  upcomingSessions,
   weeklyAttendanceTrend,
 } from "@/lib/mock/data";
 
@@ -77,9 +78,6 @@ function MisClases() {
                   </div>
                   <h3 className="pt-2 font-serif text-2xl italic text-olive">{c.title}</h3>
                   <p className="text-xs text-charcoal/60">{c.teacher}</p>
-                  {c.state ? (
-                    <p className="pt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold/80">{c.state}</p>
-                  ) : null}
                 </div>
                 <LaurelMark className="h-2.5 w-12 shrink-0 text-gold/40" />
               </div>
@@ -87,10 +85,6 @@ function MisClases() {
                 <div>
                   <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">Constancia</p>
                   <p className="mt-1 font-serif text-lg italic text-olive">{Math.round(c.attendance * 100)}%</p>
-                </div>
-                <div className="text-right">
-                  <p className="mb-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">Últimas 6 sesiones</p>
-                  <AttendanceDots history={attendanceHistory[c.id] ?? []} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3 border-t border-olive/10 pt-4">
@@ -102,6 +96,40 @@ function MisClases() {
             </PremiumCard>
           </Link>
       ))}
+
+      <section className="pt-4">
+        <SectionHeader eyebrow="Próximos encuentros" />
+        <PremiumCard className="space-y-3 bg-cream/30">
+          {upcomingSessions.map((s, i) => (
+            <div
+              key={s.id}
+              className={`flex items-center gap-4 ${
+                i < upcomingSessions.length - 1 ? "border-b border-olive/10 pb-3" : ""
+              }`}
+            >
+              <div className="w-14 shrink-0 text-center">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
+                  {s.day}
+                </p>
+                <p className="mt-0.5 font-serif text-base italic text-olive">{s.date}</p>
+              </div>
+              <div className="min-w-0 flex-1 border-l border-olive/10 pl-4">
+                <p className="truncate font-serif text-base italic text-olive">{s.classTitle}</p>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10px] uppercase tracking-[0.18em] text-charcoal/55">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="size-3" strokeWidth={1.5} />
+                    {s.studio}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="size-3" strokeWidth={1.5} />
+                    {s.time}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </PremiumCard>
+      </section>
     </>
   );
 }
@@ -109,7 +137,6 @@ function MisClases() {
 function AsistenciaPanel() {
   const present = attendanceLog.filter((a) => a.status === "present").length;
   const pct = Math.round((present / attendanceLog.length) * 100);
-  const max = Math.max(...weeklyAttendanceTrend.map((w) => w.pct));
 
   return (
     <>
@@ -132,17 +159,18 @@ function AsistenciaPanel() {
         <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
           Evolución semanal
         </p>
-        <div className="mt-4 flex h-24 items-end justify-between gap-2">
+        <div className="mt-4 flex h-28 items-stretch justify-between gap-2">
           {weeklyAttendanceTrend.map((w) => {
-            const h = Math.round((w.pct / max) * 100);
+            const h = Math.max(8, Math.round(w.pct * 100));
             return (
-              <div key={w.week} className="flex flex-1 flex-col items-center gap-2">
-                <div className="flex h-full w-full flex-col justify-end">
-                  <div
-                    className="w-full rounded-t-md bg-gradient-to-t from-olive to-gold"
-                    style={{ height: `${h}%` }}
-                  />
-                </div>
+              <div key={w.week} className="flex flex-1 flex-col items-center justify-end gap-2">
+                <span className="text-[9px] font-semibold uppercase tracking-[0.15em] text-olive/70">
+                  {Math.round(w.pct * 100)}%
+                </span>
+                <div
+                  className="w-full rounded-t-md bg-gradient-to-t from-olive to-gold"
+                  style={{ height: `${h}%` }}
+                />
                 <span className="text-[9px] uppercase tracking-[0.15em] text-charcoal/50">
                   {w.week}
                 </span>

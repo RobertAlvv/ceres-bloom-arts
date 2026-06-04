@@ -5,7 +5,6 @@ import { PremiumCard } from "@/components/ceres/Card";
 import { Chip } from "@/components/ceres/Chip";
 import { PlaceholderVisual } from "@/components/ceres/PlaceholderVisual";
 import { EmptyState } from "@/components/ceres/EmptyState";
-import { StatusPill } from "@/components/ceres/StatusPill";
 import { events } from "@/lib/mock/data";
 
 export const Route = createFileRoute("/_tabs/eventos/mis")({
@@ -63,10 +62,10 @@ function MisEventosScreen() {
                   <h3 className="mt-2 truncate font-serif text-lg italic text-olive">{e.title}</h3>
                 </Link>
                 <p className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-charcoal/55">
-                  {e.date} · {e.time.split("—")[0].trim()}
+                  {e.date} · {e.location}
                 </p>
                 <div className="mt-2 flex items-center gap-2">
-                  <StatusPill status={e.status} />
+                  <ReservationBadge status={e.status === "confirmed" ? "confirmado" : "espera"} />
                 </div>
               </div>
               <div className="flex flex-col items-end gap-2">
@@ -90,5 +89,21 @@ function MisEventosScreen() {
         )}
       </main>
     </>
+  );
+}
+
+function ReservationBadge({ status }: { status: "confirmado" | "espera" }) {
+  const map = {
+    confirmado: { label: "Confirmado", cls: "bg-green-100 text-green-700 border-green-200" },
+    espera: { label: "En lista de espera", cls: "bg-amber-100 text-amber-700 border-amber-200" },
+  } as const;
+  const m = map[status];
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] ${m.cls}`}
+    >
+      <span className="size-1 rounded-full bg-current opacity-70" />
+      {m.label}
+    </span>
   );
 }

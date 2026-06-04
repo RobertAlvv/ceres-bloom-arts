@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Check, Circle, Dot, Sparkles, Zap } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, Check, ChevronDown, Circle, Dot, Sparkles, Zap } from "lucide-react";
 import { ScreenHeader } from "@/components/ceres/Shell";
 import { PremiumCard } from "@/components/ceres/Card";
 import { ProgressRing } from "@/components/ceres/ProgressRing";
@@ -19,6 +20,10 @@ export const Route = createFileRoute("/_tabs/progreso")({
 });
 
 function ProgressScreen() {
+  const TABS = ["Progreso", "Por estilo", "Camino"] as const;
+  type Tab = (typeof TABS)[number];
+  const [tab, setTab] = useState<Tab>("Progreso");
+
   return (
     <>
       <header className="flex items-center justify-between px-6 pb-2 pt-10">
@@ -31,8 +36,39 @@ function ProgressScreen() {
         </Link>
       </header>
       <ScreenHeader eyebrow="Tu evolución" title="Cada paso cuenta" />
-      <main className="space-y-8 px-6 pt-2">
-        <PremiumCard className="flex items-center gap-6 bg-cream/30">
+
+      <div className="px-6 pt-2">
+        <div className="flex gap-1 rounded-full bg-cream/60 p-1 ring-1 ring-olive/8">
+          {TABS.map((t) => {
+            const active = t === tab;
+            return (
+              <button
+                key={t}
+                onClick={() => setTab(t)}
+                className={`flex-1 rounded-full py-2 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors ${
+                  active ? "bg-olive text-ivory" : "text-olive/70"
+                }`}
+              >
+                {t}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <main className="space-y-8 px-6 pt-6">
+        {tab === "Progreso" ? <ProgresoTab /> : null}
+        {tab === "Por estilo" ? <PorEstiloTab /> : null}
+        {tab === "Camino" ? <CaminoTab /> : null}
+      </main>
+    </>
+  );
+}
+
+function ProgresoTab() {
+  return (
+    <>
+      <PremiumCard className="flex items-center gap-6 bg-cream/30">
           <ProgressRing value={user.attendance} size={96} stroke={8} />
           <div className="space-y-1">
             <p className="font-serif text-xl italic text-olive">El ritmo te acompaña</p>
@@ -64,89 +100,122 @@ function ProgressScreen() {
                       Sin subniveles activos aún.
                     </PremiumCard>
                   ) : (
-                    currentLvl.sublevels.map((s) => {
-                      const total = s.objectives.length;
-                      const completed = s.objectives.filter((o) => o.status === "done").length;
-                      return (
-                        <PremiumCard key={s.name} className="mb-3 space-y-3">
-                          <div className="flex items-center justify-between">
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
-                              {s.name}
-                            </p>
-                            <span className="text-[10px] uppercase tracking-[0.18em] text-charcoal/55">
-                              {completed}/{total}
-                            </span>
-                          </div>
-                          <ul className="space-y-3">
-                            {s.objectives.map((o) => (
-                              <li key={o.text} className="flex items-start gap-3">
-                                <span
-                                  className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ${
-                                    o.status === "done"
-                                      ? "bg-olive text-ivory"
-                                      : o.status === "in-progress"
-                                        ? "bg-gold/30 text-olive"
-                                        : "bg-cream text-charcoal/35 ring-1 ring-olive/10"
-                                  }`}
-                                >
-                                  {o.status === "done" ? (
-                                    <Check className="size-3" strokeWidth={3} />
-                                  ) : o.status === "in-progress" ? (
-                                    <Dot className="size-3.5" strokeWidth={3} />
-                                  ) : (
-                                    <Circle className="size-2" strokeWidth={2.5} />
-                                  )}
-                                </span>
-                                <div className="min-w-0 flex-1">
-                                  <p
-                                    className={`text-sm ${
-                                      o.status === "done"
-                                        ? "text-olive"
-                                        : o.status === "in-progress"
-                                          ? "text-charcoal/80"
-                                          : "text-charcoal/55"
-                                    }`}
-                                  >
-                                    {o.text}
-                                  </p>
-                                  <span
-                                    className={`mt-1 inline-flex items-center gap-1 text-[9px] font-semibold uppercase tracking-[0.18em] ${
-                                      o.autoComplete ? "text-charcoal/45" : "text-gold"
-                                    }`}
-                                  >
-                                    {o.autoComplete ? (
-                                      <>
-                                        <Zap className="size-2.5" strokeWidth={2.5} />
-                                        Se completa con tu asistencia
-                                      </>
-                                    ) : (
-                                      <>
-                                        <Sparkles className="size-2.5" strokeWidth={2.5} />
-                                        Requiere tu acción
-                                      </>
-                                    )}
-                                  </span>
-                                  {!o.autoComplete && o.status !== "done" ? (
-                                    <button className="mt-2 block rounded-full border border-olive/20 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-olive">
-                                      Registrar avance
-                                    </button>
-                                  ) : null}
-                                </div>
-                              </li>
-                            ))}
-                          </ul>
-                        </PremiumCard>
-                      );
-                    })
+                  currentLvl.sublevels.map((s, idx) => (
+                    <SublevelCard key={s.name} sublevel={s} defaultOpen={idx === 0} />
+                  ))
                   )}
                 </div>
               );
             })}
           </div>
         </section>
+    </>
+  );
+}
 
-        <section>
-          <SectionHeader eyebrow="Tu camino continúa" />
+function SublevelCard({
+  sublevel,
+  defaultOpen,
+}: {
+  sublevel: (typeof pensum)[number]["levels"][number]["sublevels"][number];
+  defaultOpen: boolean;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  const total = sublevel.objectives.length;
+  const completed = sublevel.objectives.filter((o) => o.status === "done").length;
+  return (
+    <PremiumCard className="mb-3 space-y-3">
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center justify-between"
+      >
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
+          {sublevel.name}
+        </p>
+        <span className="flex items-center gap-2">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-charcoal/55">
+            {completed}/{total}
+          </span>
+          <ChevronDown
+            className={`size-4 text-olive/60 transition-transform ${open ? "rotate-180" : ""}`}
+            strokeWidth={1.5}
+          />
+        </span>
+      </button>
+      {open ? (
+        <ul className="space-y-3 border-t border-olive/10 pt-3">
+          {sublevel.objectives.map((o) => (
+            <li key={o.text} className="flex items-start gap-3">
+              <span
+                className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ${
+                  o.status === "done"
+                    ? "bg-olive text-ivory"
+                    : o.status === "in-progress"
+                      ? "bg-gold/30 text-olive"
+                      : "bg-cream text-charcoal/35 ring-1 ring-olive/10"
+                }`}
+              >
+                {o.status === "done" ? (
+                  <Check className="size-3" strokeWidth={3} />
+                ) : o.status === "in-progress" ? (
+                  <Dot className="size-3.5" strokeWidth={3} />
+                ) : (
+                  <Circle className="size-2" strokeWidth={2.5} />
+                )}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p
+                  className={`text-sm ${
+                    o.status === "done"
+                      ? "text-olive"
+                      : o.status === "in-progress"
+                        ? "text-charcoal/80"
+                        : "text-charcoal/55"
+                  }`}
+                >
+                  {o.text}
+                </p>
+                <span
+                  className={`mt-1 inline-flex items-center gap-1 text-[9px] font-semibold uppercase tracking-[0.18em] ${
+                    o.autoComplete ? "text-charcoal/45" : "text-gold"
+                  }`}
+                >
+                  {o.autoComplete ? (
+                    <>
+                      <Zap className="size-2.5" strokeWidth={2.5} />
+                      Se completa con tu asistencia
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="size-2.5" strokeWidth={2.5} />
+                      Requiere tu acción
+                    </>
+                  )}
+                </span>
+                {!o.autoComplete && o.status !== "done" ? (
+                  <>
+                    <button className="mt-2 block rounded-full border border-olive/20 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-olive">
+                      Registrar avance
+                    </button>
+                    <p className="mt-1.5 text-[10px] leading-relaxed text-charcoal/55">
+                      Muéstrale este objetivo a tu profesor para que registre tu avance en clase.
+                    </p>
+                  </>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </PremiumCard>
+  );
+}
+
+function CaminoTab() {
+  return (
+    <>
+      <section>
+        <SectionHeader eyebrow="Tu camino continúa" />
           <PremiumCard className="space-y-4">
             <div className="flex items-end justify-between">
               <div>
@@ -187,9 +256,14 @@ function ProgressScreen() {
             </ul>
           </PremiumCard>
         </section>
+    </>
+  );
+}
 
-        <section>
-          <SectionHeader eyebrow="Avance por estilo" />
+function PorEstiloTab() {
+  return (
+    <section>
+      <SectionHeader eyebrow="Avance por estilo" />
           <p className="px-1 pb-3 text-xs leading-relaxed text-charcoal/60">
             Tu constancia en cada disciplina — un complemento al pensum.
           </p>
@@ -217,7 +291,5 @@ function ProgressScreen() {
             ))}
           </div>
         </section>
-      </main>
-    </>
   );
 }

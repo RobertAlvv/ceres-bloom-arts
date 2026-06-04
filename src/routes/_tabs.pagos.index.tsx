@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { AlertCircle, CheckCircle2, Clock } from "lucide-react";
 import { ScreenHeader } from "@/components/ceres/Shell";
 import { PremiumCard, OliveCard } from "@/components/ceres/Card";
-import { Chip } from "@/components/ceres/Chip";
 import { SectionHeader } from "@/components/ceres/SectionHeader";
 import { AlertBanner } from "@/components/ceres/AlertBanner";
 import { enrollment, upcomingPayments, paymentHistory } from "@/lib/mock/data";
@@ -19,6 +19,8 @@ export const Route = createFileRoute("/_tabs/pagos/")({
 
 function PagosScreen() {
   const urgent = upcomingPayments.find((p) => p.daysUntil <= 7);
+  const [showAll, setShowAll] = useState(false);
+  const visibleHistory = showAll ? paymentHistory : paymentHistory.slice(0, 3);
   const statusTone =
     enrollment.status === "activo"
       ? "olive"
@@ -102,11 +104,11 @@ function PagosScreen() {
         <section>
           <SectionHeader eyebrow="Historial de pagos" />
           <PremiumCard className="space-y-3 bg-cream/30">
-            {paymentHistory.map((p, i) => (
+            {visibleHistory.map((p, i) => (
               <div
                 key={p.id}
                 className={`flex items-center justify-between ${
-                  i < paymentHistory.length - 1 ? "border-b border-olive/10 pb-3" : ""
+                  i < visibleHistory.length - 1 ? "border-b border-olive/10 pb-3" : ""
                 }`}
               >
                 <div className="min-w-0 flex-1">
@@ -116,14 +118,38 @@ function PagosScreen() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Chip tone="ivory">Pagado</Chip>
+                  <PaymentStatusBadge status={p.status ?? "pagado"} />
                   <span className="font-serif text-base italic text-olive">€{p.amount}</span>
                 </div>
               </div>
             ))}
+            {paymentHistory.length > 3 ? (
+              <button
+                onClick={() => setShowAll((v) => !v)}
+                className="block w-full pt-1 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-olive underline-offset-4 hover:underline"
+              >
+                {showAll ? "Ver menos" : "Ver historial completo"}
+              </button>
+            ) : null}
           </PremiumCard>
         </section>
       </main>
     </>
+  );
+}
+
+function PaymentStatusBadge({ status }: { status: "pagado" | "pendiente" | "vencido" }) {
+  const map = {
+    pagado: { label: "Pagado", cls: "bg-olive/8 text-olive border-olive/15" },
+    pendiente: { label: "Pendiente", cls: "bg-amber-100 text-amber-700 border-amber-200" },
+    vencido: { label: "Vencido", cls: "bg-red-100 text-red-700 border-red-200" },
+  } as const;
+  const m = map[status];
+  return (
+    <span
+      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] ${m.cls}`}
+    >
+      {m.label}
+    </span>
   );
 }
