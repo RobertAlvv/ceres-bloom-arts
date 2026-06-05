@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Bookmark, CalendarPlus, ChevronRight, MapPin, Sparkles, Users } from "lucide-react";
+import { Bookmark, CalendarPlus, ChevronRight, MapPin, Sparkles, Users, X } from "lucide-react";
 import { ScreenHeader } from "@/components/ceres/Shell";
 import { PremiumCard, OliveCard } from "@/components/ceres/Card";
 import { Chip } from "@/components/ceres/Chip";
 import { LaurelMark } from "@/components/ceres/LaurelMark";
 import { PlaceholderVisual } from "@/components/ceres/PlaceholderVisual";
 import { SectionHeader } from "@/components/ceres/SectionHeader";
-import { events, favoriteEventIds, pastMemories, type EventItem } from "@/lib/mock/data";
+import { events, favoriteEventIds, type EventItem } from "@/lib/mock/data";
 import { StatusPill } from "@/components/ceres/StatusPill";
+import { EmptyState } from "@/components/ceres/EmptyState";
 
 export const Route = createFileRoute("/_tabs/eventos/")({
   head: () => ({
@@ -34,11 +35,12 @@ function matchesFilter(e: EventItem, f: Filter) {
 
 function EventsScreen() {
   const [filter, setFilter] = useState<Filter>("Todos");
+  const [view, setView] = useState<"todos" | "mis">("todos");
 
   const featured = events.find((e) => e.featured) ?? events[0];
-  const mine = events.filter(
-    (e) => e.status === "reserved" || e.status === "confirmed" || favoriteEventIds.includes(e.id),
-  );
+  const myEventsCount = events.filter(
+    (e) => e.status === "reserved" || e.status === "confirmed",
+  ).length;
   const rest = events.filter((e) => e.id !== featured.id && matchesFilter(e, filter));
 
   return (
@@ -50,8 +52,40 @@ function EventsScreen() {
         </p>
       </div>
 
-      <main className="space-y-8 px-6 pt-6">
-        <section>
+      <div className="px-6 pt-4">
+        <div className="flex gap-1 rounded-full bg-cream/60 p-1 ring-1 ring-olive/8">
+          {(["todos", "mis"] as const).map((v) => {
+            const active = v === view;
+            const label = v === "todos" ? "Todos" : "Mis eventos";
+            return (
+              <button
+                key={v}
+                onClick={() => setView(v)}
+                className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors ${
+                  active ? "bg-olive text-ivory" : "text-olive/70"
+                }`}
+              >
+                {label}
+                {v === "mis" && myEventsCount > 0 ? (
+                  <span
+                    className={`grid h-4 min-w-[16px] place-items-center rounded-full px-1 text-[9px] font-bold ${
+                      active ? "bg-ivory text-olive" : "bg-olive text-ivory"
+                    }`}
+                  >
+                    {myEventsCount}
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {view === "mis" ? (
+        <MisEventosPanel />
+      ) : (
+        <main className="space-y-8 px-6 pt-6">
+          <section>
           <SectionHeader eyebrow="Destacado" />
           <Link
             to="/eventos/$id"
@@ -94,46 +128,6 @@ function EventsScreen() {
             </OliveCard>
           </Link>
         </section>
-
-        {mine.length > 0 ? (
-          <section>
-            <SectionHeader eyebrow="Tu pista próxima" />
-            <Link
-              to="/eventos/mis"
-              className="mb-3 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-olive"
-            >
-              Ver mis eventos <ChevronRight className="size-3" />
-            </Link>
-            <div className="-mx-6 overflow-x-auto px-6 pb-2">
-              <div className="flex gap-3">
-                {mine.map((e) => (
-                  <Link
-                    key={e.id}
-                    to="/eventos/$id"
-                    params={{ id: e.id }}
-                    className="block w-52 shrink-0 transition-transform active:scale-[0.99]"
-                  >
-                    <PremiumCard className="p-0 overflow-hidden">
-                      <PlaceholderVisual
-                        variant={e.category === "Workshop" ? "gold" : e.category === "Social" ? "olive" : "cream"}
-                        className="aspect-[4/3] w-full"
-                      />
-                      <div className="p-4">
-                        <StatusPill status={e.status} />
-                        <h3 className="mt-2 line-clamp-2 font-serif text-base italic leading-tight text-olive">
-                          {e.title}
-                        </h3>
-                        <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-charcoal/55">
-                          {e.date}
-                        </p>
-                      </div>
-                    </PremiumCard>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-        ) : null}
 
         <section>
           <SectionHeader eyebrow="Explorar" />
@@ -218,26 +212,77 @@ function EventsScreen() {
             </div>
           )}
         </section>
-
-        {/* <section>
-          <SectionHeader eyebrow="Noches que recordamos" />
-          <div className="-mx-6 overflow-x-auto px-6 pb-2">
-            <div className="flex gap-3">
-              {pastMemories.map((m) => (
-                <div key={m.id} className="w-44 shrink-0">
-                  <PlaceholderVisual variant={m.variant} className="aspect-[4/5] w-full rounded-2xl" />
-                  <p className="mt-2 px-1 font-serif text-sm italic leading-tight text-olive">
-                    {m.title}
-                  </p>
-                  <p className="px-1 text-[10px] uppercase tracking-[0.18em] text-charcoal/50">
-                    {m.date}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section> */}
-      </main>
+        </main>
+      )}
     </>
+  );
+}
+
+function MisEventosPanel() {
+  const initial = events.filter((e) => e.status === "confirmed" || e.status === "reserved");
+  const [list, setList] = useState(initial);
+
+  return (
+    <main className="space-y-3 px-6 pt-6">
+      {list.length === 0 ? (
+        <EmptyState
+          title="Aún no has reservado ningún evento"
+          detail="Explora la cartelera y reserva tu próximo encuentro en pista."
+        />
+      ) : (
+        list.map((e) => (
+          <PremiumCard key={e.id} className="flex items-center gap-4">
+            <PlaceholderVisual
+              variant={e.category === "Workshop" ? "gold" : e.category === "Social" ? "olive" : "cream"}
+              className="size-20 shrink-0 rounded-2xl"
+            />
+            <div className="min-w-0 flex-1">
+              <Chip tone="olive">{e.category}</Chip>
+              <Link to="/eventos/$id" params={{ id: e.id }}>
+                <h3 className="mt-2 truncate font-serif text-lg italic text-olive">{e.title}</h3>
+              </Link>
+              <p className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-charcoal/55">
+                {e.date} · {e.location}
+              </p>
+              <div className="mt-2 flex items-center gap-2">
+                <ReservationBadge status={e.status === "confirmed" ? "confirmado" : "espera"} />
+              </div>
+            </div>
+            <div className="flex flex-col items-end gap-2">
+              <Link
+                to="/eventos/$id"
+                params={{ id: e.id }}
+                className="grid size-8 place-items-center rounded-full bg-cream/60 text-olive ring-1 ring-olive/10"
+              >
+                <ChevronRight className="size-4" strokeWidth={1.5} />
+              </Link>
+              <button
+                onClick={() => setList((prev) => prev.filter((x) => x.id !== e.id))}
+                className="inline-flex items-center gap-1 rounded-full border border-olive/15 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/65"
+              >
+                <X className="size-3" strokeWidth={2} />
+                Cancelar
+              </button>
+            </div>
+          </PremiumCard>
+        ))
+      )}
+    </main>
+  );
+}
+
+function ReservationBadge({ status }: { status: "confirmado" | "espera" }) {
+  const map = {
+    confirmado: { label: "Confirmado", cls: "bg-green-100 text-green-700 border-green-200" },
+    espera: { label: "En lista de espera", cls: "bg-amber-100 text-amber-700 border-amber-200" },
+  } as const;
+  const m = map[status];
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] ${m.cls}`}
+    >
+      <span className="size-1 rounded-full bg-current opacity-70" />
+      {m.label}
+    </span>
   );
 }

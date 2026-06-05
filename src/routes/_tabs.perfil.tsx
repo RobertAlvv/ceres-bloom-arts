@@ -1,13 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Settings, Bell, ChevronRight, ChevronDown, LogOut, TrendingUp, Pencil, Check } from "lucide-react";
+import { Settings, Bell, ChevronRight, ChevronDown, LogOut, Pencil, Check } from "lucide-react";
 import { AvatarBadge } from "@/components/ceres/Avatar";
 import { Chip } from "@/components/ceres/Chip";
 import { PremiumCard } from "@/components/ceres/Card";
 import { SectionHeader } from "@/components/ceres/SectionHeader";
 import { LaurelMark } from "@/components/ceres/LaurelMark";
 import {
-  achievements,
   classes,
   emergencyContact as ecMock,
   enrollment,
@@ -181,21 +180,7 @@ function ProfileScreen() {
         </PremiumCard>
       </section>
 
-      <section className="mt-10 px-6">
-        <Link to="/progreso" className="block transition-transform active:scale-[0.99]">
-          <PremiumCard className="flex items-center gap-4 bg-cream/30">
-            <span className="grid size-12 place-items-center rounded-full bg-olive/10 text-olive">
-              <TrendingUp className="size-5" strokeWidth={1.5} />
-            </span>
-            <div className="flex-1">
-              <p className="font-serif text-lg italic text-olive">Tu evolución</p>
-              <p className="text-xs text-charcoal/60">Pensum, objetivos y avance por estilo</p>
-            </div>
-            <ChevronRight className="size-4 text-charcoal/40" />
-          </PremiumCard>
-        </Link>
-      </section>
-{/* 
+{/*
       <section className="mt-10 px-6">
         <SectionHeader eyebrow="Insignias del camino" />
         <div className="grid grid-cols-3 gap-3">
@@ -233,24 +218,6 @@ function ProfileScreen() {
             <ChevronRight className="size-4 text-charcoal/30" />
           </Link>
         </PremiumCard>
-      </section>
-
-      <section className="mt-10 px-6">
-        <SectionHeader eyebrow="Momentos que celebras" />
-        <div className="space-y-2">
-          {achievements.map((a) => (
-            <PremiumCard key={a.id} className="flex items-center gap-4 bg-cream/30">
-              <div className="flex size-12 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/25">
-                <LaurelMark className="h-2.5 w-8 text-olive" />
-              </div>
-              <div className="flex-1">
-                <p className="font-serif text-lg italic text-olive">{a.title}</p>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-gold">{a.year}</p>
-              </div>
-              <ChevronRight className="size-4 text-charcoal/30" />
-            </PremiumCard>
-          ))}
-        </div>
       </section>
     </>
   );

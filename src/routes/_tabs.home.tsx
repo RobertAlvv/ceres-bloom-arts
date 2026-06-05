@@ -1,17 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Music2, Users, CalendarHeart, ChevronRight, TrendingUp } from "lucide-react";
+import { BookOpen, CreditCard, Image as ImageIcon, ChevronRight, Clock as ClockIcon } from "lucide-react";
 import { AvatarBadge } from "@/components/ceres/Avatar";
 import { OliveCard, PremiumCard } from "@/components/ceres/Card";
-import { ProgressRing } from "@/components/ceres/ProgressRing";
 import { SectionHeader } from "@/components/ceres/SectionHeader";
 import { Chip } from "@/components/ceres/Chip";
-import { LaurelMark } from "@/components/ceres/LaurelMark";
 import { PlaceholderVisual } from "@/components/ceres/PlaceholderVisual";
 import { Countdown } from "@/components/ceres/Countdown";
-import { AlertBanner } from "@/components/ceres/AlertBanner";
 import { WeekStrip } from "@/components/ceres/WeekStrip";
-import { alerts, classes, featuredEvent, getNextClassAt, quote, user, weekSummary } from "@/lib/mock/data";
+import {
+  classes,
+  featuredEvent,
+  getNextClassAt,
+  paymentHistory,
+  upcomingPayments,
+  user,
+  weekSummary,
+} from "@/lib/mock/data";
 
 export const Route = createFileRoute("/_tabs/home")({
   head: () => ({
@@ -28,6 +33,23 @@ function HomeScreen() {
   const nextAt = getNextClassAt();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+
+  // Payment alert: prefer first vencido in history, fallback to first upcoming within 7 days.
+  const overdue = paymentHistory.find((p) => p.status === "vencido");
+  const urgent = upcomingPayments.find((p) => p.daysUntil <= 7);
+  const paymentAlert = overdue
+    ? {
+        concept: overdue.concept,
+        amount: overdue.amount,
+        text: "vencido",
+      }
+    : urgent
+      ? {
+          concept: urgent.concept,
+          amount: urgent.amount,
+          text: `vence en ${urgent.daysUntil} días`,
+        }
+      : null;
 
   return (
     <>
@@ -77,6 +99,26 @@ function HomeScreen() {
           </Link>
         </section>
 
+        {paymentAlert ? (
+          <section>
+            <Link to="/pagos" className="block transition-transform active:scale-[0.99]">
+              <div className="flex items-center gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4">
+                <div className="grid size-10 shrink-0 place-items-center rounded-full bg-amber-100 text-amber-700">
+                  <ClockIcon className="size-4" strokeWidth={1.75} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm text-amber-900">
+                    <span className="font-semibold">{paymentAlert.concept}</span>{" "}
+                    <span className="text-amber-800/80">· {paymentAlert.text} · DOP${paymentAlert.amount}</span>
+                  </p>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-900">
+                  Ver pago <ChevronRight className="size-3" />
+                </span>
+              </div>
+            </Link>
+          </section>
+        ) : null}
 
         <section>
           <SectionHeader eyebrow="Mantén el ritmo esta semana" />
@@ -147,9 +189,21 @@ function HomeScreen() {
         <section>
           <SectionHeader eyebrow="Acceso rápido" />
           <div className="grid grid-cols-3 gap-3">
-            <QuickAction icon={<Music2 className="size-5" strokeWidth={1.5} />} label="Playlists" />
-            <QuickAction icon={<Users className="size-5" strokeWidth={1.5} />} label="Comunidad" />
-            <QuickAction icon={<CalendarHeart className="size-5" strokeWidth={1.5} />} label="Sociales" />
+            <QuickActionLink
+              to="/clases"
+              search={{ tab: "pensum" }}
+              icon={<BookOpen className="size-5" strokeWidth={1.5} />}
+              label="Mi pensum"
+            />
+            <QuickActionLink
+              to="/pagos"
+              icon={<CreditCard className="size-5" strokeWidth={1.5} />}
+              label="Mis pagos"
+            />
+            <QuickAction
+              icon={<ImageIcon className="size-5" strokeWidth={1.5} />}
+              label="Galería"
+            />
           </div>
         </section>
 
@@ -180,5 +234,32 @@ function QuickAction({ icon, label }: { icon: React.ReactNode; label: string }) 
       <div className="flex size-14 items-center justify-center rounded-2xl bg-cream/60 text-olive ring-1 ring-olive/8">{icon}</div>
       <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-charcoal/70">{label}</span>
     </button>
+  );
+}
+
+function QuickActionLink({
+  to,
+  search,
+  icon,
+  label,
+}: {
+  to: string;
+  search?: Record<string, string>;
+  icon: React.ReactNode;
+  label: string;
+}) {
+  const href = search ? `${to}?${new URLSearchParams(search).toString()}` : to;
+  return (
+    <a
+      href={href}
+      className="flex flex-col items-center gap-2 transition-transform active:scale-95"
+    >
+      <div className="flex size-14 items-center justify-center rounded-2xl bg-cream/60 text-olive ring-1 ring-olive/8">
+        {icon}
+      </div>
+      <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-charcoal/70">
+        {label}
+      </span>
+    </a>
   );
 }
