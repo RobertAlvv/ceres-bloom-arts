@@ -107,9 +107,9 @@ function HomeScreen() {
                   <ClockIcon className="size-4" strokeWidth={1.75} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm text-amber-900">
+                  <p className="truncate text-xs text-amber-900">
                     <span className="font-semibold">{paymentAlert.concept}</span>{" "}
-                    <span className="text-amber-800/80">· {paymentAlert.text} · DOP${paymentAlert.amount}</span>
+                    <span className="font-medium text-amber-800/80">· {paymentAlert.text}</span>
                   </p>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-900">

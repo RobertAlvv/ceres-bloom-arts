@@ -447,17 +447,7 @@ function PensumPanel() {
 function ProgresoSub() {
   return (
     <>
-      <PremiumCard className="flex items-center gap-6 bg-cream/30">
-        <ProgressRing value={user.attendance} size={96} stroke={8} />
-        <div className="space-y-1">
-          <p className="font-serif text-xl italic text-olive">El ritmo te acompaña</p>
-          <p className="text-xs leading-relaxed text-charcoal/60">
-            Has mantenido tu constancia en las últimas semanas. {user.streak} noches seguidas
-            bailando.
-          </p>
-          <LaurelMark className="mt-2 h-2.5 w-12 text-gold/50" />
-        </div>
-      </PremiumCard>
+   
 
       <section>
         <SectionHeader eyebrow="Tu pensum" />

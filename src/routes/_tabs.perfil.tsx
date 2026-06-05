@@ -180,30 +180,7 @@ function ProfileScreen() {
         </PremiumCard>
       </section>
 
-{/*
-      <section className="mt-10 px-6">
-        <SectionHeader eyebrow="Insignias del camino" />
-        <div className="grid grid-cols-3 gap-3">
-          {badges.map((b) => (
-            <div
-              key={b.id}
-              className={`flex flex-col items-center rounded-2xl p-3 text-center ring-1 transition ${
-                b.earned ? "bg-cream/40 ring-olive/8" : "bg-ivory ring-olive/8 opacity-55"
-              }`}
-            >
-              <div
-                className={`flex size-12 items-center justify-center rounded-full ${
-                  b.earned ? "bg-gold/20 ring-1 ring-gold/30" : "bg-cream ring-1 ring-olive/10"
-                }`}
-              >
-                <LaurelMark className={`h-2.5 w-8 ${b.earned ? "text-olive" : "text-charcoal/30"}`} />
-              </div>
-              <p className="mt-2 font-serif text-sm italic leading-tight text-olive">{b.name}</p>
-              <p className="text-[9px] uppercase tracking-[0.18em] text-charcoal/45">{b.detail}</p>
-            </div>
-          ))}
-        </div>
-      </section> */}
+ 
 
       <section className="mt-10 px-6">
         <SectionHeader eyebrow="Tu espacio personal" />

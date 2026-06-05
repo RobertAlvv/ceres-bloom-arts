@@ -75,7 +75,7 @@ export type PaymentRecord = {
   status?: "pagado" | "pendiente" | "vencido";
 };
 export const paymentHistory: PaymentRecord[] = [
-  { id: "p1", concept: "Mensualidad Noviembre", amount: 180, date: "01 de noviembre, 2025", status: "pendiente" },
+  { id: "p1", concept: "Mensualidad Junio", amount: 2000, date: "01 de noviembre, 2025", status: "vencido" },
   { id: "p2", concept: "Workshop · Musicalidad", amount: 45, date: "15 de octubre, 2025", status: "vencido" },
   { id: "p3", concept: "Mensualidad Octubre", amount: 180, date: "01 de octubre, 2025", status: "pagado" },
   { id: "p4", concept: "Social de Verano", amount: 25, date: "28 de septiembre, 2025", status: "pagado" },
