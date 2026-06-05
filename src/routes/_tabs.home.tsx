@@ -248,12 +248,10 @@ function QuickActionLink({
   icon: React.ReactNode;
   label: string;
 }) {
-  const href = search
-    ? `${to}?${new URLSearchParams(search).toString()}`
-    : to;
+  const href = search ? `${to}?${new URLSearchParams(search).toString()}` : to;
   return (
-    <Link
-      to={href}
+    <a
+      href={href}
       className="flex flex-col items-center gap-2 transition-transform active:scale-95"
     >
       <div className="flex size-14 items-center justify-center rounded-2xl bg-cream/60 text-olive ring-1 ring-olive/8">
@@ -262,6 +260,6 @@ function QuickActionLink({
       <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-charcoal/70">
         {label}
       </span>
-    </Link>
+    </a>
   );
 }
