@@ -13,21 +13,20 @@ import {
   ChevronRight,
   ChevronDown,
   Check,
-  Circle,
   Dot,
   Sparkles,
-  Zap,
 } from "lucide-react";
+import { Lock } from "lucide-react";
 import {
   attendanceLog,
   classes,
-  nextLevel,
-  pensum,
+  pensumPrograms,
   sessionHistory,
   upcomingSessions,
   user,
   weeklyAttendanceTrend,
 } from "@/lib/mock/data";
+import type { RoadmapStage } from "@/lib/mock/data";
 
 export const Route = createFileRoute("/_tabs/clases/")({
   head: () => ({
@@ -414,244 +413,250 @@ function MiniWeekCalendar({
 
 // ===== Pensum panel (moved from Progreso) =====
 function PensumPanel() {
-  const SUB = ["Progreso", "Por estilo", "Camino"] as const;
-  type Sub = (typeof SUB)[number];
-  const [sub, setSub] = useState<Sub>("Progreso");
-  return (
-    <>
-      <div className="flex gap-1 rounded-full bg-cream/40 p-1 ring-1 ring-olive/8">
-        {SUB.map((s) => {
-          const active = s === sub;
-          return (
-            <button
-              key={s}
-              onClick={() => setSub(s)}
-              className={`flex-1 rounded-full py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] transition-colors ${
-                active ? "bg-olive text-ivory" : "text-olive/70"
-              }`}
-            >
-              {s}
-            </button>
-          );
-        })}
-      </div>
-      <div className="space-y-6 pt-4">
-        {sub === "Progreso" ? <ProgresoSub /> : null}
-        {sub === "Por estilo" ? <PorEstiloSub /> : null}
-        {sub === "Camino" ? <CaminoSub /> : null}
-      </div>
-    </>
-  );
-}
+  const enrolled = pensumPrograms.filter((p) => p.enrolled);
+  const [programId, setProgramId] = useState(enrolled[0]?.id ?? "");
+  const program = enrolled.find((p) => p.id === programId) ?? enrolled[0];
+  if (!program) return null;
+  const currentStage =
+    program.stages.find((s) => s.id === program.currentStageId) ??
+    program.stages.find((s) => s.state === "current");
 
-function ProgresoSub() {
   return (
-    <>
-   
+    <div className="space-y-6">
+      {/* 1 · Resumen del estudiante */}
+      <PremiumCard className="space-y-4 bg-gradient-to-br from-ivory to-cream/40">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
+              Etapa actual
+            </p>
+            <h3 className="mt-1 font-serif text-2xl italic leading-tight text-olive">
+              {currentStage?.name ?? "—"}
+            </h3>
+            <p className="mt-0.5 text-xs text-charcoal/60">{currentStage?.subtitle}</p>
+          </div>
+          <LaurelMark className="h-2.5 w-12 shrink-0 text-gold/40" />
+        </div>
 
-      <section>
-        <SectionHeader eyebrow="Tu pensum" />
-        <p className="px-1 pb-3 text-xs leading-relaxed text-charcoal/60">
-          Disciplina · Nivel · Subnivel — sigue cada objetivo y descubre qué te falta para avanzar.
-        </p>
-        <div className="space-y-5">
-          {pensum.map((d) => {
-            const currentLvl = d.levels.find((l) => l.current) ?? d.levels[0];
+        <div>
+          <div className="mb-1.5 flex items-baseline justify-between">
+            <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-charcoal/55">
+              Progreso global
+            </span>
+            <span className="font-serif text-base italic text-olive">
+              {Math.round(program.globalProgress * 100)}%
+            </span>
+          </div>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-cream">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-olive to-gold transition-all"
+              style={{ width: `${program.globalProgress * 100}%` }}
+            />
+          </div>
+        </div>
+
+        <div className="border-t border-olive/10 pt-3">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">
+            Próximo objetivo
+          </p>
+          <p className="mt-1 text-sm leading-snug text-olive">{program.nextObjective}</p>
+        </div>
+      </PremiumCard>
+
+      {/* 2 · Selector de programa (sólo si hay más de uno) */}
+      {enrolled.length > 1 ? (
+        <div className="-mx-1 flex gap-2 overflow-x-auto">
+          {enrolled.map((p) => {
+            const active = p.id === program.id;
             return (
-              <div key={d.discipline}>
-                <div className="mb-2 flex items-center justify-between px-1">
-                  <p className="font-serif text-xl italic text-olive">{d.discipline}</p>
-                  <Chip tone="gold">{currentLvl.name}</Chip>
-                </div>
-                {currentLvl.sublevels.length === 0 ? (
-                  <PremiumCard className="text-xs text-charcoal/55">
-                    Sin subniveles activos aún.
-                  </PremiumCard>
-                ) : (
-                  currentLvl.sublevels.map((s, idx) => (
-                    <SublevelCard key={s.name} sublevel={s} defaultOpen={idx === 0} />
-                  ))
-                )}
-              </div>
+              <button
+                key={p.id}
+                onClick={() => setProgramId(p.id)}
+                className={`shrink-0 rounded-full border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors ${
+                  active
+                    ? "border-olive bg-olive text-ivory"
+                    : "border-olive/15 bg-ivory text-olive/70"
+                }`}
+              >
+                {p.name}
+              </button>
             );
           })}
         </div>
-      </section>
-    </>
-  );
-}
-
-function SublevelCard({
-  sublevel,
-  defaultOpen,
-}: {
-  sublevel: (typeof pensum)[number]["levels"][number]["sublevels"][number];
-  defaultOpen: boolean;
-}) {
-  const [open, setOpen] = useState(defaultOpen);
-  const total = sublevel.objectives.length;
-  const completed = sublevel.objectives.filter((o) => o.status === "done").length;
-  return (
-    <PremiumCard className="mb-3 space-y-3">
-      <button onClick={() => setOpen((v) => !v)} className="flex w-full items-center justify-between">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">{sublevel.name}</p>
-        <span className="flex items-center gap-2">
-          <span className="text-[10px] uppercase tracking-[0.18em] text-charcoal/55">
-            {completed}/{total}
-          </span>
-          <ChevronDown
-            className={`size-4 text-olive/60 transition-transform ${open ? "rotate-180" : ""}`}
-            strokeWidth={1.5}
-          />
-        </span>
-      </button>
-      {open ? (
-        <ul className="space-y-3 border-t border-olive/10 pt-3">
-          {sublevel.objectives.map((o) => (
-            <li key={o.text} className="flex items-start gap-3">
-              <span
-                className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ${
-                  o.status === "done"
-                    ? "bg-olive text-ivory"
-                    : o.status === "in-progress"
-                      ? "bg-gold/30 text-olive"
-                      : "bg-cream text-charcoal/35 ring-1 ring-olive/10"
-                }`}
-              >
-                {o.status === "done" ? (
-                  <Check className="size-3" strokeWidth={3} />
-                ) : o.status === "in-progress" ? (
-                  <Dot className="size-3.5" strokeWidth={3} />
-                ) : (
-                  <Circle className="size-2" strokeWidth={2.5} />
-                )}
-              </span>
-              <div className="min-w-0 flex-1">
-                <p
-                  className={`text-sm ${
-                    o.status === "done"
-                      ? "text-olive"
-                      : o.status === "in-progress"
-                        ? "text-charcoal/80"
-                        : "text-charcoal/55"
-                  }`}
-                >
-                  {o.text}
-                </p>
-                <span
-                  className={`mt-1 inline-flex items-center gap-1 text-[9px] font-semibold uppercase tracking-[0.18em] ${
-                    o.autoComplete ? "text-charcoal/45" : "text-gold"
-                  }`}
-                >
-                  {o.autoComplete ? (
-                    <>
-                      <Zap className="size-2.5" strokeWidth={2.5} />
-                      Se completa con tu asistencia
-                    </>
-                  ) : (
-                    <>
-                      <Sparkles className="size-2.5" strokeWidth={2.5} />
-                      Requiere tu acción
-                    </>
-                  )}
-                </span>
-                {!o.autoComplete && o.status !== "done" ? (
-                  <>
-                    <button className="mt-2 block rounded-full border border-olive/20 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-olive">
-                      Registrar avance
-                    </button>
-                    <p className="mt-1.5 text-[10px] leading-relaxed text-charcoal/55">
-                      Muéstrale este objetivo a tu profesor para que registre tu avance en clase.
-                    </p>
-                  </>
-                ) : null}
-              </div>
-            </li>
-          ))}
-        </ul>
       ) : null}
-    </PremiumCard>
+
+      {/* 3 · Roadmap vertical */}
+      <section>
+        <SectionHeader eyebrow="Tu recorrido" />
+        <p className="px-1 pb-3 text-xs leading-relaxed text-charcoal/60">
+          {program.name} · {program.tagline}
+        </p>
+        <div className="relative">
+          {/* Línea vertical conectora */}
+          <div className="pointer-events-none absolute bottom-2 left-[15px] top-2 w-px bg-gradient-to-b from-olive/30 via-gold/30 to-olive/10" />
+          <div className="space-y-4">
+            {program.stages.map((stage) => (
+              <StageCard key={stage.id} stage={stage} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
 
-function PorEstiloSub() {
+function StageCard({ stage }: { stage: RoadmapStage }) {
+  const [open, setOpen] = useState(stage.state === "current");
+
+  const dot =
+    stage.state === "completed" ? (
+      <span className="grid size-8 place-items-center rounded-full bg-olive text-ivory ring-4 ring-ivory">
+        <Check className="size-4" strokeWidth={3} />
+      </span>
+    ) : stage.state === "current" ? (
+      <span className="grid size-8 place-items-center rounded-full bg-gold text-olive ring-4 ring-ivory">
+        <span className="font-serif text-sm italic">{stage.index}</span>
+      </span>
+    ) : (
+      <span className="grid size-8 place-items-center rounded-full bg-cream text-charcoal/45 ring-4 ring-ivory ring-1 ring-olive/15">
+        <Lock className="size-3.5" strokeWidth={2} />
+      </span>
+    );
+
+  const cardTone =
+    stage.state === "current"
+      ? "bg-ivory ring-2 ring-gold/50 shadow-elevated"
+      : stage.state === "completed"
+        ? "bg-cream/40"
+        : "bg-ivory/60";
+
+  const titleTone =
+    stage.state === "future" ? "text-charcoal/55" : "text-olive";
+
   return (
-    <section>
-      <SectionHeader eyebrow="Avance por estilo" />
-      <p className="px-1 pb-3 text-xs leading-relaxed text-charcoal/60">
-        Tu constancia en cada disciplina — un complemento al pensum.
-      </p>
-      <div className="space-y-3">
-        {classes.map((c) => (
-          <PremiumCard key={c.id} className="bg-cream/30">
-            <div className="mb-3 flex items-center justify-between">
-              <div>
-                <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">
-                  {c.discipline}
-                </p>
-                <p className="font-serif text-lg italic text-olive">{c.title}</p>
-              </div>
-              <span className="font-serif text-2xl italic text-olive">
-                {Math.round(c.attendance * 100)}%
-              </span>
+    <div className="relative flex gap-4">
+      <div className="relative z-10 pt-3">{dot}</div>
+      <div className="min-w-0 flex-1">
+        <button
+          onClick={() => setOpen((v) => !v)}
+          className={`w-full rounded-[1.5rem] p-4 text-left transition-all ${cardTone}`}
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-gold">
+                Nivel {stage.index} · {stage.duration}
+              </p>
+              <h4 className={`mt-1 font-serif text-lg italic leading-tight ${titleTone}`}>
+                {stage.name}
+              </h4>
+              <p className="mt-0.5 text-xs text-charcoal/60">{stage.subtitle}</p>
             </div>
-            <div className="h-1 w-full overflow-hidden rounded-full bg-ivory">
-              <div
-                className="h-full rounded-full bg-gold"
-                style={{ width: `${c.attendance * 100}%` }}
+            <div className="flex shrink-0 items-center gap-2">
+              {stage.state === "current" ? (
+                <span className="font-serif text-sm italic text-olive">
+                  {Math.round(stage.progress * 100)}%
+                </span>
+              ) : null}
+              <ChevronDown
+                className={`size-4 text-olive/60 transition-transform ${open ? "rotate-180" : ""}`}
+                strokeWidth={1.5}
               />
             </div>
-          </PremiumCard>
-        ))}
+          </div>
+
+          {stage.state === "current" ? (
+            <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-cream">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-olive to-gold"
+                style={{ width: `${stage.progress * 100}%` }}
+              />
+            </div>
+          ) : null}
+        </button>
+
+        {open ? (
+          <div className="mt-2 rounded-[1.25rem] bg-ivory/80 p-4 ring-1 ring-olive/8">
+            {stage.state === "completed" && stage.summary ? (
+              <p className="mb-3 text-xs italic leading-relaxed text-charcoal/70">
+                {stage.summary}
+              </p>
+            ) : (
+              <p className="mb-3 text-[11px] uppercase tracking-[0.18em] text-charcoal/55">
+                {stage.content}
+              </p>
+            )}
+
+            <ul className="space-y-2.5">
+              {stage.objectives.map((o) => (
+                <ObjectiveRow key={o.text} objective={o} stageState={stage.state} />
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </div>
-    </section>
+    </div>
   );
 }
 
-function CaminoSub() {
-  return (
-    <section>
-      <SectionHeader eyebrow="Tu camino continúa" />
-      <PremiumCard className="space-y-4">
-        <div className="flex items-end justify-between">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.22em] text-gold">
-              Hoy bailas · {nextLevel.current}
-            </p>
-            <p className="font-serif text-2xl italic text-olive">→ {nextLevel.next}</p>
-          </div>
-          <span className="font-serif text-xl italic text-olive">
-            {Math.round(nextLevel.progress * 100)}%
+function ObjectiveRow({
+  objective,
+  stageState,
+}: {
+  objective: { text: string; status: "done" | "in-progress" | "action" | "locked" };
+  stageState: RoadmapStage["state"];
+}) {
+  const iconWrap = (() => {
+    switch (objective.status) {
+      case "done":
+        return (
+          <span className="grid size-5 shrink-0 place-items-center rounded-full bg-olive text-ivory">
+            <Check className="size-3" strokeWidth={3} />
           </span>
-        </div>
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-cream">
-          <div
-            className="h-full rounded-full bg-gold transition-all"
-            style={{ width: `${nextLevel.progress * 100}%` }}
-          />
-        </div>
-        <ul className="space-y-2 pt-1">
-          {nextLevel.requirements.map((r) => (
-            <li key={r.text} className="flex items-center gap-3">
-              <span
-                className={`flex size-5 items-center justify-center rounded-full ${
-                  r.done ? "bg-olive text-ivory" : "bg-cream text-charcoal/40 ring-1 ring-olive/10"
-                }`}
-              >
-                {r.done ? (
-                  <Check className="size-3" strokeWidth={2.5} />
-                ) : (
-                  <Circle className="size-2" strokeWidth={2.5} />
-                )}
-              </span>
-              <span className={`text-sm ${r.done ? "text-olive" : "text-charcoal/65"}`}>
-                {r.text}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </PremiumCard>
-    </section>
+        );
+      case "in-progress":
+        return (
+          <span className="grid size-5 shrink-0 place-items-center rounded-full bg-gold/30 text-olive">
+            <Dot className="size-3.5" strokeWidth={3} />
+          </span>
+        );
+      case "action":
+        return (
+          <span className="grid size-5 shrink-0 place-items-center rounded-full bg-gold/15 text-gold ring-1 ring-gold/40">
+            <Sparkles className="size-2.5" strokeWidth={2.5} />
+          </span>
+        );
+      case "locked":
+      default:
+        return (
+          <span className="grid size-5 shrink-0 place-items-center rounded-full bg-cream text-charcoal/35 ring-1 ring-olive/10">
+            <Lock className="size-2.5" strokeWidth={2} />
+          </span>
+        );
+    }
+  })();
+
+  const textTone =
+    objective.status === "done"
+      ? "text-olive"
+      : objective.status === "in-progress"
+        ? "text-charcoal/80"
+        : objective.status === "action"
+          ? "text-olive"
+          : "text-charcoal/50";
+
+  return (
+    <li className="flex items-start gap-3">
+      <div className="pt-0.5">{iconWrap}</div>
+      <div className="min-w-0 flex-1">
+        <p className={`text-sm leading-snug ${textTone}`}>{objective.text}</p>
+        {objective.status === "action" && stageState === "current" ? (
+          <button className="mt-1.5 inline-flex items-center gap-1 rounded-full border border-olive/20 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-olive">
+            <Sparkles className="size-2.5" strokeWidth={2.5} />
+            Mostrar al profesor
+          </button>
+        ) : null}
+      </div>
+    </li>
   );
 }
 

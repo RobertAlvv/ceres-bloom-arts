@@ -375,6 +375,170 @@ export const nextLevel = {
   ],
 };
 
+// ===== Roadmap del Pensum por programa =====
+// Cada programa tiene etapas (niveles) con estado: completed | current | future.
+// Las etapas current muestran objetivos detallados; las completed muestran un
+// resumen de logro; las future muestran un preview del contenido.
+export type RoadmapObjectiveStatus = "done" | "in-progress" | "action" | "locked";
+export type RoadmapObjective = {
+  text: string;
+  status: RoadmapObjectiveStatus;
+};
+export type RoadmapStage = {
+  id: string;
+  index: number;
+  name: string; // "Sămânță (Semilla)"
+  subtitle: string; // "Preparación del terreno"
+  content: string; // "Baile social"
+  duration: string; // "Semanas 5–16"
+  state: "completed" | "current" | "future";
+  progress: number; // 0..1
+  summary?: string; // texto resumen para etapas completadas
+  objectives: RoadmapObjective[];
+};
+export type RoadmapProgram = {
+  id: string;
+  name: string;
+  tagline: string;
+  enrolled: boolean;
+  globalProgress: number; // 0..1
+  currentStageId: string;
+  nextObjective: string;
+  stages: RoadmapStage[];
+};
+
+export const pensumPrograms: RoadmapProgram[] = [
+  {
+    id: "salsa-timba",
+    name: "Salsa y Timba",
+    tagline: "El camino del bailador social cubano",
+    enrolled: true,
+    globalProgress: 0.42,
+    currentStageId: "samanta",
+    nextObjective: "Completar Musicalidad Aplicada",
+    stages: [
+      {
+        id: "preparacion",
+        index: 1,
+        name: "Preparación del terreno",
+        subtitle: "Las bases",
+        content: "Postura, eje, ritmo y primeros pasos",
+        duration: "Semanas 1 – 4",
+        state: "completed",
+        progress: 1,
+        summary: "Cimientos firmes. Encontraste tu ritmo y tu eje en pista.",
+        objectives: [
+          { text: "Postura corporal y eje", status: "done" },
+          { text: "Paso básico cubano", status: "done" },
+          { text: "Conteo y clave 2/3", status: "done" },
+        ],
+      },
+      {
+        id: "samanta",
+        index: 2,
+        name: "Sămânță (Semilla)",
+        subtitle: "Baile social",
+        content: "Tu primera noche social con confianza",
+        duration: "Semanas 5 – 16",
+        state: "current",
+        progress: 0.62,
+        objectives: [
+          { text: "Casino en pareja consistente", status: "done" },
+          { text: "Cambios de mano fluidos", status: "done" },
+          { text: "Desplazamientos circulares", status: "in-progress" },
+          { text: "Reconocer la clave cubana", status: "action" },
+          { text: "Participar en una Rueda de Casino completa", status: "action" },
+        ],
+      },
+      {
+        id: "planta",
+        index: 3,
+        name: "Plantă (Planta)",
+        subtitle: "Salsa / Timba Cubana",
+        content: "Musicalidad, sabor y vocabulario amplio",
+        duration: "Semanas 16 – 32",
+        state: "future",
+        progress: 0,
+        objectives: [
+          { text: "Figuras intermedias de casino", status: "locked" },
+          { text: "Musicalidad aplicada a la Timba", status: "locked" },
+          { text: "Despelote y afro fundamentos", status: "locked" },
+        ],
+      },
+      {
+        id: "tufa",
+        index: 4,
+        name: "Tufă (Arbusto)",
+        subtitle: "Salsa Línea On1",
+        content: "Conducción precisa y giros combinados",
+        duration: "Semanas 32 – 44",
+        state: "future",
+        progress: 0,
+        objectives: [
+          { text: "Cross Body Lead avanzado", status: "locked" },
+          { text: "Giros combinados con timing", status: "locked" },
+          { text: "Shines y styling personal", status: "locked" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "merengue-bachata",
+    name: "Merengue y Bachata",
+    tagline: "Sabor caribeño para cada noche social",
+    enrolled: true,
+    globalProgress: 0.28,
+    currentStageId: "mb-conexion",
+    nextObjective: "Compartir una noche social bailando bachata",
+    stages: [
+      {
+        id: "mb-bases",
+        index: 1,
+        name: "Preparación del terreno",
+        subtitle: "Las bases",
+        content: "Ritmo, paso lateral y conexión inicial",
+        duration: "Semanas 1 – 3",
+        state: "completed",
+        progress: 1,
+        summary: "Encontraste el groove caribeño y la conexión con tu pareja.",
+        objectives: [
+          { text: "Paso básico de merengue", status: "done" },
+          { text: "Paso básico de bachata", status: "done" },
+        ],
+      },
+      {
+        id: "mb-conexion",
+        index: 2,
+        name: "Sămânță (Semilla)",
+        subtitle: "Conexión social",
+        content: "Bailar cualquier social caribeño",
+        duration: "Semanas 4 – 12",
+        state: "current",
+        progress: 0.45,
+        objectives: [
+          { text: "Conexión y respuesta en pareja", status: "done" },
+          { text: "Styling básico de torso", status: "in-progress" },
+          { text: "Compartir una noche social bailando bachata", status: "action" },
+        ],
+      },
+      {
+        id: "mb-moderna",
+        index: 3,
+        name: "Plantă (Planta)",
+        subtitle: "Bachata Moderna",
+        content: "Interpretación musical y trabajo de peso",
+        duration: "Semanas 12 – 24",
+        state: "future",
+        progress: 0,
+        objectives: [
+          { text: "Trabajo de peso corporal avanzado", status: "locked" },
+          { text: "Interpretación musical sensible", status: "locked" },
+        ],
+      },
+    ],
+  },
+];
+
 // Badges del estudiante.
 export const badges = [
   { id: "b1", name: "Primer Paso", detail: "Te uniste a la pista", earned: true },
