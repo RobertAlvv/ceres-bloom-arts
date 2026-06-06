@@ -18,16 +18,19 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
+import { Lock } from "lucide-react";
 import {
   attendanceLog,
   classes,
   nextLevel,
   pensum,
+  pensumPrograms,
   sessionHistory,
   upcomingSessions,
   user,
   weeklyAttendanceTrend,
 } from "@/lib/mock/data";
+import type { RoadmapProgram, RoadmapStage } from "@/lib/mock/data";
 
 export const Route = createFileRoute("/_tabs/clases/")({
   head: () => ({
