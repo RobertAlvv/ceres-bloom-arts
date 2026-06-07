@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ChevronLeft, Check, Play, FileText, Headphones, Sparkles, TrendingUp, ArrowUpRight, History } from "lucide-react";
+import { ChevronLeft, Check, Play, FileText, Headphones, TrendingUp, ArrowUpRight, History } from "lucide-react";
 import { useState } from "react";
 import { OliveCard, PremiumCard } from "@/components/ceres/Card";
 import { Chip } from "@/components/ceres/Chip";
