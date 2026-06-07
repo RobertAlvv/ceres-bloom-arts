@@ -774,6 +774,44 @@ function StageCard({ stage }: { stage: RoadmapStage }) {
                 <ObjectiveRow key={o.text} objective={o} stageState={stage.state} />
               ))}
             </ul>
+
+            {stage.state === "future" && stageUnlockRequirements[stage.id] ? (
+              <div className="mt-4 rounded-2xl bg-cream/50 p-3 ring-1 ring-olive/10">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">
+                  Para desbloquear
+                </p>
+                <ul className="mt-2 space-y-1.5">
+                  {stageUnlockRequirements[stage.id].map((r) => (
+                    <li key={r.text} className="flex items-start gap-2">
+                      <span
+                        className={`mt-0.5 grid size-4 shrink-0 place-items-center rounded-full ${
+                          r.done ? "bg-olive text-ivory" : "bg-ivory ring-1 ring-olive/20"
+                        }`}
+                      >
+                        {r.done ? <Check className="size-2.5" strokeWidth={3} /> : null}
+                      </span>
+                      <span className={`text-[11px] leading-snug ${r.done ? "text-olive" : "text-charcoal/65"}`}>
+                        {r.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <button className="mt-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-olive/70 underline-offset-4 hover:underline">
+                  Ver requisitos completos
+                </button>
+              </div>
+            ) : null}
+
+            {stage.state === "current" ? (
+              <div className="mt-4 flex items-center justify-between border-t border-olive/10 pt-3">
+                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">
+                  Acción
+                </span>
+                <button className="inline-flex items-center gap-1.5 rounded-full bg-olive px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory">
+                  Registrar avance
+                </button>
+              </div>
+            ) : null}
           </div>
         ) : null}
       </div>
