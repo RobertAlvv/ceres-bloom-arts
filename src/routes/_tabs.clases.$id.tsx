@@ -1,12 +1,19 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ChevronLeft, Check, Play, FileText, Headphones, Quote } from "lucide-react";
+import { ChevronLeft, Check, Play, FileText, Headphones, Sparkles, TrendingUp, ArrowUpRight, History } from "lucide-react";
+import { useState } from "react";
 import { OliveCard, PremiumCard } from "@/components/ceres/Card";
 import { Chip } from "@/components/ceres/Chip";
-import { ProgressRing } from "@/components/ceres/ProgressRing";
 import { SectionHeader } from "@/components/ceres/SectionHeader";
 import { LaurelMark } from "@/components/ceres/LaurelMark";
 import { AttendanceDots } from "@/components/ceres/AttendanceDots";
-import { attendanceHistory, classes, classMaterials, teacherFeedback } from "@/lib/mock/data";
+import { JourneyContext } from "@/components/ceres/JourneyContext";
+import {
+  attendanceHistory,
+  classes,
+  classJourney,
+  instructorEvolution,
+  practiceForObjective,
+} from "@/lib/mock/data";
 
 export const Route = createFileRoute("/_tabs/clases/$id")({
   loader: ({ params }) => {
@@ -26,8 +33,11 @@ export const Route = createFileRoute("/_tabs/clases/$id")({
 function ClassDetail() {
   const c = Route.useLoaderData();
   const history = attendanceHistory[c.id] ?? [];
-  const materials = classMaterials[c.id] ?? [];
-  const feedback = teacherFeedback[c.id];
+  const journey = classJourney[c.id];
+  const evolution = instructorEvolution[c.id];
+  const practice = practiceForObjective[c.id];
+  const [historyOpen, setHistoryOpen] = useState(false);
+
   return (
     <>
       <header className="flex items-center justify-between px-6 pb-2 pt-10">
@@ -45,48 +55,193 @@ function ClassDetail() {
       </div>
 
       <main className="mt-8 space-y-6 px-6">
+        {/* ===== HÉROE · TU AVANCE EN ESTA CLASE ===== */}
+        {journey ? (
+          <JourneyContext
+            eyebrow="Tu avance en esta clase"
+            stageName={journey.stageName}
+            stageProgress={journey.stageProgress}
+            nextObjective={journey.nextObjective}
+            recommendation={journey.recommendation}
+          />
+        ) : null}
+
+        {/* ===== Próxima sesión — ahora secundaria, no protagonista ===== */}
         <OliveCard>
-          <div className="mb-6 flex items-start justify-between">
+          <div className="flex items-center justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">Tu próxima sesión</p>
-              <p className="mt-1 font-serif text-2xl">{c.nextSession}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
+                Próxima sesión
+              </p>
+              <p className="mt-1 font-serif text-xl">{c.nextSession}</p>
+              <p className="mt-0.5 text-[11px] uppercase tracking-[0.18em] text-ivory/65">
+                {c.studio}
+              </p>
             </div>
-            <ProgressRing value={c.attendance} size={64} />
+            <button className="rounded-full bg-gold px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-olive">
+              <Check className="-mt-px mr-1 inline size-3.5" strokeWidth={3} />
+              Confirmar
+            </button>
           </div>
-          <button className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold py-3 text-sm font-semibold uppercase tracking-[0.2em] text-olive">
-            <Check className="size-4" />
-            Nos vemos en pista
-          </button>
         </OliveCard>
 
-        <section>
-          <SectionHeader eyebrow="Qué trabajaremos hoy" />
-          <PremiumCard>
-            <p className="text-sm leading-relaxed text-charcoal/75">{c.description}</p>
-          </PremiumCard>
-        </section>
-
-        {feedback ? (
+        {/* ===== ESTA CLASE IMPULSA TU AVANCE — conexión con el pensum ===== */}
+        {journey ? (
           <section>
-            <SectionHeader eyebrow="Palabras de tu instructor" />
-            <PremiumCard className="bg-cream/40">
-              <Quote className="mb-3 size-4 text-gold" strokeWidth={1.5} />
-              <p className="font-serif text-lg italic leading-snug text-olive">
-                {feedback.note}
-              </p>
-              <p className="mt-3 text-[10px] uppercase tracking-[0.22em] text-gold">
-                {feedback.author} · {feedback.date}
-              </p>
+            <SectionHeader eyebrow="Esta clase impulsa tu avance" />
+            <PremiumCard className="space-y-4 bg-cream/30">
+              <div>
+                <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
+                  Evidencia · ya lo lograste
+                </p>
+                <ul className="space-y-2">
+                  {journey.completedInClass.map((o) => (
+                    <li key={o} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-olive text-ivory">
+                        <Check className="size-3" strokeWidth={3} />
+                      </span>
+                      <span className="text-sm leading-snug text-olive">{o}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="border-t border-olive/10 pt-3">
+                <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
+                  Próximos · lo que vas a trabajar
+                </p>
+                <ul className="space-y-2">
+                  {journey.upcomingInClass.map((o) => (
+                    <li key={o} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 size-5 shrink-0 rounded-full bg-ivory ring-1 ring-olive/20" />
+                      <span className="text-sm leading-snug text-charcoal/75">{o}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Link
+                to="/clases"
+                search={{ tab: "pensum" } as never}
+                className="flex items-center justify-between rounded-2xl bg-ivory px-3 py-2.5 ring-1 ring-olive/10"
+              >
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-olive">
+                  Ver tu pensum completo
+                </span>
+                <ArrowUpRight className="size-3.5 text-olive" strokeWidth={2} />
+              </Link>
             </PremiumCard>
           </section>
         ) : null}
 
+        {/* ===== EVOLUCIÓN CON TU INSTRUCTOR ===== */}
+        {evolution ? (
+          <section>
+            <SectionHeader eyebrow="Evolución con tu instructor" />
+            <PremiumCard className="space-y-4">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-2xl bg-olive/8 p-3 ring-1 ring-olive/15">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-olive">
+                    Fortalezas
+                  </p>
+                  <ul className="mt-2 space-y-1.5">
+                    {evolution.strengths.map((s) => (
+                      <li key={s} className="flex items-center gap-1.5 text-xs text-olive">
+                        <Check className="size-3 shrink-0" strokeWidth={2.5} />
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-2xl bg-gold/10 p-3 ring-1 ring-gold/25">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">
+                    A trabajar
+                  </p>
+                  <ul className="mt-2 space-y-1.5">
+                    {evolution.opportunities.map((o) => (
+                      <li key={o} className="flex items-center gap-1.5 text-xs text-charcoal/75">
+                        <span className="size-1.5 shrink-0 rounded-full bg-gold" />
+                        {o}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <button
+                onClick={() => setHistoryOpen((v) => !v)}
+                className="flex w-full items-center justify-between border-t border-olive/10 pt-3 text-left"
+              >
+                <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-olive">
+                  <History className="size-3.5" strokeWidth={2} />
+                  Observaciones anteriores
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.18em] text-charcoal/55">
+                  {evolution.history.length}
+                </span>
+              </button>
+              {historyOpen ? (
+                <ol className="space-y-3 border-l border-olive/12 pl-4">
+                  {evolution.history.map((h, i) => (
+                    <li key={i}>
+                      <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">
+                        {h.date}
+                      </p>
+                      <p className="mt-1 text-xs italic leading-snug text-olive">{h.note}</p>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+            </PremiumCard>
+          </section>
+        ) : null}
+
+        {/* ===== CONTINÚA AVANZANDO — práctica ligada al objetivo ===== */}
+        {practice ? (
+          <section>
+            <SectionHeader eyebrow="Continúa avanzando" />
+            <PremiumCard className="bg-cream/30">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
+                Para completar
+              </p>
+              <p className="mt-1 font-serif text-base italic leading-snug text-olive">
+                {practice.forObjective}
+              </p>
+              <div className="mt-3 space-y-1 border-t border-olive/10 pt-3">
+                {practice.items.map((m) => (
+                  <button
+                    key={m.id}
+                    className="flex w-full items-center gap-3 rounded-2xl px-2 py-2.5 text-left transition-colors hover:bg-ivory"
+                  >
+                    <span className="flex size-9 items-center justify-center rounded-full bg-ivory text-olive ring-1 ring-olive/10">
+                      {m.kind === "video" ? (
+                        <Play className="size-4" strokeWidth={1.5} />
+                      ) : m.kind === "audio" ? (
+                        <Headphones className="size-4" strokeWidth={1.5} />
+                      ) : (
+                        <FileText className="size-4" strokeWidth={1.5} />
+                      )}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm text-olive">{m.title}</p>
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-gold">{m.kind}</p>
+                    </div>
+                    <ArrowUpRight className="size-3.5 text-olive/60" strokeWidth={2} />
+                  </button>
+                ))}
+              </div>
+            </PremiumCard>
+          </section>
+        ) : null}
+
+        {/* ===== CONSTANCIA — secundaria ===== */}
         <section>
           <SectionHeader eyebrow="Tu constancia" />
           <PremiumCard className="flex items-center justify-between bg-cream/30">
             <div>
               <p className="font-serif text-2xl italic text-olive">{Math.round(c.attendance * 100)}%</p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-gold">En lo que va de temporada</p>
+              <p className="mt-1 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.18em] text-green-700">
+                <TrendingUp className="size-3" strokeWidth={2} />
+                +8% vs mes anterior
+              </p>
             </div>
             <div className="text-right">
               <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-gold">Últimas 6 sesiones</p>
@@ -95,47 +250,13 @@ function ClassDetail() {
           </PremiumCard>
         </section>
 
+        {/* ===== Qué trabajaremos hoy — descripción contextual ===== */}
         <section>
-          <SectionHeader eyebrow="Foco de la clase" />
-          <PremiumCard className="space-y-3">
-            {c.objectives.map((o: string, i: number) => (
-              <div key={o} className="flex items-start gap-3">
-                <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-gold/15 font-serif text-xs italic text-olive">
-                  {i + 1}
-                </span>
-                <p className="text-sm leading-relaxed text-charcoal/80">{o}</p>
-              </div>
-            ))}
+          <SectionHeader eyebrow="Qué trabajaremos hoy" />
+          <PremiumCard>
+            <p className="text-sm leading-relaxed text-charcoal/75">{c.description}</p>
           </PremiumCard>
         </section>
-
-        {materials.length > 0 ? (
-          <section>
-            <SectionHeader eyebrow="Para practicar en casa" />
-            <PremiumCard className="space-y-1 bg-cream/30 p-2">
-              {materials.map((m) => (
-                <button
-                  key={m.id}
-                  className="flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-colors hover:bg-ivory"
-                >
-                  <span className="flex size-9 items-center justify-center rounded-full bg-ivory text-olive ring-1 ring-olive/10">
-                    {m.kind === "video" ? (
-                      <Play className="size-4" strokeWidth={1.5} />
-                    ) : m.kind === "audio" ? (
-                      <Headphones className="size-4" strokeWidth={1.5} />
-                    ) : (
-                      <FileText className="size-4" strokeWidth={1.5} />
-                    )}
-                  </span>
-                  <div className="flex-1">
-                    <p className="text-sm text-olive">{m.title}</p>
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-gold">{m.kind}</p>
-                  </div>
-                </button>
-              ))}
-            </PremiumCard>
-          </section>
-        ) : null}
 
         <section>
           <SectionHeader eyebrow="Detalles" />
