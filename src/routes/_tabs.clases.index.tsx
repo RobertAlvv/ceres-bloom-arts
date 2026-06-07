@@ -5,7 +5,6 @@ import { Chip } from "@/components/ceres/Chip";
 import { PremiumCard } from "@/components/ceres/Card";
 import { LaurelMark } from "@/components/ceres/LaurelMark";
 import { SectionHeader } from "@/components/ceres/SectionHeader";
-import { JourneyContext } from "@/components/ceres/JourneyContext";
 import {
   MapPin,
   Clock,
