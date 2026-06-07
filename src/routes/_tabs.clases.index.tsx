@@ -277,11 +277,12 @@ function MisClases() {
 }
 
 function HistorialPanel() {
-  const [summaryOpen, setSummaryOpen] = useState(true);
   const [filter, setFilter] = useState<"todas" | "asistidas" | "ausencias">("todas");
 
   const present = attendanceLog.filter((a) => a.status === "present").length;
   const pct = Math.round((present / attendanceLog.length) * 100);
+  const prevMonth = historyByMonth[1]?.pct ?? pct / 100;
+  const delta = Math.round((pct - prevMonth * 100));
 
   // Merge historial + attendance status by classTitle+date heuristic.
   const merged = sessionHistory.map((s) => {
@@ -303,56 +304,115 @@ function HistorialPanel() {
     { id: "ausencias", label: "Solo ausencias" },
   ];
 
+  // Agrupar sesiones visibles por mes (extrae "mes" del campo date).
+  const grouped = visible.reduce<Record<string, typeof visible>>((acc, s) => {
+    const month = (s.date.split(",")[0] || s.date).replace(/^\d+\s+/, "");
+    const key = month.charAt(0).toUpperCase() + month.slice(1);
+    (acc[key] ??= []).push(s);
+    return acc;
+  }, {});
+
+  const avg = Math.round((weeklyAttendanceTrend.reduce((a, w) => a + w.pct, 0) / weeklyAttendanceTrend.length) * 100);
+
+  const insightIcon = (kind: string) => {
+    if (kind === "growth") return <TrendingUp className="size-3.5 text-gold" strokeWidth={2} />;
+    if (kind === "streak") return <Flame className="size-3.5 text-gold" strokeWidth={2} />;
+    if (kind === "best") return <Award className="size-3.5 text-gold" strokeWidth={2} />;
+    return <BarChart3 className="size-3.5 text-gold" strokeWidth={2} />;
+  };
+
   return (
     <>
-      <PremiumCard className="bg-cream/30">
-        <button
-          onClick={() => setSummaryOpen((v) => !v)}
-          className="flex w-full items-center justify-between"
-        >
-          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
-            Tu constancia del período
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="font-serif text-lg italic text-olive">{pct}%</span>
-            <ChevronDown
-              className={`size-4 text-olive/60 transition-transform ${summaryOpen ? "rotate-180" : ""}`}
-              strokeWidth={1.5}
-            />
-          </span>
-        </button>
-        {summaryOpen ? (
-          <div className="mt-4 space-y-4 border-t border-olive/10 pt-4">
-            <div className="flex items-end gap-3">
-              <span className="font-serif text-4xl italic text-olive">{pct}%</span>
-              <span className="pb-1.5 text-xs text-charcoal/55">
-                {present} de {attendanceLog.length} sesiones
-              </span>
-            </div>
-            <div>
-              <p className="mb-3 text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/55">
-                Evolución semanal
-              </p>
-              <div className="flex h-20 items-stretch justify-between gap-2">
-                {weeklyAttendanceTrend.map((w) => {
-                  const h = Math.max(10, Math.round(w.pct * 100));
-                  return (
-                    <div key={w.week} className="flex flex-1 flex-col items-center justify-end gap-1.5">
-                      <div
-                        className="w-full rounded-t-md bg-gradient-to-t from-olive to-gold"
-                        style={{ height: `${h}%` }}
-                      />
-                      <span className="text-[9px] uppercase tracking-[0.15em] text-charcoal/50">
-                        {w.week}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+      {/* ===== 1 · CONSTANCIA CON TENDENCIA Y COMPARATIVA ===== */}
+      <PremiumCard className="space-y-4 bg-gradient-to-br from-ivory to-cream/40">
+        <div className="flex items-end justify-between">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
+              Tu constancia · {historyByMonth[0]?.month}
+            </p>
+            <p className="mt-1 font-serif text-4xl italic text-olive">{pct}%</p>
+            <p className="mt-0.5 text-[11px] text-charcoal/60">
+              {present} de {attendanceLog.length} sesiones
+            </p>
           </div>
-        ) : null}
+          <div className="text-right">
+            <span
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${
+                delta >= 0 ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"
+              }`}
+            >
+              <TrendingUp className="size-3" strokeWidth={2} />
+              {delta >= 0 ? "+" : ""}
+              {delta}% vs mes anterior
+            </span>
+            <p className="mt-2 text-[10px] uppercase tracking-[0.18em] text-charcoal/55">
+              Promedio · {avg}%
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <p className="mb-3 text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/55">
+            Evolución semanal · línea = promedio
+          </p>
+          <div className="relative flex h-20 items-stretch justify-between gap-2">
+            {/* línea de promedio */}
+            <div
+              className="pointer-events-none absolute inset-x-0 border-t border-dashed border-gold/60"
+              style={{ bottom: `${avg}%` }}
+            />
+            {weeklyAttendanceTrend.map((w) => {
+              const h = Math.max(10, Math.round(w.pct * 100));
+              const aboveAvg = w.pct * 100 >= avg;
+              return (
+                <div key={w.week} className="relative flex flex-1 flex-col items-center justify-end gap-1.5">
+                  <div
+                    className={`w-full rounded-t-md ${
+                      aboveAvg ? "bg-gradient-to-t from-olive to-gold" : "bg-olive/30"
+                    }`}
+                    style={{ height: `${h}%` }}
+                  />
+                  <span className="text-[9px] uppercase tracking-[0.15em] text-charcoal/50">
+                    {w.week}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </PremiumCard>
+
+      {/* ===== 2 · INSIGHTS AUTOMÁTICOS ===== */}
+      <section className="pt-2">
+        <SectionHeader eyebrow="Lo que dice tu camino" />
+        <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-1">
+          {historyInsights.map((ins) => (
+            <div
+              key={ins.id}
+              className="w-[78%] shrink-0 rounded-[1.25rem] bg-cream/40 p-4 ring-1 ring-olive/10"
+            >
+              <div className="flex items-center gap-2">
+                <span className="grid size-7 place-items-center rounded-full bg-gold/15 ring-1 ring-gold/25">
+                  {insightIcon(ins.kind)}
+                </span>
+                <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-gold">
+                  {ins.kind === "growth"
+                    ? "Crecimiento"
+                    : ins.kind === "streak"
+                      ? "Racha"
+                      : ins.kind === "best"
+                        ? "Tu fuerte"
+                        : "Comparativa"}
+                </span>
+              </div>
+              <p className="mt-3 font-serif text-base italic leading-snug text-olive">
+                {ins.headline}
+              </p>
+              <p className="mt-1 text-[11px] leading-snug text-charcoal/65">{ins.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <div className="-mx-1 flex gap-2 overflow-x-auto pt-2">
         {FILTERS.map((f) => {
@@ -371,51 +431,67 @@ function HistorialPanel() {
         })}
       </div>
 
-      <div className="space-y-2">
-        {visible.length === 0 ? (
+      {/* ===== 3 · HISTORIAL AGRUPADO POR MES ===== */}
+      <div className="space-y-5 pt-2">
+        {Object.keys(grouped).length === 0 ? (
           <p className="px-1 py-6 text-center text-xs text-charcoal/55">
             Sin sesiones para este filtro.
           </p>
         ) : (
-          visible.map((s) => {
-            const absent = s.status === "absent";
+          Object.entries(grouped).map(([month, items]) => {
+            const monthMeta = historyByMonth.find((m) => m.month.startsWith(month));
             return (
-              <PremiumCard key={s.id} className="bg-cream/30">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/55">
-                      {s.date}
-                    </p>
-                    <p className="mt-1 font-serif text-lg italic font-semibold text-olive">
-                      {s.classTitle}
-                    </p>
-                    <p
-                      className={`mt-1 text-xs leading-relaxed text-charcoal/65 ${
-                        absent ? "opacity-60" : ""
-                      }`}
-                    >
-                      <span className="text-olive/70">Foco · </span>
-                      {s.focus}
-                    </p>
-                  </div>
-                  <div className="flex flex-col items-end gap-1.5">
-                    <span
-                      className={`rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] ${
-                        absent
-                          ? "bg-red-100 text-red-700"
-                          : "bg-green-100 text-green-700"
-                      }`}
-                    >
-                      {absent ? "Ausente" : "Presente"}
+              <div key={month}>
+                <div className="mb-2 flex items-baseline justify-between px-1">
+                  <h4 className="font-serif text-base italic text-olive">{month}</h4>
+                  {monthMeta ? (
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-charcoal/55">
+                      {Math.round(monthMeta.pct * 100)}% · {monthMeta.sessions} sesiones
                     </span>
-                    {absent ? (
-                      <p className="max-w-[140px] text-right text-[10px] italic leading-tight text-charcoal/55">
-                        Pregunta a tu profesor por este tema
-                      </p>
-                    ) : null}
-                  </div>
+                  ) : null}
                 </div>
-              </PremiumCard>
+                <div className="space-y-2">
+                  {items.map((s) => {
+                    const absent = s.status === "absent";
+                    return (
+                      <PremiumCard key={s.id} className="bg-cream/30">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/55">
+                              {s.date}
+                            </p>
+                            <p className="mt-1 font-serif text-base italic text-olive">
+                              {s.classTitle}
+                            </p>
+                            <p
+                              className={`mt-1 text-[11px] leading-relaxed text-charcoal/65 ${
+                                absent ? "opacity-60" : ""
+                              }`}
+                            >
+                              <span className="text-olive/70">Evidencia · </span>
+                              {s.focus}
+                            </p>
+                          </div>
+                          <div className="flex flex-col items-end gap-1.5">
+                            <span
+                              className={`rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] ${
+                                absent ? "bg-red-100 text-red-700" : "bg-green-100 text-green-700"
+                              }`}
+                            >
+                              {absent ? "Ausente" : "Presente"}
+                            </span>
+                            {absent ? (
+                              <p className="max-w-[140px] text-right text-[10px] italic leading-tight text-charcoal/55">
+                                Pregunta a tu profesor por este tema
+                              </p>
+                            ) : null}
+                          </div>
+                        </div>
+                      </PremiumCard>
+                    );
+                  })}
+                </div>
+              </div>
             );
           })
         )}
