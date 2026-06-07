@@ -5,7 +5,7 @@ import { Chip } from "@/components/ceres/Chip";
 import { PremiumCard } from "@/components/ceres/Card";
 import { LaurelMark } from "@/components/ceres/LaurelMark";
 import { SectionHeader } from "@/components/ceres/SectionHeader";
-import { ProgressRing } from "@/components/ceres/ProgressRing";
+import { JourneyContext } from "@/components/ceres/JourneyContext";
 import {
   MapPin,
   Clock,
@@ -15,15 +15,23 @@ import {
   Check,
   Dot,
   Sparkles,
+  TrendingUp,
+  Flame,
+  Award,
+  BarChart3,
 } from "lucide-react";
 import { Lock } from "lucide-react";
 import {
   attendanceLog,
   classes,
+  classJourney,
+  historyByMonth,
+  historyInsights,
   pensumPrograms,
   sessionHistory,
+  stageUnlockRequirements,
   upcomingSessions,
-  user,
+  weeklyRecommendation,
   weeklyAttendanceTrend,
 } from "@/lib/mock/data";
 import type { RoadmapStage } from "@/lib/mock/data";
@@ -89,39 +97,138 @@ function MisClases() {
   const filteredSessions = selectedDate
     ? upcomingSessions.filter((s) => s.date === selectedDate)
     : upcomingSessions;
+
+  // Hoy en tu camino → próxima clase + journey asociado.
+  const todayClass = classes.find((c) => c.nextSession.toLowerCase().startsWith("hoy")) ?? classes[0];
+  const todayJourney = classJourney[todayClass.id];
+
   return (
     <>
-      {classes.map((c) => (
-          <Link key={c.id} to="/clases/$id" params={{ id: c.id }} className="block transition-transform active:scale-[0.99]">
-            <PremiumCard className="space-y-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-1.5">
-                    <Chip tone="gold">{c.discipline}</Chip>
-                    {c.nextSession.toLowerCase().startsWith("hoy") ? (
-                      <Chip tone="olive">Hoy en pista</Chip>
-                    ) : null}
-                  </div>
-                  <h3 className="pt-2 font-serif text-2xl italic text-olive">{c.title}</h3>
-                  <p className="text-xs text-charcoal/60">{c.teacher}</p>
+      {/* ===== 1 · HOY EN TU CAMINO — hero unificado de progreso ===== */}
+      <section className="space-y-2">
+        <SectionHeader eyebrow="Hoy en tu camino" />
+        <div className="rounded-[1.75rem] bg-gradient-to-br from-olive to-olive-deep p-5 text-ivory shadow-elevated">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
+            Hoy · {todayClass.nextSession.replace(/^Hoy,?\s*/i, "")}
+          </p>
+          <h3 className="mt-1 font-serif text-2xl italic leading-tight">{todayClass.title}</h3>
+          {todayJourney ? (
+            <>
+              <div className="mt-4 border-t border-ivory/15 pt-3">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">
+                  Trabajarás
+                </p>
+                <p className="mt-1 text-sm leading-snug">{todayJourney.nextObjective}</p>
+              </div>
+              <div className="mt-3 border-t border-ivory/15 pt-3">
+                <div className="mb-1 flex items-baseline justify-between">
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">
+                    {todayJourney.stageName}
+                  </span>
+                  <span className="font-serif text-sm italic text-ivory">
+                    {Math.round(todayJourney.stageProgress * 100)}%
+                  </span>
                 </div>
-                <LaurelMark className="h-2.5 w-12 shrink-0 text-gold/40" />
-              </div>
-              <div className="flex items-center justify-between border-t border-olive/10 pt-4">
-                <div>
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">Constancia</p>
-                  <p className="mt-1 font-serif text-lg italic text-olive">{Math.round(c.attendance * 100)}%</p>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-ivory/15">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-gold to-ivory"
+                    style={{ width: `${todayJourney.stageProgress * 100}%` }}
+                  />
                 </div>
+                <p className="mt-2 text-[11px] italic text-ivory/75">
+                  Te faltan {todayJourney.upcomingInClass.length} objetivos para completar {todayJourney.stageName.split(" ")[0]}.
+                </p>
               </div>
-              <div className="grid grid-cols-2 gap-3 border-t border-olive/10 pt-4">
-                <Meta label="Horario" value={c.schedule} />
-                <Meta label="Próxima sesión" value={c.nextSession} />
-                <Meta label="Salón" value={c.studio} />
-                <Meta label="Nivel" value={c.level} />
-              </div>
-            </PremiumCard>
+            </>
+          ) : null}
+          <Link
+            to="/clases/$id"
+            params={{ id: todayClass.id }}
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gold py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-olive"
+          >
+            Ver tu camino en esta clase
           </Link>
-      ))}
+        </div>
+      </section>
+
+      {/* ===== 2 · RECOMENDACIÓN DE LA SEMANA ===== */}
+      <section className="pt-2">
+        <SectionHeader eyebrow="Recomendación de esta semana" />
+        <PremiumCard className="flex items-start gap-3 bg-gold/8 ring-1 ring-gold/25">
+          <Sparkles className="mt-0.5 size-4 shrink-0 text-gold" strokeWidth={2} />
+          <p className="text-sm leading-relaxed text-olive">{weeklyRecommendation.body}</p>
+        </PremiumCard>
+      </section>
+
+      {/* ===== 3 · TUS CLASES — cards reestructuradas ===== */}
+      <section className="pt-2">
+        <SectionHeader eyebrow="Tus clases" />
+        <div className="space-y-3">
+          {classes.map((c) => {
+            const j = classJourney[c.id];
+            const isToday = c.nextSession.toLowerCase().startsWith("hoy");
+            return (
+              <Link
+                key={c.id}
+                to="/clases/$id"
+                params={{ id: c.id }}
+                className="block transition-transform active:scale-[0.99]"
+              >
+                <PremiumCard className="space-y-3">
+                  {/* Primario · qué clase + cuándo */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Chip tone="gold">{c.discipline}</Chip>
+                        {isToday ? <Chip tone="olive">Hoy en pista</Chip> : null}
+                      </div>
+                      <h3 className="mt-2 font-serif text-xl italic leading-tight text-olive">
+                        {c.title}
+                      </h3>
+                      <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-charcoal/55">
+                        {c.nextSession}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Primario · cómo impacta tu progreso */}
+                  {j ? (
+                    <div className="space-y-2 rounded-2xl bg-cream/40 p-3 ring-1 ring-olive/8">
+                      <div className="flex items-baseline justify-between">
+                        <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold">
+                          {j.stageName}
+                        </span>
+                        <span className="font-serif text-sm italic text-olive">
+                          {Math.round(j.stageProgress * 100)}%
+                        </span>
+                      </div>
+                      <div className="h-1 w-full overflow-hidden rounded-full bg-ivory">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-olive to-gold"
+                          style={{ width: `${j.stageProgress * 100}%` }}
+                        />
+                      </div>
+                      <p className="text-[11px] leading-snug text-olive/80">
+                        <span className="font-semibold uppercase tracking-[0.15em] text-gold">
+                          Próximo ·
+                        </span>{" "}
+                        {j.nextObjective}
+                      </p>
+                    </div>
+                  ) : null}
+
+                  {/* Secundario · contexto operativo */}
+                  <div className="flex items-center justify-between border-t border-olive/8 pt-3 text-[10px] uppercase tracking-[0.18em] text-charcoal/55">
+                    <span>{c.teacher}</span>
+                    <span>{c.studio}</span>
+                    <span>{Math.round(c.attendance * 100)}% constancia</span>
+                  </div>
+                </PremiumCard>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
 
       <section className="pt-4">
         <SectionHeader eyebrow="Próximos encuentros" />
