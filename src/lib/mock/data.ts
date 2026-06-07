@@ -838,3 +838,237 @@ export const achievements = [
   { id: "rueda-casino", title: "Primera Rueda de Casino completa", year: 2024 },
   { id: "first-workshop", title: "Tu primer workshop especializado", year: 2024 },
 ];
+
+// ============================================================
+// SISTEMA UNIFICADO DE PROGRESO
+// Cada clase se conecta con una etapa del pensum.
+// Esto permite reusar los 4 conceptos en toda la sección Clases:
+//   Estado actual · Próximo objetivo · Evidencia · Acción recomendada
+// ============================================================
+
+export type ClassJourney = {
+  programId: string;          // referencia a pensumPrograms[].id
+  stageName: string;          // "Sămânță (Semilla)"
+  stageProgress: number;      // 0..1 progreso de la etapa
+  nextObjective: string;      // próximo objetivo del pensum
+  completedInClass: string[]; // objetivos del pensum impulsados por esta clase ya logrados
+  upcomingInClass: string[];  // objetivos del pensum aún por trabajar en esta clase
+  recommendation: string;     // acción recomendada de la semana
+};
+
+export const classJourney: Record<string, ClassJourney> = {
+  "timba-intermedio": {
+    programId: "salsa-timba",
+    stageName: "Sămânță (Semilla)",
+    stageProgress: 0.62,
+    nextObjective: "Reconocer la clave cubana",
+    completedInClass: [
+      "Casino en pareja consistente",
+      "Cambios de mano fluidos",
+    ],
+    upcomingInClass: [
+      "Reconocer la clave cubana",
+      "Participar en una Rueda de Casino completa",
+    ],
+    recommendation:
+      "Practica reconocer la clave 2/3 durante 10 minutos antes de tu próxima sesión.",
+  },
+  "salsa-on1": {
+    programId: "salsa-timba",
+    stageName: "Sămânță (Semilla)",
+    stageProgress: 0.62,
+    nextObjective: "Cross Body Lead con doble giro",
+    completedInClass: ["Cross Body Lead con timing preciso"],
+    upcomingInClass: [
+      "Giros combinados de dama",
+      "Shines y styling personal",
+    ],
+    recommendation:
+      "Graba un Cross Body Lead con tu pareja y compáralo con la referencia del Subnivel I.",
+  },
+  "bachata-sensual": {
+    programId: "merengue-bachata",
+    stageName: "Sămânță (Semilla)",
+    stageProgress: 0.45,
+    nextObjective: "Compartir una noche social bailando bachata",
+    completedInClass: ["Conexión y respuesta en pareja"],
+    upcomingInClass: [
+      "Styling básico de torso",
+      "Trabajo de peso corporal en cada paso",
+    ],
+    recommendation:
+      "Reserva una noche social esta semana — te falta esa evidencia para cerrar la etapa.",
+  },
+  "merengue-social": {
+    programId: "merengue-bachata",
+    stageName: "Sămânță (Semilla)",
+    stageProgress: 0.45,
+    nextObjective: "Coordinación rítmica sostenida en pista",
+    completedInClass: ["Paso básico de merengue"],
+    upcomingInClass: [
+      "Cambios de dirección con la pareja",
+      "Trabajo de desplazamiento en pista",
+    ],
+    recommendation:
+      "Suma 2 noches sociales este mes para consolidar la coordinación rítmica.",
+  },
+};
+
+// ============================================================
+// Feedback evolutivo del instructor (versión premium)
+// ============================================================
+
+export type InstructorEvolution = {
+  strengths: string[];        // Fortalezas detectadas
+  opportunities: string[];    // Oportunidades de mejora
+  history: { date: string; note: string }[];
+};
+
+export const instructorEvolution: Record<string, InstructorEvolution> = {
+  "timba-intermedio": {
+    strengths: ["Musicalidad", "Conexión en pareja", "Timing"],
+    opportunities: ["Guía firme", "Expresión corporal", "Postura del eje"],
+    history: [
+      { date: "Hace 3 días", note: "Tu conexión ha mejorado notablemente. Confía más en la guía." },
+      { date: "Hace 2 semanas", note: "La cadera empieza a respirar la clave — sigue por ahí." },
+      { date: "Hace 1 mes", note: "Trabajamos eje corporal: foco en los desplazamientos circulares." },
+    ],
+  },
+  "salsa-on1": {
+    strengths: ["Precisión", "Postura", "Memoria coreográfica"],
+    opportunities: ["Marca clara", "Soltura del torso", "Conducción suave"],
+    history: [
+      { date: "Semana pasada", note: "Muy buen progreso en tus giros. Mantén el trabajo de eje." },
+      { date: "Hace 3 semanas", note: "Limpieza en el Cross Body Lead — el timing ya es tuyo." },
+    ],
+  },
+  "bachata-sensual": {
+    strengths: ["Sensibilidad musical", "Conexión", "Peso corporal"],
+    opportunities: ["Styling de torso", "Respiración del movimiento"],
+    history: [
+      { date: "Hace 5 días", note: "Tu interpretación musical sigue creciendo." },
+      { date: "Hace 2 semanas", note: "Más peso en cada paso lateral — se nota." },
+    ],
+  },
+  "merengue-social": {
+    strengths: ["Energía", "Coordinación", "Disfrute en pista"],
+    opportunities: ["Soltar hombros", "Mantener el eje en los giros"],
+    history: [
+      { date: "Ayer", note: "Excelente energía durante las combinaciones." },
+      { date: "Hace 10 días", note: "Sigue soltando los hombros para fluir con tu pareja." },
+    ],
+  },
+};
+
+// ============================================================
+// Continúa avanzando — material ligado al próximo objetivo
+// ============================================================
+
+export type PracticeItem = {
+  id: string;
+  kind: "video" | "lectura" | "audio";
+  title: string;
+};
+
+export const practiceForObjective: Record<
+  string,
+  { forObjective: string; items: PracticeItem[] }
+> = {
+  "timba-intermedio": {
+    forObjective: "Reconocer la clave cubana",
+    items: [
+      { id: "v1", kind: "video", title: "Clave cubana para bailarines" },
+      { id: "r1", kind: "lectura", title: "Guía de musicalidad: clave 2/3" },
+      { id: "a1", kind: "audio", title: "Playlist · escucha activa de clave" },
+    ],
+  },
+  "salsa-on1": {
+    forObjective: "Cross Body Lead con doble giro",
+    items: [
+      { id: "v2", kind: "video", title: "Cross Body Lead · técnica avanzada" },
+      { id: "a2", kind: "audio", title: "Playlist On1 — 95 bpm" },
+    ],
+  },
+  "bachata-sensual": {
+    forObjective: "Compartir una noche social bailando bachata",
+    items: [
+      { id: "v3", kind: "video", title: "Cómo sobrevivir tu primera social" },
+      { id: "a3", kind: "audio", title: "Bachata moderna · selección" },
+    ],
+  },
+  "merengue-social": {
+    forObjective: "Coordinación rítmica sostenida",
+    items: [
+      { id: "a4", kind: "audio", title: "Merengue clásico para práctica" },
+    ],
+  },
+};
+
+// ============================================================
+// Insights automáticos del historial
+// ============================================================
+
+export type HistoryInsight = {
+  id: string;
+  kind: "growth" | "streak" | "best" | "benchmark";
+  headline: string;
+  detail: string;
+};
+
+export const historyInsights: HistoryInsight[] = [
+  {
+    id: "i1",
+    kind: "growth",
+    headline: "Tu constancia subió 12% este mes",
+    detail: "De 73% en septiembre a 85% en octubre.",
+  },
+  {
+    id: "i2",
+    kind: "streak",
+    headline: "Llevas 6 sesiones consecutivas asistiendo",
+    detail: "Tu racha más larga de la temporada.",
+  },
+  {
+    id: "i3",
+    kind: "best",
+    headline: "Tu mejor disciplina es Salsa Cubana",
+    detail: "92% de asistencia · la más alta de tus clases.",
+  },
+  {
+    id: "i4",
+    kind: "benchmark",
+    headline: "Estás por encima del promedio de tu nivel",
+    detail: "Promedio Intermedio: 71% · tú: 85%.",
+  },
+];
+
+// Historial agrupado por mes.
+export const historyByMonth: { month: string; pct: number; sessions: number }[] = [
+  { month: "Octubre", pct: 0.85, sessions: 12 },
+  { month: "Septiembre", pct: 0.73, sessions: 10 },
+  { month: "Agosto", pct: 0.66, sessions: 9 },
+];
+
+// Requisitos para desbloquear etapas futuras del pensum.
+export const stageUnlockRequirements: Record<string, { text: string; done: boolean }[]> = {
+  planta: [
+    { text: "Completar los objetivos de Sămânță", done: false },
+    { text: "Mantener asistencia mínima del 75%", done: true },
+    { text: "Validación del instructor en una rueda", done: false },
+  ],
+  tufa: [
+    { text: "Completar Plantă", done: false },
+    { text: "Asistir a 1 workshop de musicalidad", done: false },
+  ],
+  "mb-moderna": [
+    { text: "Completar los objetivos de Sămânță", done: false },
+    { text: "Compartir 2 noches sociales bailando bachata", done: false },
+  ],
+};
+
+// Recomendación inteligente de la semana (global).
+export const weeklyRecommendation = {
+  title: "Recomendación de esta semana",
+  body: "Practica reconocer la clave cubana 10 minutos antes de cada clase. Te acercarás 1 objetivo a cerrar Sămânță.",
+  cta: "Ver práctica sugerida",
+};
