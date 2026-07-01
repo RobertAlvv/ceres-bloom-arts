@@ -13,6 +13,36 @@ export type ClassItem = {
   state?: string;
 };
 
+export type GamificationProfile = {
+  totalXp: number;
+  currentAttendanceStreak: number;
+  bestAttendanceStreak: number;
+  currentPracticeStreak: number;
+  bestPracticeStreak: number;
+  activeDiscipline: string;
+  enrolledDisciplines: number;
+  hasSeenPathTour: boolean;
+  totalPracticesCompleted: number;
+  totalClassesAttended: number;
+  lastDisciplineSelected?: string;
+  lastScrollPosition?: number;
+};
+
+export const gamificationProfile: GamificationProfile = {
+  totalXp: 1240,
+  currentAttendanceStreak: 7,
+  bestAttendanceStreak: 18,
+  currentPracticeStreak: 4,
+  bestPracticeStreak: 12,
+  activeDiscipline: "salsa-timba",
+  enrolledDisciplines: 2,
+  hasSeenPathTour: false,
+  totalPracticesCompleted: 28,
+  totalClassesAttended: 45,
+  lastDisciplineSelected: undefined,
+  lastScrollPosition: undefined,
+};
+
 export const user = {
   name: "Elena",
   fullName: "Elena Marchetti",
@@ -62,7 +92,7 @@ export type UpcomingPayment = {
 };
 export const upcomingPayments: UpcomingPayment[] = [
   { id: "u1", concept: "Mensualidad Noviembre", amount: 180, dueDate: "30 de noviembre", daysUntil: 5 },
-  { id: "u2", concept: "Workshop · Musicalidad", amount: 45, dueDate: "08 de noviembre", daysUntil: 14 },
+  { id: "u2", concept: "Taller · Musicalidad", amount: 45, dueDate: "08 de noviembre", daysUntil: 14 },
   { id: "u3", concept: "Mensualidad Diciembre", amount: 180, dueDate: "30 de diciembre", daysUntil: 35 },
 ];
 
@@ -76,11 +106,11 @@ export type PaymentRecord = {
 };
 export const paymentHistory: PaymentRecord[] = [
   { id: "p1", concept: "Mensualidad Junio", amount: 2000, date: "01 de noviembre, 2025", status: "vencido" },
-  { id: "p2", concept: "Workshop · Musicalidad", amount: 45, date: "15 de octubre, 2025", status: "vencido" },
+  { id: "p2", concept: "Taller · Musicalidad", amount: 45, date: "15 de octubre, 2025", status: "vencido" },
   { id: "p3", concept: "Mensualidad Octubre", amount: 180, date: "01 de octubre, 2025", status: "pagado" },
   { id: "p4", concept: "Social de Verano", amount: 25, date: "28 de septiembre, 2025", status: "pagado" },
   { id: "p5", concept: "Mensualidad Septiembre", amount: 180, date: "01 de septiembre, 2025", status: "pagado" },
-  { id: "p6", concept: "Intensivo · Girl Style", amount: 60, date: "18 de agosto, 2025", status: "pagado" },
+  { id: "p6", concept: "Circuito · Ceres Fit", amount: 60, date: "18 de agosto, 2025", status: "pagado" },
   { id: "p7", concept: "Mensualidad Agosto", amount: 180, date: "01 de agosto, 2025", status: "pagado" },
 ];
 
@@ -263,7 +293,7 @@ export const alerts: AlertItem[] = [
   {
     id: "masterclass",
     tone: "soft",
-    title: "Workshop · Musicalidad en Timba",
+    title: "Taller · Musicalidad en Timba",
     detail: "Quedan 5 cupos para el 08 de noviembre.",
   },
 ];
@@ -371,7 +401,7 @@ export const nextLevel = {
   requirements: [
     { text: "Mantener constancia en cada semana", done: true },
     { text: "Compartir 3 sociales del trimestre", done: false },
-    { text: "Vivir un workshop de musicalidad o partnerwork", done: false },
+    { text: "Vivir un taller de musicalidad o partnerwork", done: false },
   ],
 };
 
@@ -384,6 +414,29 @@ export type RoadmapObjective = {
   text: string;
   status: RoadmapObjectiveStatus;
 };
+
+export type PracticeStatus = "available" | "completed" | "not-applicable";
+
+export type RoadmapPractice = {
+  id: string;
+  title: string;
+  kind: "video" | "exercise" | "reading";
+  duration?: string;
+  status: PracticeStatus;
+  completedAt?: string;
+};
+
+export type RoadmapClassStatus = "done" | "in-progress" | "upcoming" | "locked";
+
+export type RoadmapClass = {
+  id: string;
+  title: string;
+  order: number;
+  status: RoadmapClassStatus;
+  attendedAt?: string;
+  practices: RoadmapPractice[];
+};
+
 export type RoadmapStage = {
   id: string;
   index: number;
@@ -395,6 +448,8 @@ export type RoadmapStage = {
   progress: number; // 0..1
   summary?: string; // texto resumen para etapas completadas
   objectives: RoadmapObjective[];
+  classes: RoadmapClass[];
+  exam?: RoadmapExam; 
 };
 export type RoadmapProgram = {
   id: string;
@@ -405,6 +460,17 @@ export type RoadmapProgram = {
   currentStageId: string;
   nextObjective: string;
   stages: RoadmapStage[];
+  nextClass: string; 
+};
+
+export type RoadmapExamStatus = "locked" | "available" | "passed" | "failed";
+
+export type RoadmapExam = {
+  id: string;
+  title: string;
+  status: RoadmapExamStatus;
+  scheduledAt?: string;
+  passedAt?: string;
 };
 
 export const pensumPrograms: RoadmapProgram[] = [
@@ -416,6 +482,7 @@ export const pensumPrograms: RoadmapProgram[] = [
     globalProgress: 0.42,
     currentStageId: "samanta",
     nextObjective: "Completar Musicalidad Aplicada",
+    nextClass: "Casino en pareja - sesion 5",
     stages: [
       {
         id: "preparacion",
@@ -432,13 +499,46 @@ export const pensumPrograms: RoadmapProgram[] = [
           { text: "Paso básico cubano", status: "done" },
           { text: "Conteo y clave 2/3", status: "done" },
         ],
+                classes: [
+          {
+            id: "prep-class-1",
+            title: "Postura y eje corporal",
+            order: 1,
+            status: "done",
+            attendedAt: "2025-08-05",
+            practices: [
+              { id: "prep-v1", title: "Ejercicios de eje", kind: "video", status: "completed", completedAt: "2025-08-05" },
+            ],
+          },
+          {
+            id: "prep-class-2",
+            title: "Paso básico cubano",
+            order: 2,
+            status: "done",
+            attendedAt: "2025-08-07",
+            practices: [
+              { id: "prep-v2", title: "Paso básico - referencia", kind: "video", status: "completed", completedAt: "2025-08-07" },
+            ],
+          },
+          {
+            id: "prep-class-3",
+            title: "Conteo y clave 2/3",
+            order: 3,
+            status: "done",
+            attendedAt: "2025-08-12",
+            practices: [
+              { id: "prep-v3", title: "Escucha activa de clave", kind: "video", status: "completed", completedAt: "2025-08-12" },
+              { id: "prep-a1", title: "Playlist de práctica - clave", kind: "exercise", status: "completed", completedAt: "2025-08-13" },
+            ],
+          },
+        ],
       },
       {
         id: "samanta",
         index: 2,
         name: "Sămânță (Semilla)",
         subtitle: "Baile social",
-        content: "Tu primera noche social con confianza",
+        content: "Interpretación musical y trabajo de peso",
         duration: "Semanas 5 – 16",
         state: "current",
         progress: 0.62,
@@ -448,6 +548,39 @@ export const pensumPrograms: RoadmapProgram[] = [
           { text: "Desplazamientos circulares", status: "in-progress" },
           { text: "Reconocer la clave cubana", status: "action" },
           { text: "Participar en una Rueda de Casino completa", status: "action" },
+        ],
+                classes: [
+          {
+            id: "prep-class-1",
+            title: "Postura y eje corporal",
+            order: 1,
+            status: "done",
+            attendedAt: "2025-08-05",
+            practices: [
+              { id: "prep-v1", title: "Ejercicios de eje", kind: "video", status: "completed", completedAt: "2025-08-05" },
+            ],
+          },
+          {
+            id: "prep-class-2",
+            title: "Paso básico cubano",
+            order: 2,
+            status: "done",
+            attendedAt: "2025-08-07",
+            practices: [
+              { id: "prep-v2", title: "Paso básico - referencia", kind: "video", status: "completed", completedAt: "2025-08-07" },
+            ],
+          },
+          {
+            id: "prep-class-3",
+            title: "Conteo y clave 2/3",
+            order: 3,
+            status: "done",
+            attendedAt: "2025-08-12",
+            practices: [
+              { id: "prep-v3", title: "Escucha activa de clave", kind: "video", status: "completed", completedAt: "2025-08-12" },
+              { id: "prep-a1", title: "Playlist de práctica - clave", kind: "exercise", status: "completed", completedAt: "2025-08-13" },
+            ],
+          },
         ],
       },
       {
@@ -464,6 +597,39 @@ export const pensumPrograms: RoadmapProgram[] = [
           { text: "Musicalidad aplicada a la Timba", status: "locked" },
           { text: "Despelote y afro fundamentos", status: "locked" },
         ],
+                classes: [
+          {
+            id: "prep-class-1",
+            title: "Postura y eje corporal",
+            order: 1,
+            status: "done",
+            attendedAt: "2025-08-05",
+            practices: [
+              { id: "prep-v1", title: "Ejercicios de eje", kind: "video", status: "completed", completedAt: "2025-08-05" },
+            ],
+          },
+          {
+            id: "prep-class-2",
+            title: "Paso básico cubano",
+            order: 2,
+            status: "done",
+            attendedAt: "2025-08-07",
+            practices: [
+              { id: "prep-v2", title: "Paso básico - referencia", kind: "video", status: "completed", completedAt: "2025-08-07" },
+            ],
+          },
+          {
+            id: "prep-class-3",
+            title: "Conteo y clave 2/3",
+            order: 3,
+            status: "done",
+            attendedAt: "2025-08-12",
+            practices: [
+              { id: "prep-v3", title: "Escucha activa de clave", kind: "video", status: "completed", completedAt: "2025-08-12" },
+              { id: "prep-a1", title: "Playlist de práctica - clave", kind: "exercise", status: "completed", completedAt: "2025-08-13" },
+            ],
+          },
+        ],
       },
       {
         id: "tufa",
@@ -479,6 +645,39 @@ export const pensumPrograms: RoadmapProgram[] = [
           { text: "Giros combinados con timing", status: "locked" },
           { text: "Shines y styling personal", status: "locked" },
         ],
+                classes: [
+          {
+            id: "prep-class-1",
+            title: "Postura y eje corporal",
+            order: 1,
+            status: "done",
+            attendedAt: "2025-08-05",
+            practices: [
+              { id: "prep-v1", title: "Ejercicios de eje", kind: "video", status: "completed", completedAt: "2025-08-05" },
+            ],
+          },
+          {
+            id: "prep-class-2",
+            title: "Paso básico cubano",
+            order: 2,
+            status: "done",
+            attendedAt: "2025-08-07",
+            practices: [
+              { id: "prep-v2", title: "Paso básico - referencia", kind: "video", status: "completed", completedAt: "2025-08-07" },
+            ],
+          },
+          {
+            id: "prep-class-3",
+            title: "Conteo y clave 2/3",
+            order: 3,
+            status: "done",
+            attendedAt: "2025-08-12",
+            practices: [
+              { id: "prep-v3", title: "Escucha activa de clave", kind: "video", status: "completed", completedAt: "2025-08-12" },
+              { id: "prep-a1", title: "Playlist de práctica - clave", kind: "exercise", status: "completed", completedAt: "2025-08-13" },
+            ],
+          },
+        ],
       },
     ],
   },
@@ -490,6 +689,7 @@ export const pensumPrograms: RoadmapProgram[] = [
     globalProgress: 0.28,
     currentStageId: "mb-conexion",
     nextObjective: "Compartir una noche social bailando bachata",
+    nextClass: "Styling basico de torso",
     stages: [
       {
         id: "mb-bases",
@@ -504,6 +704,39 @@ export const pensumPrograms: RoadmapProgram[] = [
         objectives: [
           { text: "Paso básico de merengue", status: "done" },
           { text: "Paso básico de bachata", status: "done" },
+        ],
+                classes: [
+          {
+            id: "prep-class-1",
+            title: "Postura y eje corporal",
+            order: 1,
+            status: "done",
+            attendedAt: "2025-08-05",
+            practices: [
+              { id: "prep-v1", title: "Ejercicios de eje", kind: "video", status: "completed", completedAt: "2025-08-05" },
+            ],
+          },
+          {
+            id: "prep-class-2",
+            title: "Paso básico cubano",
+            order: 2,
+            status: "done",
+            attendedAt: "2025-08-07",
+            practices: [
+              { id: "prep-v2", title: "Paso básico - referencia", kind: "video", status: "completed", completedAt: "2025-08-07" },
+            ],
+          },
+          {
+            id: "prep-class-3",
+            title: "Conteo y clave 2/3",
+            order: 3,
+            status: "done",
+            attendedAt: "2025-08-12",
+            practices: [
+              { id: "prep-v3", title: "Escucha activa de clave", kind: "video", status: "completed", completedAt: "2025-08-12" },
+              { id: "prep-a1", title: "Playlist de práctica - clave", kind: "exercise", status: "completed", completedAt: "2025-08-13" },
+            ],
+          },
         ],
       },
       {
@@ -520,6 +753,39 @@ export const pensumPrograms: RoadmapProgram[] = [
           { text: "Styling básico de torso", status: "in-progress" },
           { text: "Compartir una noche social bailando bachata", status: "action" },
         ],
+                classes: [
+          {
+            id: "prep-class-1",
+            title: "Postura y eje corporal",
+            order: 1,
+            status: "done",
+            attendedAt: "2025-08-05",
+            practices: [
+              { id: "prep-v1", title: "Ejercicios de eje", kind: "video", status: "completed", completedAt: "2025-08-05" },
+            ],
+          },
+          {
+            id: "prep-class-2",
+            title: "Paso básico cubano",
+            order: 2,
+            status: "done",
+            attendedAt: "2025-08-07",
+            practices: [
+              { id: "prep-v2", title: "Paso básico - referencia", kind: "video", status: "completed", completedAt: "2025-08-07" },
+            ],
+          },
+          {
+            id: "prep-class-3",
+            title: "Conteo y clave 2/3",
+            order: 3,
+            status: "done",
+            attendedAt: "2025-08-12",
+            practices: [
+              { id: "prep-v3", title: "Escucha activa de clave", kind: "video", status: "completed", completedAt: "2025-08-12" },
+              { id: "prep-a1", title: "Playlist de práctica - clave", kind: "exercise", status: "completed", completedAt: "2025-08-13" },
+            ],
+          },
+        ],
       },
       {
         id: "mb-moderna",
@@ -533,6 +799,39 @@ export const pensumPrograms: RoadmapProgram[] = [
         objectives: [
           { text: "Trabajo de peso corporal avanzado", status: "locked" },
           { text: "Interpretación musical sensible", status: "locked" },
+        ],
+                classes: [
+          {
+            id: "prep-class-1",
+            title: "Postura y eje corporal",
+            order: 1,
+            status: "done",
+            attendedAt: "2025-08-05",
+            practices: [
+              { id: "prep-v1", title: "Ejercicios de eje", kind: "video", status: "completed", completedAt: "2025-08-05" },
+            ],
+          },
+          {
+            id: "prep-class-2",
+            title: "Paso básico cubano",
+            order: 2,
+            status: "done",
+            attendedAt: "2025-08-07",
+            practices: [
+              { id: "prep-v2", title: "Paso básico - referencia", kind: "video", status: "completed", completedAt: "2025-08-07" },
+            ],
+          },
+          {
+            id: "prep-class-3",
+            title: "Conteo y clave 2/3",
+            order: 3,
+            status: "done",
+            attendedAt: "2025-08-12",
+            practices: [
+              { id: "prep-v3", title: "Escucha activa de clave", kind: "video", status: "completed", completedAt: "2025-08-12" },
+              { id: "prep-a1", title: "Playlist de práctica - clave", kind: "exercise", status: "completed", completedAt: "2025-08-13" },
+            ],
+          },
         ],
       },
     ],
@@ -552,7 +851,7 @@ export const badges = [
 export const classes: ClassItem[] = [
   {
     id: "timba-intermedio",
-    title: "Timba — Salsa Cubana",
+    title: "Salsa Cubana",
     teacher: "Yoandri Salas",
     level: "Intermedio",
     discipline: "Salsa Cubana",
@@ -644,7 +943,7 @@ export const featuredEvent = {
 export type EventItem = {
   id: string;
   title: string;
-  category: "Social" | "Workshop" | "Intensivo" | "Práctica" | "Muestra";
+  category: "Social" | "Taller" | "Circuito" | "Práctica" | "Muestra";
   date: string;
   time: string;
   location: string;
@@ -704,8 +1003,8 @@ export const events: EventItem[] = [
   },
   {
     id: "workshop-musicalidad",
-    title: "Workshop · Musicalidad en Timba",
-    category: "Workshop",
+    title: "Taller · Musicalidad en Timba",
+    category: "Taller",
     date: "08 de noviembre",
     time: "11:00 — 13:30",
     location: "Salón Habana",
@@ -734,9 +1033,9 @@ export const events: EventItem[] = [
     ],
   },
   {
-    id: "intensivo-girl-style",
-    title: "Intensivo · Girl Style y Body Movement",
-    category: "Intensivo",
+    id: "circuito-girl-style",
+    title: "Circuito · Ceres Fit",
+    category: "Circuito",
     date: "15 de noviembre",
     time: "10:00 — 14:00",
     location: "Salón Tropical",
@@ -819,7 +1118,7 @@ export const events: EventItem[] = [
 // Galería pasada — memorias generales de la academia.
 export const pastMemories = [
   { id: "p1", title: "Social de Verano 2024", date: "Jul 2024", variant: "olive" as const },
-  { id: "p2", title: "Workshop de Musicalidad", date: "Mar 2024", variant: "gold" as const },
+  { id: "p2", title: "Taller", date: "Mar 2024", variant: "gold" as const },
   { id: "p3", title: "Muestra de Primavera", date: "May 2024", variant: "cream" as const },
   { id: "p4", title: "Noche de Bachata", date: "Feb 2024", variant: "olive" as const },
 ];
@@ -1058,7 +1357,7 @@ export const stageUnlockRequirements: Record<string, { text: string; done: boole
   ],
   tufa: [
     { text: "Completar Plantă", done: false },
-    { text: "Asistir a 1 workshop de musicalidad", done: false },
+    { text: "Asistir a 1 taller de musicalidad", done: false },
   ],
   "mb-moderna": [
     { text: "Completar los objetivos de Sămânță", done: false },
@@ -1072,3 +1371,35 @@ export const weeklyRecommendation = {
   body: "Practica reconocer la clave cubana 10 minutos antes de cada clase. Te acercarás 1 objetivo a cerrar Sămânță.",
   cta: "Ver práctica sugerida",
 };
+
+export const CLASS_COPY = {
+  objectiveCurrent: "Objetivo actual",
+  nextObjective: "Próximo objetivo",
+
+  consistency: "Constancia",
+  attendance: "Asistencia",
+
+  viewPlan: "Ver plan",
+  viewDetails: "Ver detalle",
+  viewHistory: "Ver historial",
+
+  currentStage: "Etapa actual",
+
+  nextSession: "Próxima sesión",
+
+  attendanceSuffix: "de asistencia",
+} as const;
+
+
+export function getStageDisplay(
+  stageName: string,
+  mode: "short" | "full"
+) {
+  const short =
+    stageName.match(/\(([^)]+)\)/)?.[1] ??
+    stageName;
+
+  if (mode === "short") return short;
+
+  return `${stageName}`;
+}

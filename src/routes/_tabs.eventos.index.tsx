@@ -21,14 +21,14 @@ export const Route = createFileRoute("/_tabs/eventos/")({
   component: EventsScreen,
 });
 
-const FILTERS = ["Todos", "Sociales", "Workshops", "Intensivos", "Prácticas"] as const;
+const FILTERS = ["Todos", "Sociales", "Talleres", "Circuitos", "Prácticas"] as const;
 type Filter = (typeof FILTERS)[number];
 
 function matchesFilter(e: EventItem, f: Filter) {
   if (f === "Todos") return true;
   if (f === "Sociales") return e.category === "Social" || e.category === "Muestra";
-  if (f === "Workshops") return e.category === "Workshop";
-  if (f === "Intensivos") return e.category === "Intensivo";
+  if (f === "Talleres") return e.category === "Taller";
+  if (f === "Circuitos") return e.category === "Circuito";
   if (f === "Prácticas") return e.category === "Práctica";
   return true;
 }
@@ -45,14 +45,8 @@ function EventsScreen() {
 
   return (
     <>
-      <ScreenHeader eyebrow="Temporada" title="Eventos" />
-      <div className="px-6 pb-2">
-        <p className="text-sm leading-relaxed text-charcoal/65">
-          La pista continúa aquí — sociales, workshops y experiencias para seguir creciendo.
-        </p>
-      </div>
-
-      <div className="px-6 pt-4">
+      <ScreenHeader eyebrow="Temporada" title="Eventos" fontSize="md"/>
+      <div className="px-6 ">
         <div className="flex gap-1 rounded-full bg-cream/60 p-1 ring-1 ring-olive/8">
           {(["todos", "mis"] as const).map((v) => {
             const active = v === view;
@@ -68,11 +62,11 @@ function EventsScreen() {
                 {label}
                 {v === "mis" && myEventsCount > 0 ? (
                   <span
-                    className={`grid h-4 min-w-[16px] place-items-center rounded-full px-1 text-[9px] font-bold ${
+                    className={`inline-flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold leading-none ${
                       active ? "bg-ivory text-olive" : "bg-olive text-ivory"
                     }`}
                   >
-                    {myEventsCount}
+                    <span className="relative left-[1px]">{myEventsCount}</span>
                   </span>
                 ) : null}
               </button>
@@ -93,8 +87,8 @@ function EventsScreen() {
             className="block transition-transform active:scale-[0.99]"
           >
             <OliveCard>
-              <div className="mb-6 flex items-center justify-between">
-                <Chip tone="gold">{featured.category}</Chip>
+              <div className="mb-4 flex items-center justify-between">
+                <Chip tone="gold_white">{featured.category}</Chip>
                 <StatusPill status={featured.status} variant="dark" />
               </div>
               <span className="block text-[10px] font-medium uppercase tracking-[0.22em] text-gold">
@@ -103,10 +97,9 @@ function EventsScreen() {
               <h2 className="mt-2 font-serif text-4xl leading-tight tracking-tight">
                 {featured.title}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-ivory/75">
+              <p className="mt-3 mb-4 text-sm leading-relaxed text-ivory/75">
                 {featured.tagline}
-              </p>
-              <LaurelMark className="my-6 h-3 w-16 text-gold/70" />
+              </p> 
               <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-ivory/70">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="size-3.5" strokeWidth={1.5} />
@@ -118,11 +111,8 @@ function EventsScreen() {
                 </span>
               </div>
               <div className="mt-5 flex items-center gap-2">
-                <span className="flex-1 rounded-full bg-ivory py-2.5 text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-olive">
+                <span className="flex-1 rounded-2xl bg-gold py-4 text-center text-[12px] font-semibold uppercase tracking-[0.22em] text-olive">
                   Reservar mi lugar
-                </span>
-                <span className="grid size-10 place-items-center rounded-full border border-ivory/20 text-ivory/80">
-                  <CalendarPlus className="size-4" strokeWidth={1.5} />
                 </span>
               </div>
             </OliveCard>
@@ -179,12 +169,14 @@ function EventsScreen() {
                   >
                     <PremiumCard className="flex items-center gap-4">
                       <PlaceholderVisual
-                        variant={e.category === "Workshop" ? "gold" : e.category === "Social" ? "olive" : "cream"}
+                        variant={e.category === "Taller" ? "gold" : e.category === "Social" ? "olive" : "cream"}
                         className="size-20 shrink-0 rounded-2xl"
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <Chip tone="olive">{e.category}</Chip>
+                          <Chip tone="olive" fontSize="xs">
+                            {e.category}
+                          </Chip>
                           {isFav ? (
                             <Bookmark className="size-3 fill-gold text-gold" strokeWidth={1.5} />
                           ) : null}
@@ -197,11 +189,6 @@ function EventsScreen() {
                         </p>
                         <div className="mt-2 flex items-center gap-2">
                           <StatusPill status={e.status} />
-                          {seatsLeft <= 10 && e.status !== "past" ? (
-                            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-gold">
-                              Últimos {seatsLeft} lugares
-                            </span>
-                          ) : null}
                         </div>
                       </div>
                       <ChevronRight className="size-4 shrink-0 text-olive/40" />
@@ -218,54 +205,83 @@ function EventsScreen() {
   );
 }
 
+ 
+
 function MisEventosPanel() {
-  const initial = events.filter((e) => e.status === "confirmed" || e.status === "reserved");
+  const initial = events.filter(
+    (e) => e.status === "confirmed" || e.status === "reserved",
+  );
   const [list, setList] = useState(initial);
 
   return (
-    <main className="space-y-3 px-6 pt-6">
+    <main className="space-y-4 px-6 pt-5 pb-8">
       {list.length === 0 ? (
         <EmptyState
           title="Aún no has reservado ningún evento"
           detail="Explora la cartelera y reserva tu próximo encuentro en pista."
         />
       ) : (
-        list.map((e) => (
-          <PremiumCard key={e.id} className="flex items-center gap-4">
-            <PlaceholderVisual
-              variant={e.category === "Workshop" ? "gold" : e.category === "Social" ? "olive" : "cream"}
-              className="size-20 shrink-0 rounded-2xl"
-            />
-            <div className="min-w-0 flex-1">
-              <Chip tone="olive">{e.category}</Chip>
-              <Link to="/eventos/$id" params={{ id: e.id }}>
-                <h3 className="mt-2 truncate font-serif text-lg italic text-olive">{e.title}</h3>
-              </Link>
-              <p className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-charcoal/55">
-                {e.date} · {e.location}
-              </p>
-              <div className="mt-2 flex items-center gap-2">
-                <ReservationBadge status={e.status === "confirmed" ? "confirmado" : "espera"} />
+        list.map((e) => {
+          const isWorkshop = e.category === "Taller";
+
+          return (
+            <PremiumCard
+              key={e.id}
+              className="group flex items-start gap-3.5 p-4 transition-transform active:scale-[0.99]"
+            >
+              <PlaceholderVisual
+                variant={
+                  isWorkshop ? "gold" : e.category === "Social" ? "olive" : "cream"
+                }
+                className="size-[72px] shrink-0 rounded-2xl"
+              />
+
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-2">
+                  <Chip tone="olive" fontSize="xs">
+                    {e.category}
+                  </Chip>
+
+                  <Link
+                    to="/eventos/$id"
+                    params={{ id: e.id }}
+                    className="grid size-8 shrink-0 place-items-center rounded-full bg-cream/60 text-olive ring-1 ring-olive/10 transition-transform group-active:scale-95"
+                    aria-label={`Ver detalle de ${e.title}`}
+                  >
+                    <ChevronRight className="size-4" strokeWidth={1.5} />
+                  </Link>
+                </div>
+
+                <Link to="/eventos/$id" params={{ id: e.id }}>
+                  <h3 className="mt-2 line-clamp-2 font-serif text-[22px] italic leading-[1.05] text-olive">
+                    {e.title}
+                  </h3>
+                </Link>
+
+                <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-charcoal/55">
+                  {e.date} · {e.location}
+                </p>
+
+                <div className="mt-2">
+                  <ReservationBadge
+                    status={e.status === "confirmed" ? "confirmado" : "espera"}
+                  />
+                </div>
+
+                <div className="mt-3 flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setList((prev) => prev.filter((x) => x.id !== e.id))}
+                    className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-charcoal/55 transition-colors hover:text-charcoal/75"
+                  >
+                    <X className="size-3" strokeWidth={2} />
+                    Cancelar reserva
+                  </button>
+                </div>
               </div>
-            </div>
-            <div className="flex flex-col items-end gap-2">
-              <Link
-                to="/eventos/$id"
-                params={{ id: e.id }}
-                className="grid size-8 place-items-center rounded-full bg-cream/60 text-olive ring-1 ring-olive/10"
-              >
-                <ChevronRight className="size-4" strokeWidth={1.5} />
-              </Link>
-              <button
-                onClick={() => setList((prev) => prev.filter((x) => x.id !== e.id))}
-                className="inline-flex items-center gap-1 rounded-full border border-olive/15 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/65"
-              >
-                <X className="size-3" strokeWidth={2} />
-                Cancelar
-              </button>
-            </div>
-          </PremiumCard>
-        ))
+            </PremiumCard>
+          );
+        })
       )}
     </main>
   );
@@ -273,13 +289,21 @@ function MisEventosPanel() {
 
 function ReservationBadge({ status }: { status: "confirmado" | "espera" }) {
   const map = {
-    confirmado: { label: "Confirmado", cls: "bg-green-100 text-green-700 border-green-200" },
-    espera: { label: "En lista de espera", cls: "bg-amber-100 text-amber-700 border-amber-200" },
+    confirmado: {
+      label: "Confirmado",
+      cls: "bg-green-100 text-green-700 border-green-200",
+    },
+    espera: {
+      label: "En espera",
+      cls: "bg-amber-100 text-amber-700 border-amber-200",
+    },
   } as const;
+
   const m = map[status];
+
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] ${m.cls}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] ${m.cls}`}
     >
       <span className="size-1 rounded-full bg-current opacity-70" />
       {m.label}

@@ -19,10 +19,12 @@ export function ScreenHeader({
   eyebrow,
   title,
   trailing,
+  fontSize = "lg",
 }: {
   eyebrow?: string;
   title: string;
   trailing?: ReactNode;
+  fontSize?: "sm" | "md" | "lg";
 }) {
   return (
     <header className="flex items-end justify-between px-6 pb-6 pt-10">
@@ -32,7 +34,7 @@ export function ScreenHeader({
             {eyebrow}
           </span>
         ) : null}
-        <h1 className="font-serif text-4xl leading-none text-olive">
+        <h1 className={`font-serif leading-none text-olive ${fontSize === "sm" ? "text-2xl" : fontSize === "md" ? "text-3xl" : "text-4xl"}`}>
           {title}
         </h1>
       </div>

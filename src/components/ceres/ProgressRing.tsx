@@ -1,6 +1,6 @@
 export function ProgressRing({
   value,
-  size = 64,
+  size = 70,
   stroke = 6,
   label,
 }: {
@@ -36,7 +36,7 @@ export function ProgressRing({
           className="transition-all duration-700"
         />
       </svg>
-      <span className="absolute font-serif text-sm text-olive">
+      <span className="absolute font-serif text-xs text-olive">
         {label ?? `${Math.round(value * 100)}%`}
       </span>
     </div>

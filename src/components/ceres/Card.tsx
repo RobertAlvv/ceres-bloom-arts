@@ -25,7 +25,7 @@ export function OliveCard({
 }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-olive to-olive-deep p-6 text-ivory shadow-elevated ${className}`}
+      className={`relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-olive to-olive-deep pt-6 pb-6 pl-6 pr-6 text-ivory shadow-elevated ${className}`}
     >
       <div className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full border border-gold/15" />
       <div className="pointer-events-none absolute -left-20 -bottom-24 size-56 rounded-full border border-gold/8" />

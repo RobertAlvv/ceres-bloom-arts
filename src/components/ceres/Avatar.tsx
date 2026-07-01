@@ -14,7 +14,7 @@ export function AvatarBadge({ size = 48 }: { size?: number }) {
       >
         {initials}
       </div>
-      <span className="absolute -bottom-0.5 -right-0.5 flex size-3.5 items-center justify-center rounded-full border-2 border-ivory bg-olive">
+      <span className="absolute -bottom-0.5 -right-0.5 flex size-4.5 items-center justify-center rounded-full border-2 border-ivory bg-olive">
         <span className="size-1 rounded-full bg-gold" />
       </span>
     </div>

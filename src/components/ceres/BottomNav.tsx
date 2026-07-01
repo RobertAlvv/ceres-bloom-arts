@@ -4,7 +4,7 @@ import { Home, GraduationCap, CalendarHeart, CreditCard, User } from "lucide-rea
 const items = [
   { to: "/home", label: "Inicio", icon: Home },
   { to: "/clases", label: "Clases", icon: GraduationCap },
-  { to: "/pagos", label: "Pagos", icon: CreditCard },
+  // { to: "/pagos", label: "Pagos", icon: CreditCard },
   { to: "/eventos", label: "Eventos", icon: CalendarHeart },
   { to: "/perfil", label: "Perfil", icon: User },
 ] as const;
