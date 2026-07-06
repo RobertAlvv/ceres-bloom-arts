@@ -24,7 +24,7 @@ import {
   CLASS_COPY,
   getStageDisplay
 } from "@/lib/mock/data";
-import { PensumScreen } from "@/components/ceres/MiCamino";
+import { MiCamino } from "@/components/ceres/MiCamino";
 
 export const Route = createFileRoute("/_tabs/clases/")({
   head: () => ({
@@ -1309,7 +1309,7 @@ function HistorialPanel() {
 // }
 
 function PensumPanel() {
-  return <PensumScreen />;
+  return <MiCamino />;
 }
 
 function getShortStageLabel(stageName: string) {
