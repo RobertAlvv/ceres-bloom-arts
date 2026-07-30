@@ -1,13 +1,21 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
-/**
- * Mobile-first frame: caps width at a phone-sized canvas, applies the
- * ivory background and the subtle paper grain texture.
- */
-export function Shell({ children }: { children: ReactNode }) {
+export function Shell({
+  children,
+  contentClassName,
+}: {
+  children: ReactNode;
+  contentClassName?: string;
+}) {
   return (
     <div className="relative min-h-screen w-full bg-cream/40">
-      <div className="relative mx-auto min-h-screen w-full max-w-[440px] overflow-x-hidden bg-ivory text-charcoal">
+      <div
+        className={cn(
+          "relative mx-auto min-h-screen w-full max-w-[440px] overflow-x-hidden bg-ivory text-charcoal",
+          contentClassName,
+        )}
+      >
         <div className="paper-grain fixed inset-x-0 top-0 mx-auto h-full w-full max-w-[440px]" />
         <div className="relative">{children}</div>
       </div>
@@ -34,7 +42,15 @@ export function ScreenHeader({
             {eyebrow}
           </span>
         ) : null}
-        <h1 className={`font-serif leading-none text-olive ${fontSize === "sm" ? "text-2xl" : fontSize === "md" ? "text-3xl" : "text-4xl"}`}>
+        <h1
+          className={`font-serif leading-none text-olive ${
+            fontSize === "sm"
+              ? "text-2xl"
+              : fontSize === "md"
+                ? "text-3xl"
+                : "text-4xl"
+          }`}
+        >
           {title}
         </h1>
       </div>

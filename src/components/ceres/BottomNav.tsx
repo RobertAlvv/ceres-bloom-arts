@@ -1,10 +1,10 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Home, GraduationCap, CalendarHeart, CreditCard, User } from "lucide-react";
+import { Home, GraduationCap, CalendarHeart, CreditCard, User, Route } from "lucide-react";
 
 const items = [
-  { to: "/home", label: "Inicio", icon: Home },
-  { to: "/clases", label: "Clases", icon: GraduationCap },
-  // { to: "/pagos", label: "Pagos", icon: CreditCard },
+  // { to: "/home", label: "Inicio", icon: Home },
+  // { to: "/clases", label: "Clases", icon: GraduationCap }, 
+  { to: "/path", label: "Ruta", icon: Route },
   { to: "/eventos", label: "Eventos", icon: CalendarHeart },
   { to: "/perfil", label: "Perfil", icon: User },
 ] as const;
@@ -17,7 +17,7 @@ export function BottomNav() {
       <div className="flex items-center justify-between">
         {items.map(({ to, label, icon: Icon }) => {
           const active =
-            pathname === to || (to !== "/home" && pathname.startsWith(to));
+            pathname === to || (to !== "/path" && pathname.startsWith(to));
           return (
             <Link
               key={to}
