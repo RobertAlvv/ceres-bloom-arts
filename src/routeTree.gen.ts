@@ -9,43 +9,38 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as TabsRouteImport } from './routes/_tabs'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as TabsProgresoRouteImport } from './routes/_tabs.progreso'
-import { Route as TabsPerfilRouteImport } from './routes/_tabs.perfil'
-import { Route as TabsMy_pathRouteImport } from './routes/_tabs.my_path'
+import { Route as TabsRouteImport } from './routes/_tabs'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as TabsHomeRouteImport } from './routes/_tabs.home'
-import { Route as TabsPathIndexRouteImport } from './routes/_tabs.path.index'
-import { Route as TabsPagosIndexRouteImport } from './routes/_tabs.pagos.index'
-import { Route as TabsEventosIndexRouteImport } from './routes/_tabs.eventos.index'
+import { Route as TabsMy_pathRouteImport } from './routes/_tabs.my_path'
+import { Route as TabsPerfilRouteImport } from './routes/_tabs.perfil'
+import { Route as TabsProgresoRouteImport } from './routes/_tabs.progreso'
 import { Route as TabsClasesIndexRouteImport } from './routes/_tabs.clases.index'
-import { Route as TabsEventosMisRouteImport } from './routes/_tabs.eventos.mis'
-import { Route as TabsEventosIdRouteImport } from './routes/_tabs.eventos.$id'
 import { Route as TabsClasesIdRouteImport } from './routes/_tabs.clases.$id'
+import { Route as TabsEventosIndexRouteImport } from './routes/_tabs.eventos.index'
+import { Route as TabsEventosIdRouteImport } from './routes/_tabs.eventos.$id'
+import { Route as TabsEventosMisRouteImport } from './routes/_tabs.eventos.mis'
+import { Route as TabsPagosIndexRouteImport } from './routes/_tabs.pagos.index'
+import { Route as TabsPathIndexRouteImport } from './routes/_tabs.path.index'
 
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TabsRoute = TabsRouteImport.update({
   id: '/_tabs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TabsProgresoRoute = TabsProgresoRouteImport.update({
-  id: '/progreso',
-  path: '/progreso',
-  getParentRoute: () => TabsRoute,
-} as any)
-const TabsPerfilRoute = TabsPerfilRouteImport.update({
-  id: '/perfil',
-  path: '/perfil',
+const TabsHomeRoute = TabsHomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => TabsRoute,
 } as any)
 const TabsMy_pathRoute = TabsMy_pathRouteImport.update({
@@ -53,24 +48,14 @@ const TabsMy_pathRoute = TabsMy_pathRouteImport.update({
   path: '/my_path',
   getParentRoute: () => TabsRoute,
 } as any)
-const TabsHomeRoute = TabsHomeRouteImport.update({
-  id: '/home',
-  path: '/home',
+const TabsPerfilRoute = TabsPerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
   getParentRoute: () => TabsRoute,
 } as any)
-const TabsPathIndexRoute = TabsPathIndexRouteImport.update({
-  id: '/path/',
-  path: '/path/',
-  getParentRoute: () => TabsRoute,
-} as any)
-const TabsPagosIndexRoute = TabsPagosIndexRouteImport.update({
-  id: '/pagos/',
-  path: '/pagos/',
-  getParentRoute: () => TabsRoute,
-} as any)
-const TabsEventosIndexRoute = TabsEventosIndexRouteImport.update({
-  id: '/eventos/',
-  path: '/eventos/',
+const TabsProgresoRoute = TabsProgresoRouteImport.update({
+  id: '/progreso',
+  path: '/progreso',
   getParentRoute: () => TabsRoute,
 } as any)
 const TabsClasesIndexRoute = TabsClasesIndexRouteImport.update({
@@ -78,9 +63,14 @@ const TabsClasesIndexRoute = TabsClasesIndexRouteImport.update({
   path: '/clases/',
   getParentRoute: () => TabsRoute,
 } as any)
-const TabsEventosMisRoute = TabsEventosMisRouteImport.update({
-  id: '/eventos/mis',
-  path: '/eventos/mis',
+const TabsClasesIdRoute = TabsClasesIdRouteImport.update({
+  id: '/clases/$id',
+  path: '/clases/$id',
+  getParentRoute: () => TabsRoute,
+} as any)
+const TabsEventosIndexRoute = TabsEventosIndexRouteImport.update({
+  id: '/eventos/',
+  path: '/eventos/',
   getParentRoute: () => TabsRoute,
 } as any)
 const TabsEventosIdRoute = TabsEventosIdRouteImport.update({
@@ -88,9 +78,19 @@ const TabsEventosIdRoute = TabsEventosIdRouteImport.update({
   path: '/eventos/$id',
   getParentRoute: () => TabsRoute,
 } as any)
-const TabsClasesIdRoute = TabsClasesIdRouteImport.update({
-  id: '/clases/$id',
-  path: '/clases/$id',
+const TabsEventosMisRoute = TabsEventosMisRouteImport.update({
+  id: '/eventos/mis',
+  path: '/eventos/mis',
+  getParentRoute: () => TabsRoute,
+} as any)
+const TabsPagosIndexRoute = TabsPagosIndexRouteImport.update({
+  id: '/pagos/',
+  path: '/pagos/',
+  getParentRoute: () => TabsRoute,
+} as any)
+const TabsPathIndexRoute = TabsPathIndexRouteImport.update({
+  id: '/path/',
+  path: '/path/',
   getParentRoute: () => TabsRoute,
 } as any)
 
@@ -198,11 +198,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_tabs': {
@@ -212,25 +212,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TabsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_tabs/progreso': {
-      id: '/_tabs/progreso'
-      path: '/progreso'
-      fullPath: '/progreso'
-      preLoaderRoute: typeof TabsProgresoRouteImport
-      parentRoute: typeof TabsRoute
-    }
-    '/_tabs/perfil': {
-      id: '/_tabs/perfil'
-      path: '/perfil'
-      fullPath: '/perfil'
-      preLoaderRoute: typeof TabsPerfilRouteImport
+    '/_tabs/home': {
+      id: '/_tabs/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof TabsHomeRouteImport
       parentRoute: typeof TabsRoute
     }
     '/_tabs/my_path': {
@@ -240,32 +233,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TabsMy_pathRouteImport
       parentRoute: typeof TabsRoute
     }
-    '/_tabs/home': {
-      id: '/_tabs/home'
-      path: '/home'
-      fullPath: '/home'
-      preLoaderRoute: typeof TabsHomeRouteImport
+    '/_tabs/perfil': {
+      id: '/_tabs/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof TabsPerfilRouteImport
       parentRoute: typeof TabsRoute
     }
-    '/_tabs/path/': {
-      id: '/_tabs/path/'
-      path: '/path'
-      fullPath: '/path/'
-      preLoaderRoute: typeof TabsPathIndexRouteImport
-      parentRoute: typeof TabsRoute
-    }
-    '/_tabs/pagos/': {
-      id: '/_tabs/pagos/'
-      path: '/pagos'
-      fullPath: '/pagos/'
-      preLoaderRoute: typeof TabsPagosIndexRouteImport
-      parentRoute: typeof TabsRoute
-    }
-    '/_tabs/eventos/': {
-      id: '/_tabs/eventos/'
-      path: '/eventos'
-      fullPath: '/eventos/'
-      preLoaderRoute: typeof TabsEventosIndexRouteImport
+    '/_tabs/progreso': {
+      id: '/_tabs/progreso'
+      path: '/progreso'
+      fullPath: '/progreso'
+      preLoaderRoute: typeof TabsProgresoRouteImport
       parentRoute: typeof TabsRoute
     }
     '/_tabs/clases/': {
@@ -275,11 +254,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TabsClasesIndexRouteImport
       parentRoute: typeof TabsRoute
     }
-    '/_tabs/eventos/mis': {
-      id: '/_tabs/eventos/mis'
-      path: '/eventos/mis'
-      fullPath: '/eventos/mis'
-      preLoaderRoute: typeof TabsEventosMisRouteImport
+    '/_tabs/clases/$id': {
+      id: '/_tabs/clases/$id'
+      path: '/clases/$id'
+      fullPath: '/clases/$id'
+      preLoaderRoute: typeof TabsClasesIdRouteImport
+      parentRoute: typeof TabsRoute
+    }
+    '/_tabs/eventos/': {
+      id: '/_tabs/eventos/'
+      path: '/eventos'
+      fullPath: '/eventos/'
+      preLoaderRoute: typeof TabsEventosIndexRouteImport
       parentRoute: typeof TabsRoute
     }
     '/_tabs/eventos/$id': {
@@ -289,11 +275,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TabsEventosIdRouteImport
       parentRoute: typeof TabsRoute
     }
-    '/_tabs/clases/$id': {
-      id: '/_tabs/clases/$id'
-      path: '/clases/$id'
-      fullPath: '/clases/$id'
-      preLoaderRoute: typeof TabsClasesIdRouteImport
+    '/_tabs/eventos/mis': {
+      id: '/_tabs/eventos/mis'
+      path: '/eventos/mis'
+      fullPath: '/eventos/mis'
+      preLoaderRoute: typeof TabsEventosMisRouteImport
+      parentRoute: typeof TabsRoute
+    }
+    '/_tabs/pagos/': {
+      id: '/_tabs/pagos/'
+      path: '/pagos'
+      fullPath: '/pagos/'
+      preLoaderRoute: typeof TabsPagosIndexRouteImport
+      parentRoute: typeof TabsRoute
+    }
+    '/_tabs/path/': {
+      id: '/_tabs/path/'
+      path: '/path'
+      fullPath: '/path/'
+      preLoaderRoute: typeof TabsPathIndexRouteImport
       parentRoute: typeof TabsRoute
     }
   }
